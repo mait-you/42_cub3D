@@ -1,0 +1,7 @@
+#.gitignore
+.tldr
+.vscode
+cub3D
+obj
+.DS_Store
+c.c
