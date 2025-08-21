@@ -20,7 +20,7 @@ WHITE				= \033[0;37m
 BOLD				= \033[1m
 RESET				= \033[0m
 
-HEADERS				= $(INC_DIR)cub3d.h $(INC_DIR)parsing.h $(INC_DIR)render.h 
+HEADERS				= $(INC_DIR)cub3d.h $(INC_DIR)parsing.h $(INC_DIR)render.h
 LIBFT_HEADERS		= $(LIBFT_INC_DIR)ft_allocate.h $(LIBFT_INC_DIR)get_next_line.h \
 						$(LIBFT_INC_DIR)libft.h
 
@@ -74,6 +74,7 @@ SRCS = \
 	mandatory/srcs/hook/on_key_press.c \
 	mandatory/srcs/hook/on_window_close.c \
 	mandatory/srcs/init/init.c \
+	mandatory/srcs/init/init_player.c \
 	mandatory/srcs/utils/parsing_utils.c \
 	mandatory/srcs/utils/render_utils.c \
 	mandatory/srcs/utils/utils.c \
@@ -84,7 +85,8 @@ SRCS = \
 	mandatory/srcs/parsing/map_validator.c \
 	mandatory/srcs/parsing/config_parser.c \
 	mandatory/srcs/render/render_background.c \
-	mandatory/srcs/render/render.c 
+	mandatory/srcs/render/render.c \
+	mandatory/srcs/raycasting/raycast.c
 
 LIBFT_OBJS = $(LIBFT_SRCS:%.c=$(OBJ_DIR)%.o)
 OBJS = $(SRCS:%.c=$(OBJ_DIR)%.o)

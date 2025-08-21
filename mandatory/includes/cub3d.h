@@ -13,6 +13,7 @@
 # include "../../libft/include/libft.h"
 # include "../../libft/include/get_next_line.h"
 # include "parsing.h"
+# include "ray_casting.h"
 
 # undef SUCCESS
 # define SUCCESS 0
@@ -22,11 +23,13 @@
 # undef TITLE
 # define TITLE "cub3D"
 # undef WIN_WIDTH
-# define WIN_WIDTH 1280
+# define WIN_WIDTH 1056
 # undef WIN_HEIGHT
-# define WIN_HEIGHT 720
+# define WIN_HEIGHT 448
 # undef DIR_COUNT
 # define DIR_COUNT 4
+# undef TILE_SIZE
+# define TILE_SIZE 64
 
 # undef KEY_W
 # define KEY_W 13
@@ -54,7 +57,7 @@ typedef struct s_texture		t_texture;
 typedef struct s_image			t_image;
 typedef struct s_map			t_map;
 typedef struct s_minimap		t_minimap;
-
+typedef struct s_player			t_player;
 
 // can't change it mf
 enum e_dir
@@ -137,6 +140,16 @@ struct s_minimap
 	unsigned int		player;
 };
 
+struct s_player
+{
+	double				pos_x;
+	double				pos_y;
+	double				dir_x;
+	double				dir_y;
+	double				plane_x;
+	double				plane_y;
+};
+
 struct s_program
 {
 	void				*mlx_ptr;
@@ -145,8 +158,8 @@ struct s_program
 	t_minimap			minimap;
 	char				*file_path;
 	t_config			config;
+	t_player			player;
 };
-
 
 int		on_window_close(t_program *prog);
 int		on_key_press(int keycode, t_program *prog);
