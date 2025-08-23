@@ -28,8 +28,10 @@
 # define WIN_HEIGHT 448
 # undef DIR_COUNT
 # define DIR_COUNT 4
-# undef TILE_SIZE
-# define TILE_SIZE 64
+# undef VERTICAL
+# define VERTICAL 0
+# undef HORIZONTEL
+# define HORIZONTEL 1
 
 # undef KEY_W
 # define KEY_W 13
@@ -58,6 +60,7 @@ typedef struct s_image			t_image;
 typedef struct s_map			t_map;
 typedef struct s_minimap		t_minimap;
 typedef struct s_player			t_player;
+typedef struct s_raycasting		t_ray;
 
 // can't change it mf
 enum e_dir
@@ -150,6 +153,28 @@ struct s_player
 	double				plane_y;
 };
 
+struct s_raycasting
+{
+	double				camera_x;
+	double				raydir_x;
+	double				raydir_y;
+	int					map_x;
+	int					map_y;
+	double				delta_x;
+	double				delta_y;
+	double				sidedist_x;
+	double				sidedist_y;
+	double				step_x;
+	double				step_y;
+	bool				hit;
+	int					side;
+	double				perp_wall_dist;
+	int					line_height;
+	int					draw_start;
+	int					draw_end;
+	int					wall_dir;
+};
+
 struct s_program
 {
 	void				*mlx_ptr;
@@ -159,6 +184,7 @@ struct s_program
 	char				*file_path;
 	t_config			config;
 	t_player			player;
+	t_ray				raycasting;
 };
 
 int		on_window_close(t_program *prog);
