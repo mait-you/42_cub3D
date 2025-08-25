@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/23 21:04:40 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/25 22:47:09 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,40 +18,31 @@ void	perform_dda(t_program *prog)
 
 	ray = &prog->raycasting;
 	ray->hit = false;
-
 	while (!ray->hit)
 	{
 		if (ray->sidedist_x < ray->sidedist_y)
 		{
 			ray->sidedist_x += ray->delta_x;
 			ray->map_x += ray->step_x;
-			ray->side = 0;
+			ray->side = VERTICAL;
 		}
 		else
 		{
 			ray->sidedist_y += ray->delta_y;
 			ray->map_y += ray->step_y;
-			ray->side = 1;
+			ray->side = HORIZONTEL;
 		}
-		if (ray->map_x < 0 || ray->map_x >= prog->config.map.width ||
-			ray->map_y < 0 || ray->map_y >= prog->config.map.height ||
-			prog->config.map.grid[ray->map_y][ray->map_x] == '1')
-		{
+		if (prog->config.map.grid[ray->map_y][ray->map_x] == '1')
 			ray->hit = true;
-		}
 	}
 }
 
-void	calculate_wall_distance(t_program *prog)
+void	calculate_wall_distance(t_ray	*ray)
 {
-	t_ray	*ray;
 
-	ray = &prog->raycasting;
-
-	if (ray->side == 0)
+	if (ray->side == VERTICAL)
 	{
-		ray->perp_wall_dist = (ray->map_x - prog->player.pos_x +
-			(1 - ray->step_x) / 2) / ray->raydir_x;
+		ray->perp_wall_dist = ray->sidedist_x - ray->delta_x;
 		if (ray->raydir_x > 0)
 			ray->wall_dir = WEST;
 		else
@@ -59,8 +50,7 @@ void	calculate_wall_distance(t_program *prog)
 	}
 	else
 	{
-		ray->perp_wall_dist = (ray->map_y - prog->player.pos_y +
-			(1 - ray->step_y) / 2) / ray->raydir_y;
+		ray->perp_wall_dist = ray->sidedist_y - ray->delta_y;
 		if (ray->raydir_y > 0)
 			ray->wall_dir = NORTH;
 		else
@@ -68,19 +58,21 @@ void	calculate_wall_distance(t_program *prog)
 	}
 }
 
-void	calculate_wall_height(t_program *prog)
+void	calculate_wall_height(t_ray *ray)
 {
-	t_ray	*ray;
-
-	ray = &prog->raycasting;
+	int		half_height;
+	int		screen_center;
 
 	ray->line_height = (int)(WIN_HEIGHT / ray->perp_wall_dist);
 
-	ray->draw_start = -ray->line_height / 2 + WIN_HEIGHT / 2;
+	half_height = ray->line_height / 2;
+	screen_center = WIN_HEIGHT / 2;
+
+	ray->draw_start = screen_center - half_height;
+	ray->draw_end = screen_center + half_height;
+
 	if (ray->draw_start < 0)
 		ray->draw_start = 0;
-
-	ray->draw_end = ray->line_height / 2 + WIN_HEIGHT / 2;
 	if (ray->draw_end >= WIN_HEIGHT)
 		ray->draw_end = WIN_HEIGHT - 1;
 }
@@ -158,9 +150,8 @@ void cast_ray(t_program *prog, int x)
 	}
 
 	perform_dda(prog);
-
-	calculate_wall_distance(prog);
-	calculate_wall_height(prog);
+	calculate_wall_distance(ray);
+	calculate_wall_height(ray);
 
 	draw_wall_line(prog, x);
 }
