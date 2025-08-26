@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/25 22:47:09 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/26 09:55:28 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,10 +107,11 @@ void	draw_wall_line(t_program *prog, int x)
 
 void cast_ray(t_program *prog, int x)
 {
-	t_ray *ray = &prog->raycasting;
+	t_ray *ray;
+
+	ray	= &prog->raycasting;
 
 	ray->camera_x = 2 * x / (double)WIN_WIDTH - 1;
-
 	ray->raydir_x = prog->player.dir_x + prog->player.plane_x * ray->camera_x;
 	ray->raydir_y = prog->player.dir_y + prog->player.plane_y * ray->camera_x;
 
@@ -152,7 +153,6 @@ void cast_ray(t_program *prog, int x)
 	perform_dda(prog);
 	calculate_wall_distance(ray);
 	calculate_wall_height(ray);
-
 	draw_wall_line(prog, x);
 }
 
