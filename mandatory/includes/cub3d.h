@@ -32,6 +32,10 @@
 # define VERTICAL 0
 # undef HORIZONTEL
 # define HORIZONTEL 1
+# undef WALK_SPEED
+# define WALK_SPEED 0.1
+# undef ROTATION_SPEED
+# define ROTATION_SPEED 0.1
 
 # undef KEY_W
 # define KEY_W 13

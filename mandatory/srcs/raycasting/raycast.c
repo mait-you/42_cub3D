@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/26 09:55:28 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/26 12:53:11 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -118,14 +118,10 @@ void cast_ray(t_program *prog, int x)
 	ray->map_x = (int)prog->player.pos_x;
 	ray->map_y = (int)prog->player.pos_y;
 
-	if (ray->raydir_x == 0)
-		ray->delta_x = 1e30;
-	else
+	if (ray->raydir_x != 0)
 		ray->delta_x = fabs(1.0 / ray->raydir_x);
 
-	if (ray->raydir_y == 0)
-		ray->delta_y = 1e30;
-	else
+	if (ray->raydir_y != 0)
 		ray->delta_y = fabs(1.0 / ray->raydir_y);
 
 	if (ray->raydir_x < 0)
