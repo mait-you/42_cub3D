@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/26 15:44:28 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/26 20:11:44 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,6 @@
 int		init_player(t_program *prog);
 void	render_raycasting(t_program *prog);
 void	camera_rotation(t_program *prog, int keycode);
-void	move_player(t_program *prog, int keycode);
+void	handle_player_movement(t_program *prog);
 
 #endif

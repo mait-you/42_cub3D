@@ -15,6 +15,7 @@ int main(int ac, char **av)
 	print_config(&prog);
 	mlx_hook(prog.win_ptr, 17, 0, on_window_close, &prog);
 	mlx_hook(prog.win_ptr, 2, 0, on_key_press, &prog);
+	mlx_hook(prog.win_ptr, 3, 0, on_key_release, &prog);
 	mlx_loop_hook(prog.mlx_ptr, on_game_update, &prog);
 	mlx_loop(prog.mlx_ptr);
 	cleanup_exit(&prog);

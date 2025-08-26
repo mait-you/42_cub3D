@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/26 12:53:11 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/26 18:28:27 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -152,7 +152,7 @@ void cast_ray(t_program *prog, int x)
 	draw_wall_line(prog, x);
 }
 
-void render_raycasting(t_program *prog)
+void	render_raycasting(t_program *prog)
 {
 	int		x;
 

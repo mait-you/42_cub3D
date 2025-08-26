@@ -33,9 +33,9 @@
 # undef HORIZONTEL
 # define HORIZONTEL 1
 # undef WALK_SPEED
-# define WALK_SPEED 0.1
+# define WALK_SPEED 0.05
 # undef ROTATION_SPEED
-# define ROTATION_SPEED 0.1
+# define ROTATION_SPEED 0.05
 
 # undef KEY_W
 # define KEY_W 13
@@ -65,6 +65,7 @@ typedef struct s_map			t_map;
 typedef struct s_minimap		t_minimap;
 typedef struct s_player			t_player;
 typedef struct s_raycasting		t_ray;
+typedef struct s_keys			t_keys;
 
 // can't change it mf
 enum e_dir
@@ -179,6 +180,16 @@ struct s_raycasting
 	int					wall_dir;
 };
 
+struct s_keys
+{
+	bool		w;
+	bool		s;
+	bool		a;
+	bool		d;
+	bool		left;
+	bool		right;
+};
+
 struct s_program
 {
 	void				*mlx_ptr;
@@ -189,10 +200,12 @@ struct s_program
 	t_config			config;
 	t_player			player;
 	t_ray				raycasting;
+	t_keys				keys;
 };
 
 int		on_window_close(t_program *prog);
 int		on_key_press(int keycode, t_program *prog);
+int		on_key_release(int keycode, t_program *prog);
 int		on_game_update(t_program *prog);
 
 

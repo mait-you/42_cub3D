@@ -73,7 +73,7 @@ SRCS = \
 	mandatory/srcs/hook/on_game_update.c \
 	mandatory/srcs/hook/on_key_press.c \
 	mandatory/srcs/hook/on_window_close.c \
-	mandatory/srcs/hook/player_cam_moves.c \
+	mandatory/srcs/hook/cam_rotation.c \
 	mandatory/srcs/init/init.c \
 	mandatory/srcs/init/init_player.c \
 	mandatory/srcs/utils/parsing_utils.c \
