@@ -13,6 +13,7 @@
 # include "../../libft/include/libft.h"
 # include "../../libft/include/get_next_line.h"
 # include "parsing.h"
+# include "ray_casting.h"
 
 # undef SUCCESS
 # define SUCCESS 0
@@ -22,11 +23,19 @@
 # undef TITLE
 # define TITLE "cub3D"
 # undef WIN_WIDTH
-# define WIN_WIDTH 1280
+# define WIN_WIDTH 1056
 # undef WIN_HEIGHT
-# define WIN_HEIGHT 720
+# define WIN_HEIGHT 448
 # undef DIR_COUNT
 # define DIR_COUNT 4
+# undef VERTICAL
+# define VERTICAL 0
+# undef HORIZONTEL
+# define HORIZONTEL 1
+# undef WALK_SPEED
+# define WALK_SPEED 0.05
+# undef ROTATION_SPEED
+# define ROTATION_SPEED 0.05
 
 # undef KEY_W
 # define KEY_W 13
@@ -53,7 +62,9 @@ typedef enum e_cell_type		t_cell_type;
 typedef struct s_texture		t_texture;
 typedef struct s_image			t_image;
 typedef struct s_map			t_map;
-
+typedef struct s_player			t_player;
+typedef struct s_raycasting		t_ray;
+typedef struct s_keys			t_keys;
 
 // can't change it mf
 enum e_dir
@@ -136,6 +147,48 @@ struct s_minimap
 	unsigned int		player;
 };
 
+struct s_player
+{
+	double				pos_x;
+	double				pos_y;
+	double				dir_x;
+	double				dir_y;
+	double				plane_x;
+	double				plane_y;
+};
+
+struct s_raycasting
+{
+	double				camera_x;
+	double				raydir_x;
+	double				raydir_y;
+	int					map_x;
+	int					map_y;
+	double				delta_x;
+	double				delta_y;
+	double				sidedist_x;
+	double				sidedist_y;
+	double				step_x;
+	double				step_y;
+	bool				hit;
+	int					side;
+	double				perp_wall_dist;
+	int					line_height;
+	int					draw_start;
+	int					draw_end;
+	int					wall_dir;
+};
+
+struct s_keys
+{
+	bool		w;
+	bool		s;
+	bool		a;
+	bool		d;
+	bool		left;
+	bool		right;
+};
+
 struct s_program
 {
 	void				*mlx_ptr;
@@ -143,11 +196,14 @@ struct s_program
 	t_image				img_background;
 	char				*file_path;
 	t_config			config;
+	t_player			player;
+	t_ray				raycasting;
+	t_keys				keys;
 };
-
 
 int		on_window_close(t_program *prog);
 int		on_key_press(int keycode, t_program *prog);
+int		on_key_release(int keycode, t_program *prog);
 int		on_game_update(t_program *prog);
 
 
