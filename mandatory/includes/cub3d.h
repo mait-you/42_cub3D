@@ -53,7 +53,6 @@ typedef enum e_cell_type		t_cell_type;
 typedef struct s_texture		t_texture;
 typedef struct s_image			t_image;
 typedef struct s_map			t_map;
-typedef struct s_minimap		t_minimap;
 
 
 // can't change it mf
@@ -142,7 +141,6 @@ struct s_program
 	void				*mlx_ptr;
 	void				*win_ptr;
 	t_image				img_background;
-	t_minimap			minimap;
 	char				*file_path;
 	t_config			config;
 };
@@ -155,12 +153,9 @@ int		on_game_update(t_program *prog);
 
 /* Function prototypes */
 int 	init_mlx_staff(t_program *prog);
-int 	render(t_program *prog);
 int		draw_background(t_program *prog, t_config *config, t_image *img);
-int		render_minimap(t_program *prog);
 void	put_pixel(t_image *img, int x, int y, unsigned int color);
 int		ft_abs(int n);
-void	clear_minimap(t_minimap *minimap);
 void	put_block(t_image *img, t_point pos, unsigned int color, int block_size);
 void	draw_border(t_image *img, unsigned int color, int thickness);
 void 	print_config(t_program *prog);

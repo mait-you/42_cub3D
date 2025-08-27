@@ -19,24 +19,6 @@ int	ft_abs(int n)
 	return (n);
 }
 
-void	clear_minimap(t_minimap *minimap)
-{
-	int	x;
-	int	y;
-
-	y = 0;
-	while (y < minimap->minimap_img.height)
-	{
-		x = 0;
-		while (x < minimap->minimap_img.width)
-		{
-			put_pixel(&minimap->minimap_img, x, y, minimap->space);
-			x++;
-		}
-		y++;
-	}
-}
-
 void	put_pixel(t_image *img, int x, int y, unsigned int color)
 {
 	int	offset;
