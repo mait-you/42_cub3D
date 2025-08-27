@@ -136,17 +136,6 @@ struct s_config
 	t_map				map;
 };
 
-struct s_minimap
-{
-	t_image				minimap_img;
-	t_point				offset;
-	unsigned int		wall;
-	unsigned int		floor;
-	unsigned int		space;
-	unsigned int		border;
-	unsigned int		player;
-};
-
 struct s_player
 {
 	double				pos_x;
