@@ -1,11 +1,11 @@
 
-NO ./textures/wall_textures.xpm
-SO ./textures/wall_textures.xpm
-WE ./textures/wall_textures.xpm
-EA   ./textures/wall_textures.xpm
+NO ./textures/BrickA.xpm
+SO ./textures/BrickB.xpm
+WE ./textures/BrickC.xpm
+EA   ./textures/BrickA.xpm
 
-F 60,179,113
-C 100 ,       160 ,255
+F 139, 140, 140
+C 100, 160, 255
 
         1111111111111111111111111
         1000000000110000000000001

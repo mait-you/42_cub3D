@@ -124,6 +124,13 @@ struct s_texture
 {
 	t_image				img;
 	char				*path;
+	int					tex_x;
+	int					tex_y;
+	int					offset;
+	double				tex_pos;
+	double				tex_step;
+	int					y;
+	unsigned int		color;
 };
 
 struct s_config
@@ -166,6 +173,7 @@ struct s_raycasting
 	int					draw_start;
 	int					draw_end;
 	int					wall_dir;
+	double				wall_x;
 };
 
 struct s_keys

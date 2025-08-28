@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/11 08:34:22 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/28 13:06:00 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ int load_xpm(t_program *prog, t_texture *texture)
 		prog->mlx_ptr, texture->path, &texture->img.width, &texture->img.height);
 	if (!texture->img.img_ptr)
 		return (error_msg("MLX Error", "Failed to load texture", NULL));
+	texture->img.addr = mlx_get_data_addr(texture->img.img_ptr,
+        &texture->img.bits_per_pixel, &texture->img.size_line, &texture->img.endian);
 	texture->img.init =true;
 	return (SUCCESS);
 }

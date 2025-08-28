@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 11:37:29 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/23 17:31:45 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/28 17:51:29 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,13 +52,5 @@ int init_player(t_program *prog)
 		ft_putendl_fd("Error", 1);
 		return (FAILURE);
 	}
-	// init raycasting
-	prog->raycasting.hit = false;
-	prog->raycasting.side = 0;
-	prog->raycasting.perp_wall_dist = 0;
-	prog->raycasting.line_height = 0;
-	prog->raycasting.draw_start = 0;
-	prog->raycasting.draw_end = 0;
-	prog->raycasting.wall_dir = 0;
 	return (SUCCESS);
 }

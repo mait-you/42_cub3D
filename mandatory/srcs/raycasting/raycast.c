@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/26 18:28:27 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/28 17:44:54 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,9 @@ void	perform_dda(t_program *prog)
 	}
 }
 
-void	calculate_wall_distance(t_ray	*ray)
+void	calculate_wall_distance(t_program *prog)
 {
+	t_ray *ray = &prog->raycasting;
 
 	if (ray->side == VERTICAL)
 	{
@@ -47,6 +48,7 @@ void	calculate_wall_distance(t_ray	*ray)
 			ray->wall_dir = WEST;
 		else
 			ray->wall_dir = EAST;
+		ray->wall_x = prog->player.pos_y + ray->perp_wall_dist * ray->raydir_y;
 	}
 	else
 	{
@@ -55,7 +57,9 @@ void	calculate_wall_distance(t_ray	*ray)
 			ray->wall_dir = NORTH;
 		else
 			ray->wall_dir = SOUTH;
+		ray->wall_x = prog->player.pos_x + ray->perp_wall_dist * ray->raydir_x;
 	}
+	ray->wall_x -= floor(ray->wall_x);
 }
 
 void	calculate_wall_height(t_ray *ray)
@@ -79,29 +83,47 @@ void	calculate_wall_height(t_ray *ray)
 
 void	draw_wall_line(t_program *prog, int x)
 {
-	t_ray	*ray;
-	int		y;
-	int		color;
+	t_ray			*ray;
+	t_texture		texture;
 
 	ray = &prog->raycasting;
 
 	if (ray->wall_dir == NORTH)
-		color = 0xFF0000;
+		texture = prog->config.textures[NORTH];
 	else if (ray->wall_dir == SOUTH)
-		color = 0x00FF00;
+		texture = prog->config.textures[SOUTH];
 	else if (ray->wall_dir == EAST)
-		color = 0x0000FF;
+		texture = prog->config.textures[EAST];
 	else
-		color = 0xFFFF00;
+		texture = prog->config.textures[WEST];
 
-	if (ray->side == 1)
-		color = color / 2;
+	texture.tex_x = (int)(ray->wall_x * (double)texture.img.width);
+	if (texture.tex_x < 0)
+		texture.tex_x = 0;
+	if (texture.tex_x >= texture.img.width)
+		texture.tex_x = texture.img.width - 1;
+	if (ray->wall_dir == EAST || ray->wall_dir == SOUTH)
+		texture.tex_x = texture.img.width  - texture.tex_x - 1;
 
-	y = ray->draw_start;
-	while (y <= ray->draw_end)
+	texture.tex_step = (double)texture.img.height / ray->line_height;
+	texture.tex_pos = (ray->draw_start - WIN_HEIGHT / 2 + ray->line_height / 2) * texture.tex_step;
+
+	texture.y = ray->draw_start;
+	while (texture.y <= ray->draw_end)
 	{
-		put_pixel(&prog->img_background, x, y, color);
-		y++;
+		texture.tex_y = (int)texture.tex_pos;
+		if (texture.tex_y < 0)
+			texture.tex_y = 0;
+		if (texture.tex_y >= texture.img.height)
+			texture.tex_y = texture.img.height - 1;
+
+		texture.offset = texture.tex_y * texture.img.size_line + texture.tex_x * (texture.img.bits_per_pixel / 8);
+		texture.color = *(unsigned int *)(texture.img.addr + texture.offset);
+		if (ray->side == 1)
+            texture.color = (texture.color >> 1) & 0x7F7F7F;
+		put_pixel(&prog->img_background, x, texture.y, texture.color);
+		texture.tex_pos += texture.tex_step;
+        texture.y++;
 	}
 }
 
@@ -147,7 +169,7 @@ void cast_ray(t_program *prog, int x)
 	}
 
 	perform_dda(prog);
-	calculate_wall_distance(ray);
+	calculate_wall_distance(prog);
 	calculate_wall_height(ray);
 	draw_wall_line(prog, x);
 }
