@@ -36,9 +36,9 @@
 # undef TITLE
 # define TITLE "cub3D"
 # undef WIN_WIDTH
-# define WIN_WIDTH 1056
+# define WIN_WIDTH 1280
 # undef WIN_HEIGHT
-# define WIN_HEIGHT 448
+# define WIN_HEIGHT 720
 # undef DIR_COUNT
 # define DIR_COUNT 4
 # undef VERTICAL
@@ -46,7 +46,7 @@
 # undef HORIZONTEL
 # define HORIZONTEL 1
 # undef WALK_SPEED
-# define WALK_SPEED 0.05
+# define WALK_SPEED 0.06
 # undef ROTATION_SPEED
 # define ROTATION_SPEED 0.05
 # undef PLAYER_RADIUS
