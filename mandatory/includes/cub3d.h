@@ -36,6 +36,8 @@
 # define WALK_SPEED 0.05
 # undef ROTATION_SPEED
 # define ROTATION_SPEED 0.05
+# undef PLAYER_RADIUS
+# define PLAYER_RADIUS 0.01
 
 # undef KEY_W
 # define KEY_W 13
@@ -65,6 +67,7 @@ typedef struct s_map			t_map;
 typedef struct s_player			t_player;
 typedef struct s_raycasting		t_ray;
 typedef struct s_keys			t_keys;
+typedef struct s_collision		t_collision;
 
 // can't change it mf
 enum e_dir
@@ -186,6 +189,19 @@ struct s_keys
 	bool		right;
 };
 
+struct s_collision
+{
+	int		cell_x;
+	int		cell_y;
+	double	corner_x;
+	double	corner_y;
+	double	diff_x;
+	double	diff_y;
+	double	dx;
+	double	dy;
+	double	dist;
+};
+
 struct s_program
 {
 	void				*mlx_ptr;
@@ -196,6 +212,7 @@ struct s_program
 	t_player			player;
 	t_ray				raycasting;
 	t_keys				keys;
+	t_collision			collision;
 };
 
 int		on_window_close(t_program *prog);

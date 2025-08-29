@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/28 17:44:54 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/29 12:38:50 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,8 +119,6 @@ void	draw_wall_line(t_program *prog, int x)
 
 		texture.offset = texture.tex_y * texture.img.size_line + texture.tex_x * (texture.img.bits_per_pixel / 8);
 		texture.color = *(unsigned int *)(texture.img.addr + texture.offset);
-		if (ray->side == 1)
-            texture.color = (texture.color >> 1) & 0x7F7F7F;
 		put_pixel(&prog->img_background, x, texture.y, texture.color);
 		texture.tex_pos += texture.tex_step;
         texture.y++;

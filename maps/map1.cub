@@ -1,8 +1,8 @@
 
-NO ./textures/BrickA.xpm
-SO ./textures/BrickB.xpm
-WE ./textures/BrickC.xpm
-EA   ./textures/BrickA.xpm
+NO ./textures/wall_N_S.xpm
+SO ./textures/wall_N_S.xpm
+WE ./textures/wall_W_E.xpm
+EA   ./textures/wall_W_E.xpm
 
 F 139, 140, 140
 C 100, 160, 255
