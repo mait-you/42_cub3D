@@ -40,58 +40,56 @@ static int	get_map_dimensions(t_program *prog, char **map)
 	return (SUCCESS);
 }
 
-static char	get_map_char(char **map, int x, int y, int width, int height)
+static char	get_map_char(char **map, t_point p, int width, int height)
 {
-	if (y < 0 || y >= height)
+	if (p.y < 0 || p.y >= height)
 		return (CELL_SPACE);
-	if (x < 0 || x >= width || x >= (int)ft_strlen(map[y]))
+	if (p.x < 0 || p.x >= width || p.x >= (int)ft_strlen(map[p.y]))
 		return (CELL_SPACE);
-	return (map[y][x]);
+	return (map[p.y][p.x]);
 }
 
-static int	is_position_enclosed(t_program *prog, char **map, int x, int y)
+static int	is_position_enclosed(t_program *prog, char **map, t_point p)
 {
 	char	neighbors[4];
-	int 	height;
-	int 	width;
+	int		height;
+	int		width;
 
 	height = prog->config.map.height;
 	width = prog->config.map.width;
-	if (get_map_char(map, x, y, width, height) != CELL_EMPTY)
+	if (get_map_char(map, p, width, height) != CELL_EMPTY)
 		return (SUCCESS);
-	neighbors[0] = get_map_char(map, x - 1, y, width, height);
-	neighbors[1] = get_map_char(map, x + 1, y, width, height);
-	neighbors[2] = get_map_char(map, x, y - 1, width, height);
-	neighbors[3] = get_map_char(map, x, y + 1, width, height);
-	if (neighbors[0] == CELL_SPACE || neighbors[1] == CELL_SPACE ||
-		neighbors[2] == CELL_SPACE || neighbors[3] == CELL_SPACE)
+	neighbors[0] = get_map_char(map, (t_point){p.x - 1, p.y}, width, height);
+	neighbors[1] = get_map_char(map, (t_point){p.x + 1, p.y}, width, height);
+	neighbors[2] = get_map_char(map, (t_point){p.x, p.y - 1}, width, height);
+	neighbors[3] = get_map_char(map, (t_point){p.x, p.y + 1}, width, height);
+	if (neighbors[0] == CELL_SPACE || neighbors[1] == CELL_SPACE
+		|| neighbors[2] == CELL_SPACE || neighbors[3] == CELL_SPACE)
 		return (error_msg("Parse map", "Map not enclosed by walls", NULL));
 	return (SUCCESS);
 }
 
 static int	validate_map_walls(t_program *prog, t_config *config)
 {
-	int	x;
-	int	y;
+	t_point	p;
 
 	if (get_map_dimensions(prog, config->map.grid) == FAILURE)
 		return (FAILURE);
-	y = 0;
-	while (y < config->map.height)
+	p.y = 0;
+	while (p.y < config->map.height)
 	{
-		x = 0;
-		while (x < config->map.width)
+		p.x = 0;
+		while (p.x < config->map.width)
 		{
-			if (get_map_char(config->map.grid, x, y, \
+			if (get_map_char(config->map.grid, p, \
 				config->map.width, config->map.height) == CELL_EMPTY)
-				if (is_position_enclosed(prog, config->map.grid, x, y) == FAILURE)
+				if (is_position_enclosed(prog, config->map.grid, p) == FAILURE)
 					return (FAILURE);
-			x++;
+			p.x++;
 		}
-		y++;
+		p.y++;
 	}
-	if (is_position_enclosed(prog, config->map.grid,
-			config->player_pos.x, config->player_pos.y) == FAILURE)
+	if (is_position_enclosed(prog, config->map.grid, config->player_pos))
 		return (FAILURE);
 	return (SUCCESS);
 }

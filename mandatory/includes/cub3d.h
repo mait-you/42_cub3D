@@ -14,6 +14,7 @@
 # include "../../libft/include/get_next_line.h"
 # include "parsing.h"
 # include "ray_casting.h"
+# include "render.h"
 
 # undef SUCCESS
 # define SUCCESS 0
@@ -105,7 +106,7 @@ struct s_color
 	int					r;
 	int					g;
 	int					b;
-	unsigned int 		rgb;
+	unsigned int		rgb;
 };
 
 struct s_image
@@ -197,20 +198,5 @@ struct s_program
 	t_ray				raycasting;
 	t_keys				keys;
 };
-
-int		on_window_close(t_program *prog);
-int		on_key_press(int keycode, t_program *prog);
-int		on_key_release(int keycode, t_program *prog);
-int		on_game_update(t_program *prog);
-
-
-/* Function prototypes */
-int 	init_mlx_staff(t_program *prog);
-int		draw_background(t_program *prog, t_config *config, t_image *img);
-void	put_pixel(t_image *img, int x, int y, unsigned int color);
-int		ft_abs(int n);
-void	put_block(t_image *img, t_point pos, unsigned int color, int block_size);
-void	draw_border(t_image *img, unsigned int color, int thickness);
-void 	print_config(t_program *prog);
 
 #endif

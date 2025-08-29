@@ -1,14 +1,18 @@
 #include "../../includes/cub3d.h"
 
-int	error_msg(char *msg_type, char *the_error, char *msg)
+void	print_prompt_once(void)
 {
-	static bool printed = false;
+	static bool	printed = false;
 
-	if (CUB3D_PROMPT && printed == false)
+	if (printed == false)
 	{
 		ft_putstr_fd(CUB3D_PROMPT, STDERR_FILENO);
 		printed = true;
 	}
+}
+
+static void	print_error_parts(char *msg_type, char *the_error, char *msg)
+{
 	if (msg_type)
 	{
 		ft_putstr_fd("\e[1;33m", STDERR_FILENO);
@@ -33,6 +37,12 @@ int	error_msg(char *msg_type, char *the_error, char *msg)
 		else
 			ft_putstr_fd(msg, STDERR_FILENO);
 	}
+}
+
+int	error_msg(char *msg_type, char *the_error, char *msg)
+{
+	print_prompt_once();
+	print_error_parts(msg_type, the_error, msg);
 	ft_putstr_fd("\e[0m\n", STDERR_FILENO);
 	return (FAILURE);
 }

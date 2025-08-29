@@ -3,6 +3,7 @@ CFLAGS				= -Wall -Wextra -Werror -fsanitize=address -g #####(do not forget it)#
 LDFLAGS 			= -lmlx -framework OpenGL -framework AppKit
 
 NAME				= cub3D
+LIBFT				= libft/libft.a
 
 OBJ_DIR				= obj/
 LIBFT_OBJDIR		= $(OBJ_DIR)libft/
@@ -20,9 +21,10 @@ WHITE				= \033[0;37m
 BOLD				= \033[1m
 RESET				= \033[0m
 
-HEADERS				= $(INC_DIR)cub3d.h $(INC_DIR)parsing.h $(INC_DIR)render.h
+HEADERS				= $(INC_DIR)cub3d.h $(INC_DIR)parsing.h $(INC_DIR)ray_casting.h \
+					$(INC_DIR)render.h
 LIBFT_HEADERS		= $(LIBFT_INC_DIR)ft_allocate.h $(LIBFT_INC_DIR)get_next_line.h \
-						$(LIBFT_INC_DIR)libft.h
+					$(LIBFT_INC_DIR)libft.h
 
 LIBFT_SRCS = \
 	libft/allocate/ft_allocate.c \
@@ -94,17 +96,21 @@ OBJS = $(SRCS:%.c=$(OBJ_DIR)%.o)
 
 all: $(NAME)
 
-$(NAME): $(LIBFT_OBJS) $(OBJS)
-	$(CC) $(LIBFT_OBJS) $(OBJS) $(LDFLAGS) $(CFLAGS) -o $(NAME)
+$(NAME): $(LIBFT) $(OBJS)
+	$(CC) $(OBJS) $(LIBFT) $(LDFLAGS) $(CFLAGS) -o $(NAME)
 	printf "\n$(GREEN)$(BOLD)Successfully built $(CYAN)$(NAME)$(RESET)\n"
 
+$(LIBFT): $(LIBFT_OBJS)
+	ar rcs $(LIBFT) $(LIBFT_OBJS)
+	printf "\n$(GREEN)$(BOLD)Successfully created $(CYAN)$(LIBFT)$(RESET)\n"
+
 $(OBJ_DIR)libft/%.o: libft/%.c $(LIBFT_HEADERS)
-	@mkdir -p $(dir $@)
+	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 	printf "$(CYAN)[libft]$(RESET) Compiling: $(YELLOW)$<$(RESET)           \r"
 
 $(OBJ_DIR)mandatory/%.o: mandatory/%.c $(HEADERS) $(LIBFT_HEADERS)
-	@mkdir -p $(dir $@)
+	mkdir -p $(dir $@)
 	$(CC) $(CFLAGS) -c $< -o $@
 	printf "$(CYAN)[srcs]$(RESET) Compiling: $(YELLOW)$<$(RESET)           \r"
 
@@ -112,11 +118,14 @@ clean:
 	rm -rf $(OBJ_DIR)
 	printf "$(RED)Cleaned object files$(RESET)\n"
 
-fclean:
-	rm -rf $(OBJ_DIR)
+fclean: clean
 	rm -f $(NAME)
-	printf "$(RED)Cleaned object and binary $(CYAN)$(NAME)$(RESET)\n"
+	rm -f $(LIBFT)
+	printf "$(RED)Cleaned object and binary $(CYAN)$(NAME)$(RESET) and \
+	$(CYAN)$(LIBFT)$(RESET)\n"
 
 re: fclean all
 
+.NOTPARALLEL: re
+.PHONY: all clean fclean re
 .SILENT:
