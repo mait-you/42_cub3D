@@ -1,6 +1,6 @@
 #include "../includes/cub3d.h"
 
-int0	main(int ac, char **av)
+int	main(int ac, char **av)
 {
 	t_program	prog;
 

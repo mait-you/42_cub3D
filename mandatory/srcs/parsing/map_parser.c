@@ -34,7 +34,7 @@ static int	validate_map_line(char *line)
 
 static int	process_player_position(t_program *prog, char c, int x, int y)
 {
-	t_config	*config0;
+	t_config	*config;
 
 	config = &prog->config;
 	if (config->player_pos.x != -1 && config->player_pos.y != -1)

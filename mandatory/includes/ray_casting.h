@@ -13,7 +13,8 @@
 #ifndef RAY_CASTING_H
 # define RAY_CASTING_H
 
-#include "cub3d.h"
+typedef struct s_program	t_program;
+typedef struct s_raycasting	t_ray;
 
 int		init_player(t_program *prog);
 void	render_raycasting(t_program *prog);
