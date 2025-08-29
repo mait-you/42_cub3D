@@ -33,7 +33,6 @@ void	ft_free_args(char **str);
 int		error_msg(char *msg_type, char *the_error, char *msg);
 void	error_cleanup_exit(\
 	t_program *prog, char *msg_type, char *the_error, char *msg);
-int		ft_close(int *fd);
 int		is_emty_line(char *line);
 void	cleanup_exit(t_program *prog);
 

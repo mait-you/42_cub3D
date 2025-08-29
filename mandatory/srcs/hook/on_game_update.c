@@ -6,11 +6,43 @@
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/26 20:19:51 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/29 13:54:38 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
+
+
+static int	is_wall(t_program *prog, double x, double y)
+{
+	return (prog->config.map.grid[(int)y][(int)x] != '0');
+}
+
+static int	check_corner_collision(t_program *prog, double nx, double ny)
+{
+	t_collision collision = prog->collision;
+
+	collision.dx = 0.0;
+	collision.dy = 0.0;
+	collision.cell_x = (int)prog->player.pos_x;
+	collision.cell_y = (int)prog->player.pos_y;
+	collision.dx = nx - prog->player.pos_x;
+	collision.dy = ny - prog->player.pos_y;
+
+	if (collision.dx > 0)
+		collision.corner_x = collision.cell_x + 1.0;
+	else
+		collision.corner_x = collision.cell_x + 0;
+	if (collision.dy > 0)
+		collision.corner_y = collision.cell_y + 1.0;
+	else
+		collision.corner_y = collision.cell_y + 0;
+	collision.diff_x = nx - collision.corner_x;
+	collision.diff_y = ny - collision.corner_y;
+	collision.dist = sqrt(collision.diff_x * collision.diff_x + collision.diff_y * collision.diff_y);
+
+	return (collision.dist < PLAYER_RADIUS);
+}
 
 void	handle_player_movement(t_program *prog)
 {
@@ -43,11 +75,12 @@ void	handle_player_movement(t_program *prog)
 		camera_rotation(prog, KEY_LEFT);
 	else if (prog->keys.right)
 		camera_rotation(prog, KEY_RIGHT);
-	if (prog->config.map.grid[(int)new_pos_y][(int)new_pos_x] == '0')
-	{
+
+	if (!is_wall(prog, new_pos_x, prog->player.pos_y) && !check_corner_collision(prog, new_pos_x, prog->player.pos_y))
 		prog->player.pos_x = new_pos_x;
+
+	if (!is_wall(prog, prog->player.pos_x, new_pos_y) && !check_corner_collision(prog, prog->player.pos_x, new_pos_y))
 		prog->player.pos_y = new_pos_y;
-	}
 }
 
 int	on_game_update(t_program *prog)

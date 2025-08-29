@@ -12,19 +12,20 @@
 
 #include "../../includes/cub3d.h"
 
-int load_xpm(t_program *prog, t_texture *texture)
+int	load_xpm(t_program *prog, t_texture *texture)
 {
-	texture->img.img_ptr = mlx_xpm_file_to_image(
-		prog->mlx_ptr, texture->path, &texture->img.width, &texture->img.height);
+	texture->img.img_ptr = mlx_xpm_file_to_image(prog->mlx_ptr, texture->path,
+			&texture->img.width, &texture->img.height);
 	if (!texture->img.img_ptr)
 		return (error_msg("MLX Error", "Failed to load texture", NULL));
 	texture->img.addr = mlx_get_data_addr(texture->img.img_ptr,
-        &texture->img.bits_per_pixel, &texture->img.size_line, &texture->img.endian);
-	texture->img.init =true;
+			&texture->img.bits_per_pixel, &texture->img.size_line,
+			&texture->img.endian);
+	texture->img.init = true;
 	return (SUCCESS);
 }
 
-int init_textures(t_program *prog, t_config *config)
+int	init_textures(t_program *prog, t_config *config)
 {
 	int	i;
 
@@ -39,7 +40,7 @@ int init_textures(t_program *prog, t_config *config)
 	return (SUCCESS);
 }
 
-int init_mlx_staff(t_program *prog)
+int	init_mlx_staff(t_program *prog)
 {
 	prog->mlx_ptr = mlx_init();
 	if (!prog->mlx_ptr)

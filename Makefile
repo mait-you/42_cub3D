@@ -88,8 +88,8 @@ SRCS = \
 	mandatory/srcs/parsing/map_validator.c \
 	mandatory/srcs/parsing/config_parser.c \
 	mandatory/srcs/render/render_background.c \
-	mandatory/srcs/render/render.c \
-	mandatory/srcs/raycasting/raycast.c
+	mandatory/srcs/raycasting/raycast.c \
+	mandatory/srcs/raycasting/dda_algo.c
 
 LIBFT_OBJS = $(LIBFT_SRCS:%.c=$(OBJ_DIR)%.o)
 OBJS = $(SRCS:%.c=$(OBJ_DIR)%.o)

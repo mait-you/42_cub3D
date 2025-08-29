@@ -47,8 +47,6 @@ int	draw_background(t_program *prog, t_config *config, t_image *img)
 	img->addr = mlx_get_data_addr(img->img_ptr,
 			&img->bits_per_pixel, &img->size_line, &img->endian);
 	fill_background(config, img);
-	
 	mlx_put_image_to_window(prog->mlx_ptr, prog->win_ptr, img->img_ptr, 0, 0);
 	return (SUCCESS);
 }
-

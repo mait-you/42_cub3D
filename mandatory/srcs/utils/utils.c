@@ -14,53 +14,53 @@
 
 void print_map_blueprint(t_program *prog)
 {
-    int i = 0;
-    int j = 0;
-    int map_width = 0;
-    int map_height = 0;
+	int i = 0;
+	int j = 0;
+	int map_width = 0;
+	int map_height = 0;
 
-    while (prog->config.map.grid && prog->config.map.grid[map_height])
-        map_height++;
-    if (map_height > 0)
-    {
-        while (prog->config.map.grid[0][map_width])
-            map_width++;
-    }
-    printf("         ");
-    printf("\n");
-    printf("         ");
-    for (j = 0; j < map_width; j++)
-        printf("\e[90m %03d \e[0m", j);
-    printf("\n");
-    printf("         ");
-    for (j = 0; j < map_width; j++)
-        printf("━━━━━");
-    printf("\n");
+	while (prog->config.map.grid && prog->config.map.grid[map_height])
+		map_height++;
+	if (map_height > 0)
+	{
+		while (prog->config.map.grid[0][map_width])
+			map_width++;
+	}
+	printf("         ");
+	printf("\n");
+	printf("         ");
+	for (j = 0; j < map_width; j++)
+		printf("\e[90m %03d \e[0m", j);
+	printf("\n");
+	printf("         ");
+	for (j = 0; j < map_width; j++)
+		printf("━━━━━");
+	printf("\n");
 
-    i = 0;
-    while (prog->config.map.grid && prog->config.map.grid[i])
-    {
-        printf("\e[90m%03d\e[0m┃", i);
-        j = 0;
-        while (prog->config.map.grid[i][j])
-        {
-            char cell = prog->config.map.grid[i][j];
-            switch(cell)
-            {
-                case '1':
-                    printf("\e[41m[ 1 ]\e[0m");
-                    break;
-                case '0':
-                    printf("\e[44m[ 0 ]\e[0m");
-                    break;
-                default:
-                    printf("  %c  ", cell);
-            }
-            j++;
-        }
-        printf("\n");
-        i++;
-    }
+	i = 0;
+	while (prog->config.map.grid && prog->config.map.grid[i])
+	{
+		printf("\e[90m%03d\e[0m┃", i);
+		j = 0;
+		while (prog->config.map.grid[i][j])
+		{
+			char cell = prog->config.map.grid[i][j];
+			switch(cell)
+			{
+				case '1':
+					printf("\e[41m[ 1 ]\e[0m");
+					break;
+				case '0':
+					printf("\e[44m[ 0 ]\e[0m");
+					break;
+				default:
+					printf("  %c  ", cell);
+			}
+			j++;
+		}
+		printf("\n");
+		i++;
+	}
 }
 
 void print_config(t_program *prog)
@@ -93,5 +93,3 @@ void print_config(t_program *prog)
 	printf("\t\e[90mX\e[0m [%d]\n", prog->config.player_pos.x);
 	printf("\n");
 }
-
-

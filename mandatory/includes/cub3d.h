@@ -1,20 +1,32 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
+/*   Updated: 2025/08/29 17:15:33 by muidbell         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef CUB3D_H
 # define CUB3D_H
 
-# include <mlx.h>
-# include <stdio.h>
-# include <stdbool.h>
-# include <errno.h>
-# include <limits.h>
-# include <unistd.h>
-# include <string.h>
-# include <math.h>
-# include <fcntl.h>
-# include "../../libft/include/libft.h"
 # include "../../libft/include/get_next_line.h"
+# include "../../libft/include/libft.h"
 # include "parsing.h"
 # include "ray_casting.h"
 # include "render.h"
+# include <errno.h>
+# include <fcntl.h>
+# include <limits.h>
+# include <math.h>
+# include <mlx.h>
+# include <stdbool.h>
+# include <stdio.h>
+# include <string.h>
+# include <unistd.h>
 
 # undef SUCCESS
 # define SUCCESS 0
@@ -37,6 +49,8 @@
 # define WALK_SPEED 0.05
 # undef ROTATION_SPEED
 # define ROTATION_SPEED 0.05
+# undef PLAYER_RADIUS
+# define PLAYER_RADIUS 0.01
 
 # undef KEY_W
 # define KEY_W 13
@@ -53,22 +67,23 @@
 # undef KEY_ESC
 # define KEY_ESC 53
 
-typedef struct s_program		t_program;
-typedef struct s_config			t_config;
-typedef struct s_color			t_color;
-typedef enum e_dir				t_dir;
-typedef struct s_point			t_point;
-typedef enum e_err_code			t_err_code;
-typedef enum e_cell_type		t_cell_type;
-typedef struct s_texture		t_texture;
-typedef struct s_image			t_image;
-typedef struct s_map			t_map;
-typedef struct s_player			t_player;
-typedef struct s_raycasting		t_ray;
-typedef struct s_keys			t_keys;
+typedef struct s_program	t_program;
+typedef struct s_config		t_config;
+typedef struct s_color		t_color;
+typedef enum e_dir			t_dir;
+typedef struct s_point		t_point;
+typedef enum e_err_code		t_err_code;
+typedef enum e_cell_type	t_cell_type;
+typedef struct s_texture	t_texture;
+typedef struct s_image		t_image;
+typedef struct s_map		t_map;
+typedef struct s_player		t_player;
+typedef struct s_raycasting	t_ray;
+typedef struct s_keys		t_keys;
+typedef struct s_collision	t_collision;
+typedef struct s_dir_plane	t_dir_plane;
 
-// can't change it mf
-enum e_dir
+enum				e_dir
 {
 	NO_DIR = -1,
 	NORTH,
@@ -77,7 +92,7 @@ enum e_dir
 	EAST,
 };
 
-enum e_cell_type
+enum				e_cell_type
 {
 	CELL_EMPTY = '0',
 	CELL_WALL = '1',
@@ -88,115 +103,137 @@ enum e_cell_type
 	CELL_PLAYER_W = 'W',
 };
 
-struct s_point
+struct				s_point
 {
-	int					x;
-	int					y;
+	int				x;
+	int				y;
 };
 
-struct s_map
+struct				s_map
 {
-	char				**grid;
-	int					width;
-	int					height;
+	char			**grid;
+	int				width;
+	int				height;
 };
 
-struct s_color
+struct				s_color
 {
-	int					r;
-	int					g;
-	int					b;
-	unsigned int		rgb;
+	int				r;
+	int				g;
+	int				b;
+	unsigned int	rgb;
 };
 
-struct s_image
+struct				s_image
 {
-	void				*img_ptr;
-	char				*addr;
-	int					width;
-	int					height;
-	int					bits_per_pixel;
-	int					size_line;
-	int					endian;
-	bool				init;
+	void			*img_ptr;
+	char			*addr;
+	int				width;
+	int				height;
+	int				bits_per_pixel;
+	int				size_line;
+	int				endian;
+	bool			init;
 };
 
-struct s_texture
+struct				s_texture
 {
-	t_image				img;
-	char				*path;
-	int					tex_x;
-	int					tex_y;
-	int					offset;
-	double				tex_pos;
-	double				tex_step;
-	int					y;
-	unsigned int		color;
+	t_image			img;
+	char			*path;
+	int				tex_x;
+	int				tex_y;
+	int				offset;
+	double			tex_pos;
+	double			tex_step;
+	int				y;
+	unsigned int	color;
 };
 
-struct s_config
+struct				s_config
 {
-	t_texture			textures[DIR_COUNT];
-	t_color				floor_color;
-	t_color				ceiling_color;
-	t_point				player_pos;
-	t_dir				player_dir;
-	t_map				map;
+	t_texture		textures[DIR_COUNT];
+	t_color			floor_color;
+	t_color			ceiling_color;
+	t_point			player_pos;
+	t_dir			player_dir;
+	t_map			map;
 };
 
-struct s_player
+struct				s_player
 {
-	double				pos_x;
-	double				pos_y;
-	double				dir_x;
-	double				dir_y;
-	double				plane_x;
-	double				plane_y;
+	double			pos_x;
+	double			pos_y;
+	double			dir_x;
+	double			dir_y;
+	double			plane_x;
+	double			plane_y;
 };
 
-struct s_raycasting
+struct				s_raycasting
 {
-	double				camera_x;
-	double				raydir_x;
-	double				raydir_y;
-	int					map_x;
-	int					map_y;
-	double				delta_x;
-	double				delta_y;
-	double				sidedist_x;
-	double				sidedist_y;
-	double				step_x;
-	double				step_y;
-	bool				hit;
-	int					side;
-	double				perp_wall_dist;
-	int					line_height;
-	int					draw_start;
-	int					draw_end;
-	int					wall_dir;
-	double				wall_x;
+	double			camera_x;
+	double			raydir_x;
+	double			raydir_y;
+	int				map_x;
+	int				map_y;
+	double			delta_x;
+	double			delta_y;
+	double			sidedist_x;
+	double			sidedist_y;
+	double			step_x;
+	double			step_y;
+	bool			hit;
+	int				side;
+	double			perp_wall_dist;
+	int				line_height;
+	int				draw_start;
+	int				draw_end;
+	int				wall_dir;
+	double			wall_x;
 };
 
-struct s_keys
+struct				s_keys
 {
-	bool		w;
-	bool		s;
-	bool		a;
-	bool		d;
-	bool		left;
-	bool		right;
+	bool			w;
+	bool			s;
+	bool			a;
+	bool			d;
+	bool			left;
+	bool			right;
 };
 
-struct s_program
+struct				s_collision
 {
-	void				*mlx_ptr;
-	void				*win_ptr;
-	t_image				img_background;
-	char				*file_path;
-	t_config			config;
-	t_player			player;
-	t_ray				raycasting;
-	t_keys				keys;
+	int				cell_x;
+	int				cell_y;
+	double			corner_x;
+	double			corner_y;
+	double			diff_x;
+	double			diff_y;
+	double			dx;
+	double			dy;
+	double			dist;
 };
 
-#endif
+struct				s_dir_plane
+{
+	double			dir_x;
+	double			dir_y;
+	double			plane_x;
+	double			plane_y;
+};
+
+struct				s_program
+{
+	void			*mlx_ptr;
+	void			*win_ptr;
+	t_image			img_background;
+	char			*file_path;
+	t_config		config;
+	t_player		player;
+	t_ray			raycasting;
+	t_keys			keys;
+	t_collision		collision;
+};
+
+#endif /* CUB3D_H */
