@@ -80,7 +80,6 @@ SRCS = \
 	mandatory/srcs/init/init_player.c \
 	mandatory/srcs/utils/parsing_utils.c \
 	mandatory/srcs/utils/render_utils.c \
-	mandatory/srcs/utils/utils.c \
 	mandatory/srcs/parsing/parsing.c \
 	mandatory/srcs/parsing/texture_parser.c \
 	mandatory/srcs/parsing/color_parser.c \

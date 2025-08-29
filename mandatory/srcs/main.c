@@ -12,7 +12,6 @@ int	main(int ac, char **av)
 		cleanup_exit(&prog);
 	if (init_player(&prog))
 		cleanup_exit(&prog);
-	print_config(&prog);
 	mlx_hook(prog.win_ptr, 17, 0, on_window_close, &prog);
 	mlx_hook(prog.win_ptr, 2, 0, on_key_press, &prog);
 	mlx_hook(prog.win_ptr, 3, 0, on_key_release, &prog);

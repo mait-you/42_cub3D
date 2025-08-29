@@ -25,6 +25,5 @@ int		on_game_update(t_program *prog);
 int		init_mlx_staff(t_program *prog);
 int		draw_background(t_program *prog, t_config *config, t_image *img);
 void	put_pixel(t_image *img, int x, int y, unsigned int color);
-void	print_config(t_program *prog);
 
 #endif /* RENDER_H */
