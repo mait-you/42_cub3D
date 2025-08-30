@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 10:53:06 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 17:01:15 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,5 +91,6 @@ int	on_game_update(t_program *prog)
 {
 	handle_player_movement(prog);
 	render_raycasting(prog);
+	render_minimap(prog);
 	return (SUCCESS);
 }

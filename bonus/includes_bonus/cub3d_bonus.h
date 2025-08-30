@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 18:38:56 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 20:17:01 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ typedef struct s_keys		t_keys;
 typedef struct s_collision	t_collision;
 typedef struct s_dir_plane	t_dir_plane;
 typedef struct s_door		t_door;
+typedef struct s_minimap	t_minimap;
 
 # include "../../libft/include/get_next_line.h"
 # include "../../libft/include/libft.h"
@@ -84,6 +85,19 @@ typedef struct s_door		t_door;
 # define KEY_RIGHT 124
 # undef KEY_ESC
 # define KEY_ESC 53
+
+# undef MINIMAP_SCALE
+# define MINIMAP_SCALE 16
+# undef MINIMAP_WIDTH
+# define MINIMAP_WIDTH (MINIMAP_SCALE * 10)
+# undef MINIMAP_HEIGHT
+# define MINIMAP_HEIGHT (MINIMAP_SCALE * 8)
+# undef MINIMAP_BORDER_WIDTH
+# define MINIMAP_BORDER_WIDTH 1
+# undef PLAYER_SIZE
+# define PLAYER_SIZE 5
+# undef MOVE_STEP
+# define MOVE_STEP WALK_SPEED * 2
 
 enum				e_dir
 {
@@ -236,6 +250,17 @@ struct				s_door
 	bool			is_ver_hor;
 };
 
+struct s_minimap
+{
+	t_image				minimap_img;
+	t_point				offset;
+	unsigned int		wall;
+	unsigned int		floor;
+	unsigned int		space;
+	unsigned int		border;
+	unsigned int		player;
+};
+
 struct				s_program
 {
 	void			*mlx_ptr;
@@ -250,6 +275,8 @@ struct				s_program
 	int				number_of_doors;
 	long			delta_time;
 	t_door			*doors;
+	int				number_of_dors;
+	t_minimap		minimap;
 };
 
 #endif /* CUB3D_H */

@@ -4,6 +4,8 @@ SO ./textures/wall_S.xpm
 WE ./textures/wall_W.xpm
 EA   ./textures/wall_E.xpm
 
+
+
 F 71, 79, 150
 C 31, 37, 100
 
