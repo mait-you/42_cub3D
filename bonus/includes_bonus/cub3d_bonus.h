@@ -6,18 +6,13 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 12:48:09 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 15:51:06 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_BONUS_H
 # define CUB3D_BONUS_H
 
-# include "../../libft/include/get_next_line.h"
-# include "../../libft/include/libft.h"
-# include "parsing_bonus.h"
-# include "ray_casting_bonus.h"
-# include "render_bonus.h"
 # include <errno.h>
 # include <fcntl.h>
 # include <limits.h>
@@ -27,6 +22,29 @@
 # include <stdio.h>
 # include <string.h>
 # include <unistd.h>
+
+typedef struct s_program	t_program;
+typedef struct s_config		t_config;
+typedef struct s_color		t_color;
+typedef enum e_dir			t_dir;
+typedef struct s_point		t_point;
+typedef enum e_err_code		t_err_code;
+typedef enum e_cell_type	t_cell_type;
+typedef struct s_texture	t_texture;
+typedef struct s_image		t_image;
+typedef struct s_map		t_map;
+typedef struct s_player		t_player;
+typedef struct s_raycasting	t_ray;
+typedef struct s_keys		t_keys;
+typedef struct s_collision	t_collision;
+typedef struct s_dir_plane	t_dir_plane;
+typedef struct s_dor		t_dor;
+
+# include "../../libft/include/get_next_line.h"
+# include "../../libft/include/libft.h"
+# include "parsing_bonus.h"
+# include "ray_casting_bonus.h"
+# include "render_bonus.h"
 
 # undef SUCCESS
 # define SUCCESS 0
@@ -43,8 +61,8 @@
 # define DIR_COUNT 4
 # undef VERTICAL
 # define VERTICAL 0
-# undef HORIZONTEL
-# define HORIZONTEL 1
+# undef HORIZONTAL
+# define HORIZONTAL 1
 # undef WALK_SPEED
 # define WALK_SPEED 0.06
 # undef ROTATION_SPEED
@@ -66,23 +84,6 @@
 # define KEY_RIGHT 124
 # undef KEY_ESC
 # define KEY_ESC 53
-
-typedef struct s_program	t_program;
-typedef struct s_config		t_config;
-typedef struct s_color		t_color;
-typedef enum e_dir			t_dir;
-typedef struct s_point		t_point;
-typedef enum e_err_code		t_err_code;
-typedef enum e_cell_type	t_cell_type;
-typedef struct s_texture	t_texture;
-typedef struct s_image		t_image;
-typedef struct s_map		t_map;
-typedef struct s_player		t_player;
-typedef struct s_raycasting	t_ray;
-typedef struct s_keys		t_keys;
-typedef struct s_collision	t_collision;
-typedef struct s_dir_plane	t_dir_plane;
-typedef struct s_dor		t_dor;
 
 enum				e_dir
 {
@@ -227,8 +228,7 @@ struct				s_dir_plane
 
 struct				s_dor
 {
-	int				dor_x;
-	int				dor_y;
+	t_point			dor_pos;
 	bool			dor_state;
 	double			door_progress;
 	bool			is_ver_hor;
@@ -245,7 +245,8 @@ struct				s_program
 	t_ray			raycasting;
 	t_keys			keys;
 	t_collision		collision;
-	t_dor			dor;
+	int				number_of_dors;
+	t_dor			*dors;
 };
 
 #endif /* CUB3D_H */

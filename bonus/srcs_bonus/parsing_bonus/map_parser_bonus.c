@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 14:16:56 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 15:27:06 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ static int	validate_map_line(char *line)
 		emty_line_in_map = true;
 	while (line[i])
 	{
-		if (!ft_strchr("01 NSEW", line[i]))
+		if (!ft_strchr("01 NSEWD", line[i]))
 			return (error_msg("Parse map", "Invalid character in map", line));
 		i++;
 	}
@@ -103,10 +103,13 @@ int	parse_map_line(t_program *prog, char *line)
 				return (FAILURE);
 			line[x] = '0';
 		}
+		if (line[x] == CELL_DOOR)
+			prog->number_of_dors++;
 		x++;
 	}
 	y++;
-	if (is_emty_line(line) == FAILURE)
-		add_map_line(&prog->config, line, y);
+	add_map_line(&prog->config, line, y);
+	prog->dors = (t_dor *)ft_allocate(\
+		prog->number_of_dors * sizeof(t_dor), ALLOCATE, NULL);
 	return (SUCCESS);
 }

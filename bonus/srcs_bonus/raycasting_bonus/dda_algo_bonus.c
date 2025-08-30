@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 10:53:49 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 15:51:19 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	perform_dda(t_program *prog)
 		{
 			ray->sidedist_y += ray->delta_y;
 			ray->map_y += ray->step_y;
-			ray->side = HORIZONTEL;
+			ray->side = HORIZONTAL;
 		}
 		if (prog->config.map.grid[ray->map_y][ray->map_x] == '1')
 			ray->hit = true;

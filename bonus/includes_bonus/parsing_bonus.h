@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:33 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 10:25:39 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 15:20:43 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # define WHITE_SPACES " \t\n\v\f\r"
 
 typedef struct s_program		t_program;
+typedef struct s_point		t_point;
 
 int		parsing(t_program *prog, int ac, char **av);
 int		parse_config_file(t_program *prog);
@@ -29,6 +30,8 @@ int		count_args(char **words);
 int		is_emty_line(char *line);
 int		skip_spaces(char **str);
 void	ft_free_args(char **str);
+char	get_map_char(char **map, t_point p, int width, int height);
+int		get_map_dimensions(t_program *prog, char **map);
 
 int		error_msg(char *msg_type, char *the_error, char *msg);
 void	error_cleanup_exit(\

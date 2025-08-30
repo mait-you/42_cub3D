@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 14:25:28 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 14:34:43 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,6 @@ int	parse_map_line(t_program *prog, char *line)
 		x++;
 	}
 	y++;
-	if (is_emty_line(line) == FAILURE)
-		add_map_line(&prog->config, line, y);
+	add_map_line(&prog->config, line, y);
 	return (SUCCESS);
 }
