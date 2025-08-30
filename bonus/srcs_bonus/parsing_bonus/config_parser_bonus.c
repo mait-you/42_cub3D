@@ -1,0 +1,75 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   config_parser.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
+/*   Updated: 2025/08/10 10:11:58 by mait-you         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../../includes/cub3d.h"
+
+static int	is_texture_line(char *line)
+{
+	skip_spaces(&line);
+	return (ft_strncmp(line, "NO", 2) == 0 \
+			|| ft_strncmp(line, "SO", 2) == 0 \
+			|| ft_strncmp(line, "WE", 2) == 0 \
+			|| ft_strncmp(line, "EA", 2) == 0);
+}
+
+static int	is_color_line(char *line)
+{
+	skip_spaces(&line);
+	return (*line == 'F' || *line == 'C');
+}
+
+static int	process_config_line(t_program *prog, char *line)
+{
+	static bool	map_started = false;
+
+	if (!map_started && is_emty_line(line) == SUCCESS)
+		return (SUCCESS);
+	if (map_started)
+	{
+		if (is_texture_line(line) || is_color_line(line))
+			return (error_msg("Error", "Map must be the last element", NULL));
+		return (parse_map_line(prog, line));
+	}
+	if (is_texture_line(line))
+		return (parse_texture_line(prog, line));
+	if (is_color_line(line))
+		return (parse_color_line(prog, line));
+	map_started = true;
+	return (parse_map_line(prog, line));
+}
+
+int	parse_config_file(t_program *prog)
+{
+	int		fd;
+	int		lines;
+	char	*line;
+
+	fd = open(prog->file_path, O_RDONLY);
+	if (fd == -1)
+		return (error_msg("Error", "Cannot open file", prog->file_path));
+	line = get_next_line(fd);
+	lines = 0;
+	while (line)
+	{
+		if (process_config_line(prog, line) == FAILURE)
+		{
+			line = ft_allocate(0, FREE_ONE, line);
+			close(fd);
+			return (FAILURE);
+		}
+		ft_allocate(0, FREE_ONE, line);
+		line = get_next_line(fd);
+		lines++;
+	}
+	close(fd);
+	return (validate_config(prog));
+}

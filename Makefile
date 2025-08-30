@@ -3,12 +3,14 @@ CFLAGS				= -Wall -Wextra -Werror -fsanitize=address -g #####(do not forget it)#
 LDFLAGS 			= -lmlx -framework OpenGL -framework AppKit
 
 NAME				= cub3D
+BONUS				= cub3D_bonus
 LIBFT				= libft/libft.a
 
 OBJ_DIR				= obj/
 LIBFT_OBJDIR		= $(OBJ_DIR)libft/
 
 INC_DIR				= mandatory/includes/
+BONUS_INC_DIR		= bonus/includes/
 LIBFT_INC_DIR		= libft/include/
 
 RED					= \033[0;31m
@@ -23,6 +25,8 @@ RESET				= \033[0m
 
 HEADERS				= $(INC_DIR)cub3d.h $(INC_DIR)parsing.h $(INC_DIR)ray_casting.h \
 					$(INC_DIR)render.h
+BONUS_HEADERS		= $(BONUS_INC_DIR)cub3d_bonus.h $(BONUS_INC_DIR)parsing_bonus.h $(BONUS_INC_DIR)ray_casting_bonus.h \
+					$(BONUS_INC_DIR)render_bonus.h
 LIBFT_HEADERS		= $(LIBFT_INC_DIR)ft_allocate.h $(LIBFT_INC_DIR)get_next_line.h \
 					$(LIBFT_INC_DIR)libft.h
 
@@ -90,14 +94,43 @@ SRCS = \
 	mandatory/srcs/raycasting/raycast.c \
 	mandatory/srcs/raycasting/dda_algo.c
 
+BONUS_SRCS = \
+	bonus/srcs_bonus/main_bonus.c \
+	bonus/srcs_bonus/cleanup_bonus/error_msg_bonus.c \
+	bonus/srcs_bonus/cleanup_bonus/error_cleanup_bonus.c \
+	bonus/srcs_bonus/hook_bonus/on_game_update_bonus.c \
+	bonus/srcs_bonus/hook_bonus/on_key_press_bonus.c \
+	bonus/srcs_bonus/hook_bonus/on_window_close_bonus.c \
+	bonus/srcs_bonus/hook_bonus/cam_rotation_bonus.c \
+	bonus/srcs_bonus/init_bonus/init_bonus.c \
+	bonus/srcs_bonus/init_bonus/init_player_bonus.c \
+	bonus/srcs_bonus/utils_bonus/parsing_utils_bonus.c \
+	bonus/srcs_bonus/utils_bonus/render_utils_bonus.c \
+	bonus/srcs_bonus/parsing_bonus/parsing_bonus.c \
+	bonus/srcs_bonus/parsing_bonus/texture_parser_bonus.c \
+	bonus/srcs_bonus/parsing_bonus/color_parser_bonus.c \
+	bonus/srcs_bonus/parsing_bonus/map_parser_bonus.c \
+	bonus/srcs_bonus/parsing_bonus/map_validator_bonus.c \
+	bonus/srcs_bonus/parsing_bonus/config_parser_bonus.c \
+	bonus/srcs_bonus/render_bonus/render_background_bonus.c \
+	bonus/srcs_bonus/raycasting_bonus/raycast_bonus.c \
+	bonus/srcs_bonus/raycasting_bonus/dda_algo_bonus.c
+
 LIBFT_OBJS = $(LIBFT_SRCS:%.c=$(OBJ_DIR)%.o)
 OBJS = $(SRCS:%.c=$(OBJ_DIR)%.o)
+BONUS_OBJS = $(BONUS_SRCS:%.c=$(OBJ_DIR)%.o)
 
 all: $(NAME)
 
 $(NAME): $(LIBFT) $(OBJS)
 	$(CC) $(OBJS) $(LIBFT) $(LDFLAGS) $(CFLAGS) -o $(NAME)
 	printf "\n$(GREEN)$(BOLD)Successfully built $(CYAN)$(NAME)$(RESET)\n"
+
+bonus: $(BONUS)
+
+$(BONUS): $(LIBFT) $(BONUS_OBJS)
+	$(CC) $(BONUS_OBJS) $(LIBFT) $(LDFLAGS) $(CFLAGS) -o $(BONUS)
+	printf "\n$(GREEN)$(BOLD)Successfully built $(CYAN)$(BONUS)$(RESET)\n"
 
 $(LIBFT): $(LIBFT_OBJS)
 	ar rcs $(LIBFT) $(LIBFT_OBJS)
@@ -113,18 +146,23 @@ $(OBJ_DIR)mandatory/%.o: mandatory/%.c $(HEADERS) $(LIBFT_HEADERS)
 	$(CC) $(CFLAGS) -c $< -o $@
 	printf "$(CYAN)[srcs]$(RESET) Compiling: $(YELLOW)$<$(RESET)           \r"
 
+$(OBJ_DIR)bonus/%.o: bonus/%.c $(BONUS_HEADERS) $(LIBFT_HEADERS)
+	mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -c $< -o $@
+	printf "$(CYAN)[bonus]$(RESET) Compiling: $(YELLOW)$<$(RESET)           \r"
+
 clean:
 	rm -rf $(OBJ_DIR)
 	printf "$(RED)Cleaned object files$(RESET)\n"
 
 fclean: clean
 	rm -f $(NAME)
+	rm -f $(BONUS)
 	rm -f $(LIBFT)
-	printf "$(RED)Cleaned object and binary $(CYAN)$(NAME)$(RESET) and \
-	$(CYAN)$(LIBFT)$(RESET)\n"
+	printf "$(RED)Cleaned object and binary $(CYAN)$(NAME)$(RESET), $(CYAN)$(BONUS)$(RESET) and $(CYAN)$(LIBFT)$(RESET)\n"
 
 re: fclean all
 
 .NOTPARALLEL: re
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re
 .SILENT:
