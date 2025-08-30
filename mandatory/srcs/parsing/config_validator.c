@@ -1,17 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   map_validator.c                                    :+:      :+:    :+:   */
+/*   config_validator.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/10 10:11:58 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 14:24:13 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
+/*
+ * Find map width and height
+ */
 static int	get_map_dimensions(t_program *prog, char **map)
 {
 	int	y;
@@ -40,6 +43,9 @@ static int	get_map_dimensions(t_program *prog, char **map)
 	return (SUCCESS);
 }
 
+/*
+ * Get character at map position
+ */
 static char	get_map_char(char **map, t_point p, int width, int height)
 {
 	if (p.y < 0 || p.y >= height)
@@ -49,6 +55,9 @@ static char	get_map_char(char **map, t_point p, int width, int height)
 	return (map[p.y][p.x]);
 }
 
+/*
+ * Check if position is closed by walls
+ */
 static int	is_position_enclosed(t_program *prog, char **map, t_point p)
 {
 	char	neighbors[4];
@@ -69,6 +78,9 @@ static int	is_position_enclosed(t_program *prog, char **map, t_point p)
 	return (SUCCESS);
 }
 
+/*
+ * Check if map is surrounded by walls
+ */
 static int	validate_map_walls(t_program *prog, t_config *config)
 {
 	t_point	p;
@@ -94,6 +106,9 @@ static int	validate_map_walls(t_program *prog, t_config *config)
 	return (SUCCESS);
 }
 
+/*
+ * Check if all config is complete
+ */
 int	validate_config(t_program *prog)
 {
 	int	ex;

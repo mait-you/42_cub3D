@@ -6,12 +6,15 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 10:53:34 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 14:09:39 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
+/*
+ * Check if a line contains texture information (NO, SO, WE, EA)
+ */
 static int	is_texture_line(char *line)
 {
 	skip_spaces(&line);
@@ -21,12 +24,18 @@ static int	is_texture_line(char *line)
 			|| ft_strncmp(line, "EA", 2) == 0);
 }
 
+/*
+ * Check if a line contains color information (F, C)
+ */
 static int	is_color_line(char *line)
 {
 	skip_spaces(&line);
 	return (*line == 'F' || *line == 'C');
 }
 
+/*
+ * Process each line from the config file and decide what to do with it
+ */
 static int	process_config_line(t_program *prog, char *line)
 {
 	static bool	map_started = false;
@@ -47,6 +56,9 @@ static int	process_config_line(t_program *prog, char *line)
 	return (parse_map_line(prog, line));
 }
 
+/*
+ * Main function: read and parse the whole config file
+ */
 int	parse_config_file(t_program *prog)
 {
 	int		fd;

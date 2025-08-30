@@ -6,53 +6,15 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 12:49:43 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 14:16:56 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-static int	validate_map_line(char *line)
-{
-	static bool	emty_line_in_map = false;
-	int			i;
-
-	i = 0;
-	skip_spaces(&line);
-	if (!*line)
-		emty_line_in_map = true;
-	while (line[i])
-	{
-		if (!ft_strchr("01 NSEWD", line[i]))
-			return (error_msg("Parse map", "Invalid character in map", line));
-		i++;
-	}
-	if (*line && emty_line_in_map)
-		return (error_msg("Error", "empty lines", NULL));
-	return (SUCCESS);
-}
-
-static int	process_player_position(t_program *prog, char c, int x, int y)
-{
-	t_config	*config;
-
-	config = &prog->config;
-	if (config->player_pos.x != -1 && config->player_pos.y != -1)
-		return (error_msg(\
-			"Parse map", "Multiple player positions found", NULL));
-	config->player_pos.x = x;
-	config->player_pos.y = y;
-	if (c == CELL_PLAYER_N)
-		config->player_dir = NORTH;
-	else if (c == CELL_PLAYER_S)
-		config->player_dir = SOUTH;
-	else if (c == CELL_PLAYER_E)
-		config->player_dir = EAST;
-	else if (c == CELL_PLAYER_W)
-		config->player_dir = WEST;
-	return (SUCCESS);
-}
-
+/*
+ * Add new line to map grid
+ */
 static int	add_map_line(t_config *config, char *line, int y)
 {
 	char	**current_map;
@@ -74,6 +36,56 @@ static int	add_map_line(t_config *config, char *line, int y)
 	return (SUCCESS);
 }
 
+/*
+ * Save player starting position and direction
+ */
+static int	process_player_position(t_program *prog, char c, int x, int y)
+{
+	t_config	*config;
+
+	config = &prog->config;
+	if (config->player_pos.x != -1 && config->player_pos.y != -1)
+		return (error_msg(\
+			"Parse map", "Multiple player positions found", NULL));
+	config->player_pos.x = x;
+	config->player_pos.y = y;
+	if (c == CELL_PLAYER_N)
+		config->player_dir = NORTH;
+	else if (c == CELL_PLAYER_S)
+		config->player_dir = SOUTH;
+	else if (c == CELL_PLAYER_E)
+		config->player_dir = EAST;
+	else if (c == CELL_PLAYER_W)
+		config->player_dir = WEST;
+	return (SUCCESS);
+}
+
+/*
+ * Check if map line has only valid characters
+ */
+static int	validate_map_line(char *line)
+{
+	static bool	emty_line_in_map = false;
+	int			i;
+
+	i = 0;
+	skip_spaces(&line);
+	if (!*line)
+		emty_line_in_map = true;
+	while (line[i])
+	{
+		if (!ft_strchr("01 NSEW", line[i]))
+			return (error_msg("Parse map", "Invalid character in map", line));
+		i++;
+	}
+	if (*line && emty_line_in_map)
+		return (error_msg("Error", "empty lines", NULL));
+	return (SUCCESS);
+}
+
+/*
+ * Read one map line and process it
+ */
 int	parse_map_line(t_program *prog, char *line)
 {
 	static int	y = 0;

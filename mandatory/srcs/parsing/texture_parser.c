@@ -6,12 +6,15 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/10 10:11:58 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 14:24:45 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
+/*
+ * Checks if a texture file path is valid
+ */
 static int	validate_texture_path(char *path, char *identifier)
 {
 	int		fd;
@@ -30,6 +33,9 @@ static int	validate_texture_path(char *path, char *identifier)
 	return (SUCCESS);
 }
 
+/*
+ * Sets texture path for one wall direction
+ */
 static int	set_texture_path(t_config *config, char *identifier, char *path)
 {
 	char	**target;
@@ -53,6 +59,9 @@ static int	set_texture_path(t_config *config, char *identifier, char *path)
 	return (SUCCESS);
 }
 
+/*
+ * Reads one line from config file and gets texture information
+ */
 int	parse_texture_line(t_program *prog, char *line)
 {
 	char	**parts;

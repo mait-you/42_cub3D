@@ -88,7 +88,7 @@ SRCS = \
 	mandatory/srcs/parsing/texture_parser.c \
 	mandatory/srcs/parsing/color_parser.c \
 	mandatory/srcs/parsing/map_parser.c \
-	mandatory/srcs/parsing/map_validator.c \
+	mandatory/srcs/parsing/config_validator.c \
 	mandatory/srcs/parsing/config_parser.c \
 	mandatory/srcs/render/render_background.c \
 	mandatory/srcs/raycasting/raycast.c \
@@ -110,7 +110,7 @@ BONUS_SRCS = \
 	bonus/srcs_bonus/parsing_bonus/texture_parser_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/color_parser_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/map_parser_bonus.c \
-	bonus/srcs_bonus/parsing_bonus/map_validator_bonus.c \
+	bonus/srcs_bonus/parsing_bonus/config_validator_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/config_parser_bonus.c \
 	bonus/srcs_bonus/render_bonus/render_background_bonus.c \
 	bonus/srcs_bonus/raycasting_bonus/raycast_bonus.c \

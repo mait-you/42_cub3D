@@ -6,12 +6,15 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/19 15:08:33 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 14:25:28 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
+/*
+ * Add new line to map grid
+ */
 static int	validate_map_line(char *line)
 {
 	static bool	emty_line_in_map = false;
@@ -32,6 +35,9 @@ static int	validate_map_line(char *line)
 	return (SUCCESS);
 }
 
+/*
+ * Save player starting position and direction
+ */
 static int	process_player_position(t_program *prog, char c, int x, int y)
 {
 	t_config	*config;
@@ -53,6 +59,9 @@ static int	process_player_position(t_program *prog, char c, int x, int y)
 	return (SUCCESS);
 }
 
+/*
+ * Check if map line has only valid characters
+ */
 static int	add_map_line(t_config *config, char *line, int y)
 {
 	char	**current_map;
@@ -74,6 +83,9 @@ static int	add_map_line(t_config *config, char *line, int y)
 	return (SUCCESS);
 }
 
+/*
+ * Read one map line and process it
+ */
 int	parse_map_line(t_program *prog, char *line)
 {
 	static int	y = 0;

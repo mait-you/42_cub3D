@@ -6,17 +6,23 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/11 07:42:49 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 14:20:12 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
+/*
+ * Make RGB color from red, green, blue values
+ */
 static int	create_rgb(t_color color)
 {
 	return ((color.r << 16) | (color.g << 8) | color.b);
 }
 
+/*
+ * Get red, green, blue numbers from text
+ */
 static int	parse_color_value(char *str)
 {
 	int		value;
@@ -69,6 +75,9 @@ static int	parse_rgb_values(char *rgb_str, t_color *color)
 	return (SUCCESS);
 }
 
+/*
+ * Save color for floor or ceiling
+ */
 static int	set_color_value(t_config *config, char *identifier, char *rgb_str)
 {
 	t_color	*target_color;
@@ -86,6 +95,9 @@ static int	set_color_value(t_config *config, char *identifier, char *rgb_str)
 	return (parse_rgb_values(rgb_str, target_color));
 }
 
+/*
+ * Read color from config line
+ */
 int	parse_color_line(t_program *prog, char *line)
 {
 	char	*parts[3];
