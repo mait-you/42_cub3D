@@ -114,7 +114,8 @@ BONUS_SRCS = \
 	bonus/srcs_bonus/parsing_bonus/config_parser_bonus.c \
 	bonus/srcs_bonus/render_bonus/render_background_bonus.c \
 	bonus/srcs_bonus/raycasting_bonus/raycast_bonus.c \
-	bonus/srcs_bonus/raycasting_bonus/dda_algo_bonus.c
+	bonus/srcs_bonus/raycasting_bonus/dda_algo_bonus.c \
+	bonus/srcs_bonus/raycasting_bonus/door_animation.c
 
 LIBFT_OBJS = $(LIBFT_SRCS:%.c=$(OBJ_DIR)%.o)
 OBJS = $(SRCS:%.c=$(OBJ_DIR)%.o)

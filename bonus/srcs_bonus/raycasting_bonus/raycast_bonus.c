@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 10:53:52 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 18:15:10 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,8 @@ void	draw_wall_line(t_program *prog, int x)
 	t_texture	texture;
 
 	ray = &prog->raycasting;
+	if (ray->hit_door)
+		texture = prog->config.door_texture;
 	if (ray->wall_dir == NORTH)
 		texture = prog->config.textures[NORTH];
 	else if (ray->wall_dir == SOUTH)
@@ -106,6 +108,7 @@ void	render_raycasting(t_program *prog)
 		prog->img_background.img_ptr = NULL;
 	}
 	draw_background(prog, &prog->config, &prog->img_background);
+	render_door(prog);
 	x = 0;
 	while (x < WIN_WIDTH)
 	{

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_parser_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 15:54:57 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 16:34:39 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,12 +104,12 @@ int	parse_map_line(t_program *prog, char *line)
 			line[x] = '0';
 		}
 		if (line[x] == CELL_DOOR)
-			prog->number_of_dors++;
+			prog->number_of_doors++;
 		x++;
 	}
 	y++;
 	add_map_line(&prog->config, line, y);
-	prog->dors = (t_dor *)ft_allocate(\
-		(prog->number_of_dors * 1) * sizeof(t_dor), ALLOCATE, NULL);
+	prog->doors = (t_door *)ft_allocate(\
+		(prog->number_of_doors * 1) * sizeof(t_door), ALLOCATE, NULL);
 	return (SUCCESS);
 }

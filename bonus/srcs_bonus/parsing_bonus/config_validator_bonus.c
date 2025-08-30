@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config_validator_bonus.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 15:51:37 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 16:33:58 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,16 +29,16 @@ static int	is_door_pos_ver_or_hor(t_program *prog, char **map, t_point p)
 	if (neighbors[0] == CELL_WALL && neighbors[1] == CELL_WALL
 		&& neighbors[2] == CELL_EMPTY && neighbors[3] == CELL_EMPTY )
 	{
-		prog->dors[i].dor_pos = p;
-		prog->dors[i].is_ver_hor = HORIZONTAL;
+		prog->doors[i].door_pos = p;
+		prog->doors[i].is_ver_hor = HORIZONTAL;
 		return (SUCCESS);
 	}
 
 	if (neighbors[2] == CELL_WALL && neighbors[3] == CELL_WALL
 		&& neighbors[0] == CELL_EMPTY && neighbors[1] == CELL_EMPTY)
 	{
-		prog->dors[i].dor_pos = p;
-		prog->dors[i].is_ver_hor = VERTICAL;
+		prog->doors[i].door_pos = p;
+		prog->doors[i].is_ver_hor = VERTICAL;
 		return (SUCCESS);
 	}
 	return (FAILURE);

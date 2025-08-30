@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 15:51:06 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 18:38:56 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ typedef struct s_raycasting	t_ray;
 typedef struct s_keys		t_keys;
 typedef struct s_collision	t_collision;
 typedef struct s_dir_plane	t_dir_plane;
-typedef struct s_dor		t_dor;
+typedef struct s_door		t_door;
 
 # include "../../libft/include/get_next_line.h"
 # include "../../libft/include/libft.h"
@@ -155,6 +155,7 @@ struct				s_texture
 struct				s_config
 {
 	t_texture		textures[DIR_COUNT];
+	t_texture		door_texture;
 	t_color			floor_color;
 	t_color			ceiling_color;
 	t_point			player_pos;
@@ -186,6 +187,7 @@ struct				s_raycasting
 	double			step_x;
 	double			step_y;
 	bool			hit;
+	bool			hit_door;
 	int				side;
 	double			perp_wall_dist;
 	int				line_height;
@@ -226,10 +228,10 @@ struct				s_dir_plane
 	double			plane_y;
 };
 
-struct				s_dor
+struct				s_door
 {
-	t_point			dor_pos;
-	bool			dor_state;
+	t_point			door_pos;
+	bool			door_state;
 	double			door_progress;
 	bool			is_ver_hor;
 };
@@ -245,8 +247,9 @@ struct				s_program
 	t_ray			raycasting;
 	t_keys			keys;
 	t_collision		collision;
-	int				number_of_dors;
-	t_dor			*dors;
+	int				number_of_doors;
+	long			delta_time;
+	t_door			*doors;
 };
 
 #endif /* CUB3D_H */

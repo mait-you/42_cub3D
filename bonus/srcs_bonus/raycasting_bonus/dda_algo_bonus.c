@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   dda_algo_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 15:51:19 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 18:00:08 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,13 @@ void	perform_dda(t_program *prog)
 		}
 		if (prog->config.map.grid[ray->map_y][ray->map_x] == '1')
 			ray->hit = true;
+		if (prog->config.map.grid[ray->map_y][ray->map_x] == 'D')
+		{
+			if (prog->doors->door_progress < 0.99)
+				ray->hit_door = true;
+			else
+				continue;
+		}
 	}
 }
 
