@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   cam_rotation_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:54:42 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 10:32:37 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 10:54:11 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d_bonus.h"
+#include "../../includes_bonus/cub3d_bonus.h"
 
 void	camera_rotation(t_program *prog, int keycode)
 {

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   map_validator_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 10:32:37 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 10:53:39 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d_bonus.h"
+#include "../../includes_bonus/cub3d_bonus.h"
 
 static int	get_map_dimensions(t_program *prog, char **map)
 {

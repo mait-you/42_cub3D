@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 10:25:25 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 10:52:42 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 
 # include "../../libft/include/get_next_line.h"
 # include "../../libft/include/libft.h"
-# include "parsing.h"
-# include "ray_casting.h"
-# include "render.h"
+# include "parsing_bonus.h"
+# include "ray_casting_bonus.h"
+# include "render_bonus.h"
 # include <errno.h>
 # include <fcntl.h>
 # include <limits.h>

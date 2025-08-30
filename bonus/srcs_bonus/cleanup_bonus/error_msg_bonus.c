@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   error_msg_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 10:08:44 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 10:32:37 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 10:52:51 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d_bonus.h"
+#include "../../includes_bonus/cub3d_bonus.h"
 
 void	print_prompt_once(void)
 {

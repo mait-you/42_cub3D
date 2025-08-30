@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   on_game_update_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 10:32:37 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 10:53:06 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d_bonus.h"
+#include "../../includes_bonus/cub3d_bonus.h"
 
 static int	is_wall(t_program *prog, double x, double y)
 {

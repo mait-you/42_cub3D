@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   init_player_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 11:37:29 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 10:32:37 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 10:53:29 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d_bonus.h"
+#include "../../includes_bonus/cub3d_bonus.h"
 
 static void	init(t_program *prog, t_dir_plane dir)
 {

@@ -10,7 +10,7 @@ OBJ_DIR				= obj/
 LIBFT_OBJDIR		= $(OBJ_DIR)libft/
 
 INC_DIR				= mandatory/includes/
-BONUS_INC_DIR		= bonus/includes/
+BONUS_INC_DIR		= bonus/includes_bonus/
 LIBFT_INC_DIR		= libft/include/
 
 RED					= \033[0;31m
