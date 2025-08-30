@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 17:27:07 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 19:32:51 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ void	put_pixel(t_image *img, int x, int y, unsigned int color);
 int		render_minimap(t_program *prog);
 void	draw_square(t_image *img, t_point pos, unsigned int color, int size);
 void	draw_border(t_image *img, unsigned int color, int thickness);
-void	clear_image(t_image *img, unsigned int color);
+void	clear_image(\
+	t_image *img, unsigned int color, t_point start, t_point end);
 
 #endif /* RENDER_H */

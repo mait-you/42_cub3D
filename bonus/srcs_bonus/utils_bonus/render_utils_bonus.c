@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 18:02:52 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 19:32:27 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,16 +72,16 @@ void	draw_border(t_image *img, unsigned int color, int thickness)
 	}
 }
 
-void	clear_image(t_image *img, unsigned int color)
+void	clear_image(t_image *img, unsigned int color, t_point start, t_point end)
 {
-	int	x;
+	int x;
 	int	y;
 
-	y = 0;
-	while (y < img->height)
+	y = start.y;
+	while (y < end.y)
 	{
-		x = 0;
-		while (x < img->width)
+		x = start.x;
+		while (x < end.x)
 		{
 			put_pixel(img, x, y, color);
 			x++;

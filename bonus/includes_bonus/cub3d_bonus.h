@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 17:38:40 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 19:09:27 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,8 +96,6 @@ typedef struct s_minimap	t_minimap;
 # define MINIMAP_BORDER_WIDTH 1
 # undef PLAYER_SIZE
 # define PLAYER_SIZE 5
-// # undef PLAYER_MARGIN
-// # define PLAYER_MARGIN (PLAYER_SIZE / 4)
 # undef MOVE_STEP
 # define MOVE_STEP WALK_SPEED * 2
 

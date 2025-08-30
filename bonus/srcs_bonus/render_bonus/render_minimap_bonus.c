@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:59:01 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 17:55:17 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 20:07:46 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,9 @@ void	fill_minimap(t_program *prog, t_config *config, t_minimap *minimap)
 		(prog->player.pos_x * MINIMAP_SCALE) - (MINIMAP_WIDTH / 2);
 	minimap->offset.y = \
 		(prog->player.pos_y * MINIMAP_SCALE) - (MINIMAP_HEIGHT / 2);
-	clear_image(&minimap->minimap_img, minimap->space);
+	clear_image(&minimap->minimap_img, minimap->space,
+		(t_point){0, 0},
+		(t_point){MINIMAP_WIDTH, MINIMAP_HEIGHT});
 	y = 0;
 	while (y < config->map.height)
 	{
