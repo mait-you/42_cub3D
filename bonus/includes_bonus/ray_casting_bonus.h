@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ray_casting.h                                      :+:      :+:    :+:   */
+/*   ray_casting_bonus.h                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/29 16:45:12 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 10:24:55 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef RAY_CASTING_H
-# define RAY_CASTING_H
+#ifndef RAY_CASTING_BONUS_H
+# define RAY_CASTING_BONUS_H
 
 typedef struct s_program	t_program;
 typedef struct s_raycasting	t_ray;

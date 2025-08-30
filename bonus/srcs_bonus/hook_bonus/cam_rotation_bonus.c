@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   player_cam_moves.c                                 :+:      :+:    :+:   */
+/*   cam_rotation_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 10:54:42 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/26 20:11:20 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 10:32:37 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3d.h"
+#include "../../includes/cub3d_bonus.h"
 
 void	camera_rotation(t_program *prog, int keycode)
 {
