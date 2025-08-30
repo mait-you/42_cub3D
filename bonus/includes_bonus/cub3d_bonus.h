@@ -82,6 +82,7 @@ typedef struct s_raycasting	t_ray;
 typedef struct s_keys		t_keys;
 typedef struct s_collision	t_collision;
 typedef struct s_dir_plane	t_dir_plane;
+typedef struct s_dor		t_dor;
 
 enum				e_dir
 {
@@ -224,6 +225,15 @@ struct				s_dir_plane
 	double			plane_y;
 };
 
+struct				s_dor
+{
+	int				dor_x;
+	int				dor_y;
+	bool			dor_state;
+	double			door_progress;
+	bool			is_ver_hor;
+};
+
 struct				s_program
 {
 	void			*mlx_ptr;
@@ -235,6 +245,7 @@ struct				s_program
 	t_ray			raycasting;
 	t_keys			keys;
 	t_collision		collision;
+	t_dor			dor;
 };
 
 #endif /* CUB3D_H */
