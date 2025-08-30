@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_bonus.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 10:26:02 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 17:27:07 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,9 @@ int		on_game_update(t_program *prog);
 int		init_mlx_staff(t_program *prog);
 int		draw_background(t_program *prog, t_config *config, t_image *img);
 void	put_pixel(t_image *img, int x, int y, unsigned int color);
+int		render_minimap(t_program *prog);
+void	draw_square(t_image *img, t_point pos, unsigned int color, int size);
+void	draw_border(t_image *img, unsigned int color, int thickness);
+void	clear_image(t_image *img, unsigned int color);
 
 #endif /* RENDER_H */
