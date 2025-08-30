@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 10:53:37 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 12:49:43 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static int	validate_map_line(char *line)
 		emty_line_in_map = true;
 	while (line[i])
 	{
-		if (!ft_strchr("01 NSEW", line[i]))
+		if (!ft_strchr("01 NSEWD", line[i]))
 			return (error_msg("Parse map", "Invalid character in map", line));
 		i++;
 	}

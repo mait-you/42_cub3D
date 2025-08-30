@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 10:52:42 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 12:48:09 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,6 +101,7 @@ enum				e_cell_type
 	CELL_PLAYER_S = 'S',
 	CELL_PLAYER_E = 'E',
 	CELL_PLAYER_W = 'W',
+	CELL_DOOR = 'D',
 };
 
 struct				s_point
