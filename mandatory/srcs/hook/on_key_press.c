@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   on_key_press.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/08/30 09:45:33 by muidbell          #+#    #+#             */
+/*   Updated: 2025/08/30 09:45:35 by muidbell         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../../includes/cub3d.h"
 
 int	on_key_press(int keycode, t_program *prog)
@@ -16,11 +28,10 @@ int	on_key_press(int keycode, t_program *prog)
 		prog->keys.a = true;
 	if (keycode == KEY_D)
 		prog->keys.d = true;
-
 	return (SUCCESS);
 }
 
-int on_key_release(int keycode, t_program *prog)
+int	on_key_release(int keycode, t_program *prog)
 {
 	if (keycode == KEY_W)
 		prog->keys.w = false;
