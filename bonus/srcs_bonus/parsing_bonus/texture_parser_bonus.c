@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 14:09:02 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 20:23:16 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@ static int	set_texture_path(t_config *config, char *identifier, char *path)
 		target = &config->textures[WEST].path;
 	else if (!ft_strncmp(identifier, "EA", 3))
 		target = &config->textures[EAST].path;
+	else if (!ft_strncmp(identifier, "DOOR", 5))
+		target = &config->door_texture.path;
 	else
 		return (error_msg("Parse texture", identifier, "Invalid identifier"));
 	if (*target)

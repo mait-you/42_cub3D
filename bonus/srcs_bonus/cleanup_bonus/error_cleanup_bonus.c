@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error_cleanup_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 16:33:02 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/30 20:22:32 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,8 @@ void	cleanup_exit(t_program *prog)
 		mlx_destroy_image(prog->mlx_ptr, config->textures[WEST].img.img_ptr);
 	if (config->textures[EAST].img.img_ptr)
 		mlx_destroy_image(prog->mlx_ptr, config->textures[EAST].img.img_ptr);
+	if (config->door_texture.img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, config->door_texture.img.img_ptr);
 	if (prog->mlx_ptr && prog->img_background.img_ptr)
 		mlx_destroy_image(prog->mlx_ptr, prog->img_background.img_ptr);
 	if (prog->mlx_ptr && prog->win_ptr)

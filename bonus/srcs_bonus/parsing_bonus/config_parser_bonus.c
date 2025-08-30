@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 20:10:28 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 20:23:27 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@ static int	is_texture_line(char *line)
 	return (ft_strncmp(line, "NO", 2) == 0 \
 			|| ft_strncmp(line, "SO", 2) == 0 \
 			|| ft_strncmp(line, "WE", 2) == 0 \
-			|| ft_strncmp(line, "EA", 2) == 0);
+			|| ft_strncmp(line, "EA", 2) == 0
+			|| ft_strncmp(line, "DOOR", 4) == 0);
 }
 
 /*
