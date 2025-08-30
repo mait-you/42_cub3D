@@ -15,10 +15,10 @@
 static int	is_texture_line(char *line)
 {
 	skip_spaces(&line);
-	return (ft_strncmp(line, "NO", 2) == 0 ||
-			ft_strncmp(line, "SO", 2) == 0 ||
-			ft_strncmp(line, "WE", 2) == 0 ||
-			ft_strncmp(line, "EA", 2) == 0);
+	return (ft_strncmp(line, "NO", 2) == 0 \
+			|| ft_strncmp(line, "SO", 2) == 0 \
+			|| ft_strncmp(line, "WE", 2) == 0 \
+			|| ft_strncmp(line, "EA", 2) == 0);
 }
 
 static int	is_color_line(char *line)
@@ -29,7 +29,7 @@ static int	is_color_line(char *line)
 
 static int	process_config_line(t_program *prog, char *line)
 {
-	static bool map_started = false;
+	static bool	map_started = false;
 
 	if (!map_started && is_emty_line(line) == SUCCESS)
 		return (SUCCESS);
@@ -46,7 +46,6 @@ static int	process_config_line(t_program *prog, char *line)
 	map_started = true;
 	return (parse_map_line(prog, line));
 }
-
 
 int	parse_config_file(t_program *prog)
 {
@@ -74,4 +73,3 @@ int	parse_config_file(t_program *prog)
 	close(fd);
 	return (validate_config(prog));
 }
-

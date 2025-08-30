@@ -21,7 +21,8 @@ static int	validate_texture_path(char *path, char *identifier)
 		return (error_msg("Parse texture", identifier, "Empty texture path"));
 	ext = path + ft_strlen(path) - 4;
 	if (ft_strncmp(ext, ".xpm", 5))
-		return (error_msg("Parse texture", "Texture must be `.xpm` file", path));
+		return (error_msg(\
+			"Parse texture", "Texture must be `.xpm` file", path));
 	fd = open(path, O_RDONLY);
 	if (fd == -1)
 		return (error_msg("Parse texture", "Cannot open texture file", ""));
@@ -44,7 +45,8 @@ static int	set_texture_path(t_config *config, char *identifier, char *path)
 	else
 		return (error_msg("Parse texture", identifier, "Invalid identifier"));
 	if (*target)
-		return (error_msg("Parse texture", identifier, "Duplicate texture definition"));
+		return (error_msg(\
+			"Parse texture", identifier, "Duplicate texture definition"));
 	if (validate_texture_path(path, identifier) == FAILURE)
 		return (FAILURE);
 	*target = ft_strdup(path);
@@ -69,4 +71,3 @@ int	parse_texture_line(t_program *prog, char *line)
 	ft_free_args(parts);
 	return (result);
 }
-

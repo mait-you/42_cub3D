@@ -24,7 +24,7 @@ void	ft_free_args(char **str)
 	int	i;
 
 	if (!str)
-		return;
+		return ;
 	i = 0;
 	while (str && str[i])
 	{
@@ -36,16 +36,19 @@ void	ft_free_args(char **str)
 
 void	cleanup_exit(t_program *prog)
 {
+	t_config	*config;
+
+	config = &prog->config;
 	if (prog->file_path)
 		prog->file_path = ft_allocate(0, FREE_ONE, prog->file_path);
-	if (prog->config.textures[NORTH].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, prog->config.textures[NORTH].img.img_ptr);
-	if (prog->config.textures[SOUTH].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, prog->config.textures[SOUTH].img.img_ptr);
-	if (prog->config.textures[WEST].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, prog->config.textures[WEST].img.img_ptr);
-	if (prog->config.textures[EAST].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, prog->config.textures[EAST].img.img_ptr);
+	if (config->textures[NORTH].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, config->textures[NORTH].img.img_ptr);
+	if (config->textures[SOUTH].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, config->textures[SOUTH].img.img_ptr);
+	if (config->textures[WEST].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, config->textures[WEST].img.img_ptr);
+	if (config->textures[EAST].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, config->textures[EAST].img.img_ptr);
 	if (prog->mlx_ptr && prog->img_background.img_ptr)
 		mlx_destroy_image(prog->mlx_ptr, prog->img_background.img_ptr);
 	if (prog->mlx_ptr && prog->win_ptr)

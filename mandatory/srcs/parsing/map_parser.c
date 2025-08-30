@@ -14,8 +14,8 @@
 
 static int	validate_map_line(char *line)
 {
-	static bool emty_line_in_map = false;
-	int	i;
+	static bool	emty_line_in_map = false;
+	int			i;
 
 	i = 0;
 	skip_spaces(&line);
@@ -32,25 +32,26 @@ static int	validate_map_line(char *line)
 	return (SUCCESS);
 }
 
-static int process_player_position(t_program *prog, char c, int x, int y)
+static int	process_player_position(t_program *prog, char c, int x, int y)
 {
-    t_config *config = &prog->config;
+	t_config	*config;
 
-    if (config->player_pos.x != -1 && config->player_pos.y != -1)
-        return (error_msg("Parse map", "Multiple player positions found", NULL));
-    config->player_pos.x = x;
-    config->player_pos.y = y;
-    if (c == CELL_PLAYER_N)
-        config->player_dir = NORTH;
-    else if (c == CELL_PLAYER_S)
-        config->player_dir = SOUTH;
-    else if (c == CELL_PLAYER_E)
-        config->player_dir = EAST;
-    else if (c == CELL_PLAYER_W)
-        config->player_dir = WEST;
-    return (SUCCESS);
+	config = &prog->config;
+	if (config->player_pos.x != -1 && config->player_pos.y != -1)
+		return (error_msg(\
+			"Parse map", "Multiple player positions found", NULL));
+	config->player_pos.x = x;
+	config->player_pos.y = y;
+	if (c == CELL_PLAYER_N)
+		config->player_dir = NORTH;
+	else if (c == CELL_PLAYER_S)
+		config->player_dir = SOUTH;
+	else if (c == CELL_PLAYER_E)
+		config->player_dir = EAST;
+	else if (c == CELL_PLAYER_W)
+		config->player_dir = WEST;
+	return (SUCCESS);
 }
-
 
 static int	add_map_line(t_config *config, char *line, int y)
 {

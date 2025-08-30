@@ -12,9 +12,9 @@
 
 #include "../../includes/cub3d.h"
 
-static int create_rgb(t_color color)
+static int	create_rgb(t_color color)
 {
-    return ((color.r << 16) | (color.g << 8) | color.b);
+	return ((color.r << 16) | (color.g << 8) | color.b);
 }
 
 static int	parse_color_value(char *str)
@@ -51,7 +51,8 @@ static int	parse_rgb_values(char *rgb_str, t_color *color)
 	values = ft_split(rgb_str, ',');
 	if (count_args(values) != 3)
 		return (ft_free_args(values), \
-			error_msg("Parse color", "Color must have exactly 3 values", rgb_str));
+			error_msg("Parse color", "Color must have exactly 3 values",
+				rgb_str));
 	trimmed_value = ft_strtrim(values[0], " ");
 	color->r = parse_color_value(trimmed_value);
 	trimmed_value = ft_allocate(0, ALLOCATE, trimmed_value);
@@ -77,9 +78,11 @@ static int	set_color_value(t_config *config, char *identifier, char *rgb_str)
 	else if (!ft_strncmp(identifier, "C", 2))
 		target_color = &config->ceiling_color;
 	else
-		return (error_msg("Parse color", "Invalid color identifier", identifier));
+		return (error_msg("Parse color", "Invalid color identifier",
+				identifier));
 	if (target_color->r != -1)
-		return (error_msg("Parse color", "Duplicate color definition", identifier));
+		return (error_msg("Parse color", "Duplicate color definition",
+				identifier));
 	return (parse_rgb_values(rgb_str, target_color));
 }
 
@@ -87,11 +90,10 @@ int	parse_color_line(t_program *prog, char *line)
 {
 	char	*parts[3];
 	char	*trimmed_line;
-	
 	int		result;
 
-	trimmed_line = ft_strtrim(line, " \n"); 
-	parts[0] = ft_substr(trimmed_line, 0 , 1);
+	trimmed_line = ft_strtrim(line, " \n");
+	parts[0] = ft_substr(trimmed_line, 0, 1);
 	parts[1] = ft_strdup(trimmed_line + 2);
 	parts[2] = NULL;
 	if (count_args(parts) != 2)
@@ -105,4 +107,3 @@ int	parse_color_line(t_program *prog, char *line)
 	parts[1] = ft_allocate(0, FREE_ONE, parts[1]);
 	return (result);
 }
-

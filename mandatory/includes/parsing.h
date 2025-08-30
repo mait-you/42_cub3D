@@ -10,11 +10,13 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PARSSING_H
-#define PARSSING_H
+#ifndef PARSING_H
+# define PARSING_H
 
 # undef WHITE_SPACES
 # define WHITE_SPACES " \t\n\v\f\r"
+
+typedef struct s_program		t_program;
 
 int		parsing(t_program *prog, int ac, char **av);
 int		parse_config_file(t_program *prog);
@@ -31,8 +33,7 @@ void	ft_free_args(char **str);
 int		error_msg(char *msg_type, char *the_error, char *msg);
 void	error_cleanup_exit(\
 	t_program *prog, char *msg_type, char *the_error, char *msg);
-int		ft_close(int *fd);
 int		is_emty_line(char *line);
 void	cleanup_exit(t_program *prog);
 
-#endif
+#endif /* PARSING_H */

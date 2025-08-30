@@ -12,16 +12,6 @@
 
 #include "../../includes/cub3d.h"
 
-
-int	ft_close(int *fd)
-{
-	if (*fd == -1)
-		return (FAILURE);
-	close(*fd);
-	*fd = -1;
-	return (SUCCESS);
-}
-
 int	is_emty_line(char *line)
 {
 	while (line && *line == ' ')
@@ -40,12 +30,12 @@ int	skip_spaces(char **str)
 	return (SUCCESS);
 }
 
-int count_args(char **words)
+int	count_args(char **words)
 {
 	int	l;
 
 	l = 0;
-	while (words  && words[l])
+	while (words && words[l])
 		l++;
 	return (l);
 }
