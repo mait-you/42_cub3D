@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 15:27:06 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 15:54:57 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,6 +110,6 @@ int	parse_map_line(t_program *prog, char *line)
 	y++;
 	add_map_line(&prog->config, line, y);
 	prog->dors = (t_dor *)ft_allocate(\
-		prog->number_of_dors * sizeof(t_dor), ALLOCATE, NULL);
+		(prog->number_of_dors * 1) * sizeof(t_dor), ALLOCATE, NULL);
 	return (SUCCESS);
 }

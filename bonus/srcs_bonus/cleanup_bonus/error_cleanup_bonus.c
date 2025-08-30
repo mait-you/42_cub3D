@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 10:52:57 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/30 15:55:37 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,8 @@ void	cleanup_exit(t_program *prog)
 	config = &prog->config;
 	if (prog->file_path)
 		prog->file_path = ft_allocate(0, FREE_ONE, prog->file_path);
+	if (prog->dors)
+		prog->dors = ft_allocate(0, FREE_ONE, prog->dors);
 	if (config->textures[NORTH].img.img_ptr)
 		mlx_destroy_image(prog->mlx_ptr, config->textures[NORTH].img.img_ptr);
 	if (config->textures[SOUTH].img.img_ptr)
