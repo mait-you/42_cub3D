@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:27:02 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/31 16:55:21 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/31 19:47:43 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,12 @@ void	render_door(t_program *prog)
 	t_door *door = prog->doors;
 	double	speed = 2.0;
 	double	distance;
-	prog->delta_time = 1.0 / 60.0;
+	double	curr_time;
 
+	curr_time = get_curr_time();
+
+	prog->delta_time = curr_time - prog->prev_time;
+	prog->prev_time = curr_time;
 	int  i = 0;
 	while (i < prog->number_of_doors)
 	{

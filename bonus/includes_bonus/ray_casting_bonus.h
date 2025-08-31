@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 16:35:59 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/31 18:38:40 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,5 +25,6 @@ void	init_ray(t_program *prog, int x);
 void	set_steps_sidedist(t_program *prog, t_ray *ray);
 void	calculate_wall_height(t_program *prog);
 void	render_door(t_program *prog);
+double	get_curr_time(void);
 
 #endif

@@ -106,6 +106,7 @@ BONUS_SRCS = \
 	bonus/srcs_bonus/init_bonus/init_player_bonus.c \
 	bonus/srcs_bonus/utils_bonus/parsing_utils_bonus.c \
 	bonus/srcs_bonus/utils_bonus/render_utils_bonus.c \
+	bonus/srcs_bonus/utils_bonus/ray_utils.c \
 	bonus/srcs_bonus/parsing_bonus/parsing_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/texture_parser_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/color_parser_bonus.c \

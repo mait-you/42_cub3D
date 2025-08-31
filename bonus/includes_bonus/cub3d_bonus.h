@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/31 14:03:01 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/31 19:45:06 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 # include <limits.h>
 # include <math.h>
 # include <mlx.h>
+# include <sys/time.h>
 # include <stdbool.h>
 # include <stdio.h>
 # include <string.h>
@@ -274,7 +275,8 @@ struct				s_program
 	t_keys			keys;
 	t_collision		collision;
 	int				number_of_doors;
-	long			delta_time;
+	double			delta_time;
+	double			prev_time;
 	t_door			*doors;
 	int				number_of_dors;
 	t_minimap		minimap;

@@ -6,16 +6,31 @@
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/31 17:09:17 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/31 19:46:56 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
+static int	find_door_pos(t_program *prog, int x, int y)
+{
+	int	i;
+
+	i = 0;
+	while (i < prog->number_of_doors)
+	{
+		if (prog->doors[i].door_pos.x == x && prog->doors[i].door_pos.y == y)
+			return (i);
+		i++;
+	}
+	return (-1);
+}
+
 void	perform_dda(t_program *prog)
 {
 	t_ray	*ray;
 
+	int door_index;
 	ray = &prog->raycasting;
 	ray->hit = false;
 	ray->hit_door = false;
@@ -35,12 +50,14 @@ void	perform_dda(t_program *prog)
 		}
 		if (prog->config.map.grid[ray->map_y][ray->map_x] == '1')
 			ray->hit = true;
-		if (prog->config.map.grid[ray->map_y][ray->map_x] == 'D')
+		else if (prog->config.map.grid[ray->map_y][ray->map_x] == 'D')
 		{
-			if (prog->doors->door_progress < 0.99)
+			door_index = find_door_pos(prog, ray->map_x, ray->map_y);
+			if (door_index >= 0 && prog->doors[door_index].door_progress < 0.5)
+			{
 				ray->hit_door = true;
-			else
-				continue;
+				ray->hit = true;
+			}
 		}
 	}
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_player_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 11:37:29 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 10:53:29 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/31 18:21:20 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,5 +37,6 @@ int	init_player(t_program *prog)
 		init(prog, (t_dir_plane){-1.0, 0.0, 0.0, -0.66});
 	else
 		return (ft_putendl_fd("Error", 1), FAILURE);
+	prog->prev_time = get_curr_time();
 	return (SUCCESS);
 }
