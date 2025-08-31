@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 18:00:08 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/08/31 17:09:17 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void	perform_dda(t_program *prog)
 
 	ray = &prog->raycasting;
 	ray->hit = false;
+	ray->hit_door = false;
 	while (!ray->hit)
 	{
 		if (ray->sidedist_x < ray->sidedist_y)

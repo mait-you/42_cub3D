@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/31 15:20:21 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/31 16:29:53 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,9 +100,8 @@ void	cast_ray(t_program *prog, int x)
 
 void	render_raycasting(t_program *prog)
 {
-	int	x;
+	int		x;
 
-	render_door(prog);
 	x = 0;
 	while (x < WIN_WIDTH)
 	{
