@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 20:22:32 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/31 09:03:33 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,8 @@ void	cleanup_exit(t_program *prog)
 		mlx_destroy_image(prog->mlx_ptr, config->textures[EAST].img.img_ptr);
 	if (config->door_texture.img.img_ptr)
 		mlx_destroy_image(prog->mlx_ptr, config->door_texture.img.img_ptr);
-	if (prog->mlx_ptr && prog->img_background.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, prog->img_background.img_ptr);
+	if (prog->mlx_ptr && prog->screen_img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, prog->screen_img.img_ptr);
 	if (prog->mlx_ptr && prog->win_ptr)
 		mlx_destroy_window(prog->mlx_ptr, prog->win_ptr);
 	prog = ft_allocate(0, FREE_ALL, NULL);

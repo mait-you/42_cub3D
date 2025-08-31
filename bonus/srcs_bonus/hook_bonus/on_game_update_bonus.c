@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 17:01:15 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/31 15:11:39 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,7 +90,10 @@ void	handle_player_movement(t_program *prog)
 int	on_game_update(t_program *prog)
 {
 	handle_player_movement(prog);
+	draw_background(&prog->config, &prog->screen_img);
 	render_raycasting(prog);
 	render_minimap(prog);
+	mlx_put_image_to_window(prog->mlx_ptr, prog->win_ptr,
+		prog->screen_img.img_ptr, 0, 0);
 	return (SUCCESS);
 }

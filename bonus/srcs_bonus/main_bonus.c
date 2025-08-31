@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 10:08:47 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 10:51:34 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/31 13:08:34 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,6 @@ int	main(int ac, char **av)
 	if (parsing(&prog, ac, av) == FAILURE)
 		cleanup_exit(&prog);
 	if (init_mlx_staff(&prog) == FAILURE)
-		cleanup_exit(&prog);
-	if (draw_background(&prog, &prog.config, &prog.img_background))
 		cleanup_exit(&prog);
 	if (init_player(&prog))
 		cleanup_exit(&prog);

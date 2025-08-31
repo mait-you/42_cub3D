@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 20:17:01 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/31 14:03:01 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ typedef struct s_minimap	t_minimap;
 # undef HORIZONTAL
 # define HORIZONTAL 1
 # undef WALK_SPEED
-# define WALK_SPEED 0.06
+# define WALK_SPEED 0.05
 # undef ROTATION_SPEED
 # define ROTATION_SPEED 0.05
 # undef PLAYER_RADIUS
@@ -86,18 +86,17 @@ typedef struct s_minimap	t_minimap;
 # undef KEY_ESC
 # define KEY_ESC 53
 
+# define MINIMAP_MARGIN 17
 # undef MINIMAP_SCALE
-# define MINIMAP_SCALE 16
-# undef MINIMAP_WIDTH
-# define MINIMAP_WIDTH (MINIMAP_SCALE * 10)
-# undef MINIMAP_HEIGHT
-# define MINIMAP_HEIGHT (MINIMAP_SCALE * 8)
-# undef MINIMAP_BORDER_WIDTH
-# define MINIMAP_BORDER_WIDTH 1
+# define MINIMAP_SCALE 17
+# undef MINIMAP_SIZE
+# define MINIMAP_SIZE (MINIMAP_SCALE * 11)
 # undef PLAYER_SIZE
-# define PLAYER_SIZE 5
+# define PLAYER_SIZE 3
 # undef MOVE_STEP
 # define MOVE_STEP WALK_SPEED * 2
+# undef BORDER_SIZE
+# define BORDER_SIZE 3
 
 enum				e_dir
 {
@@ -138,6 +137,7 @@ struct				s_color
 	int				r;
 	int				g;
 	int				b;
+	// int				t;
 	unsigned int	rgb;
 };
 
@@ -252,8 +252,9 @@ struct				s_door
 
 struct s_minimap
 {
-	t_image				minimap_img;
 	t_point				offset;
+	t_point				center;
+	int					radius;
 	unsigned int		wall;
 	unsigned int		floor;
 	unsigned int		space;
@@ -265,7 +266,7 @@ struct				s_program
 {
 	void			*mlx_ptr;
 	void			*win_ptr;
-	t_image			img_background;
+	t_image			screen_img;
 	char			*file_path;
 	t_config		config;
 	t_player		player;
