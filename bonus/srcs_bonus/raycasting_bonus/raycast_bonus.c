@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/31 15:20:21 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/08/31 15:21:42 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ void	render_raycasting(t_program *prog)
 {
 	int	x;
 
-	render_door(prog);
+	// render_door(prog);
 	x = 0;
 	while (x < WIN_WIDTH)
 	{
