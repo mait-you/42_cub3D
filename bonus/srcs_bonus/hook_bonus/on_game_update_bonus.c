@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   on_game_update_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/31 19:29:35 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/01 10:44:08 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,24 @@ void	handle_player_movement(t_program *prog)
 		prog->player.pos_y = new_pos_y;
 }
 
-int	on_game_update(t_program *prog)
+void	draw_torch(t_program *prog)
+{
+	static int	frame = 0;
+	static int	counter = 0;
+	t_texture	*texture;
+
+	texture = &prog->config.torch_texture[frame];
+	if (++counter > 7)
+	{
+		frame = (frame + 1) % prog->config.torch_frame;
+		counter = 0;
+	}
+	mlx_put_image_to_window(prog->mlx_ptr, prog->win_ptr,
+		texture->img.img_ptr,
+		1000, 250);
+}
+
+int on_game_update(t_program *prog)
 {
 	handle_player_movement(prog);
 	draw_background(&prog->config, &prog->screen_img);
@@ -116,5 +133,6 @@ int	on_game_update(t_program *prog)
 	render_minimap(prog);
 	mlx_put_image_to_window(prog->mlx_ptr, prog->win_ptr,
 		prog->screen_img.img_ptr, 0, 0);
+	draw_torch(prog);
 	return (SUCCESS);
 }

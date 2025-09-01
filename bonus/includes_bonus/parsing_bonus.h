@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:33 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 15:20:43 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 10:15:12 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ int		count_args(char **words);
 int		is_emty_line(char *line);
 int		skip_spaces(char **str);
 void	ft_free_args(char **str);
-char	get_map_char(char **map, t_point p, int width, int height);
+char	get_map_char(t_map *map, t_point p);
 int		get_map_dimensions(t_program *prog, char **map);
 
 int		error_msg(char *msg_type, char *the_error, char *msg);

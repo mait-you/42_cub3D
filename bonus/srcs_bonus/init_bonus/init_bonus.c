@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/31 14:13:08 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 10:08:21 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,21 +37,17 @@ int	init_textures(t_program *prog, t_config *config)
 			return (FAILURE);
 		i++;
 	}
+	i = 0;
+	while (i < config->torch_frame)
+	{
+		load_xpm(prog, &config->torch_texture[i]);
+		if (config->torch_texture[i].img.init == false)
+			return (FAILURE);
+		i++;
+	}
 	load_xpm(prog, &config->door_texture);
 	if (config->door_texture.img.init == false)
 			return (FAILURE);
-	return (SUCCESS);
-}
-
-int	init_minimap(t_program *prog, t_minimap *minimap)
-{
-	minimap->center.x = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
-	minimap->center.y = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
-	minimap->radius = MINIMAP_SIZE / 2;
-	minimap->wall = 0x00323232;
-	minimap->floor = prog->config.floor_color.rgb;
-	minimap->space = 0x00000000;
-	minimap->player = 0x000F0F0F;
 	return (SUCCESS);
 }
 
@@ -84,7 +80,19 @@ int	init_mlx_staff(t_program *prog)
 		return (FAILURE);
 	if (init_screen_img(prog) == FAILURE)
 		return (FAILURE);
-	if (init_minimap(prog, &prog->minimap) != SUCCESS)
-		return (error_msg("MLX Error", "Failed to initialize Minimap", NULL));
+	return (SUCCESS);
+}
+
+int	init_program(t_program *prog)
+{
+	ft_memset(prog, 0, sizeof(t_program));
+	ft_allocate(0, INIT, prog);
+	prog->config.floor_color = (t_color){-1, -1, -1, 0};
+	prog->config.ceiling_color = (t_color){-1, -1, -1, 0};
+	prog->config.player_pos = (t_point){-1, -1};
+	prog->config.player_dir = NO_DIR;
+	prog->minimap.center.x = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
+	prog->minimap.center.y = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
+	prog->minimap.radius = MINIMAP_SIZE / 2;
 	return (SUCCESS);
 }

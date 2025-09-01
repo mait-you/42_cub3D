@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 10:08:47 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 00:08:55 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/01 10:44:01 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ int	main(int ac, char **av)
 {
 	t_program	prog;
 
+	if (init_program(&prog) == FAILURE)
+		return (FAILURE);
 	if (parsing(&prog, ac, av) == FAILURE)
 		cleanup_exit(&prog);
 	initialize_doors(&prog);
