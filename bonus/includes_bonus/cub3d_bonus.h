@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/01 00:08:55 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/01 01:57:42 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,19 +73,19 @@ typedef struct s_minimap	t_minimap;
 # define PLAYER_RADIUS 0.01
 
 # undef KEY_W
-# define KEY_W 119
+# define KEY_W 13
 # undef KEY_A
-# define KEY_A 97
+# define KEY_A 0
 # undef KEY_S
-# define KEY_S 115
+# define KEY_S 1
 # undef KEY_D
-# define KEY_D 100
+# define KEY_D 2
 # undef KEY_LEFT
-# define KEY_LEFT 65361
+# define KEY_LEFT 123
 # undef KEY_RIGHT
-# define KEY_RIGHT 65363
+# define KEY_RIGHT 124
 # undef KEY_ESC
-# define KEY_ESC 65307
+# define KEY_ESC 53
 
 # define MINIMAP_MARGIN 17
 # undef MINIMAP_SCALE

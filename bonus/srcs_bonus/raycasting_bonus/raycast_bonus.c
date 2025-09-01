@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/01 01:35:19 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/01 01:54:48 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,7 +104,7 @@ void	draw_wall_line(t_program *prog, int x)
 	int			door_index;
 
 	ray = &prog->raycasting;
-
+	door_index = 0;
 	if (ray->hit_door)
 	{
 		texture = prog->config.door_texture;
