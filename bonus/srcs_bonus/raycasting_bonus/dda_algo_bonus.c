@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   dda_algo_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/31 19:46:56 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/01 01:32:24 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-static int	find_door_pos(t_program *prog, int x, int y)
+int	find_door_pos(t_program *prog, int x, int y)
 {
 	int	i;
 
@@ -29,8 +29,9 @@ static int	find_door_pos(t_program *prog, int x, int y)
 void	perform_dda(t_program *prog)
 {
 	t_ray	*ray;
+	int		door_index;
+	double	door_progress;
 
-	int door_index;
 	ray = &prog->raycasting;
 	ray->hit = false;
 	ray->hit_door = false;
@@ -53,10 +54,26 @@ void	perform_dda(t_program *prog)
 		else if (prog->config.map.grid[ray->map_y][ray->map_x] == 'D')
 		{
 			door_index = find_door_pos(prog, ray->map_x, ray->map_y);
-			if (door_index >= 0 && prog->doors[door_index].door_progress < 0.5)
+			if (door_index >= 0)
 			{
-				ray->hit_door = true;
-				ray->hit = true;
+				door_progress = ease_in_out(prog->doors[door_index].door_progress);
+				double hit_position;
+				if (ray->side == VERTICAL)
+					hit_position = prog->player.pos_y + (ray->sidedist_x - ray->delta_x) * ray->raydir_y;
+				else
+					hit_position = prog->player.pos_x + (ray->sidedist_y - ray->delta_y) * ray->raydir_x;
+				hit_position -= floor(hit_position);
+
+				double shifted_position = hit_position + door_progress;
+				if (shifted_position >= 1.0)
+				{
+					continue;
+				}
+				else
+				{
+					ray->hit_door = true;
+					ray->hit = true;
+				}
 			}
 		}
 	}

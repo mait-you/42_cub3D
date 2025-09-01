@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config_validator_bonus.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 20:22:01 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 01:25:20 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,7 +122,7 @@ int	validate_config(t_program *prog)
 	if (!prog->config.textures[EAST].path)
 		result = error_msg("Error", "EA texture missing", NULL);
 	if (!prog->config.door_texture.path)
-		result = error_msg("Error", "EA texture missing", NULL);
+		result = error_msg("Error", "DOOR texture missing", NULL);
 
 	if (prog->config.floor_color.r == -1)
 		result = error_msg("Error", "Floor color missing", NULL);

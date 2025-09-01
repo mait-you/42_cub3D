@@ -19,3 +19,10 @@ double	get_curr_time(void)
 
 	return (start.tv_sec + start.tv_usec / 1000000.0);
 }
+
+double	ease_in_out(double t)
+{
+	if (t < 0.5)
+		return (2 * t * t);
+	return (1 - 2 * (1 - t) * (1 - t));
+}

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_casting_bonus.h                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/31 18:38:40 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/01 01:06:14 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,10 @@ void	init_ray(t_program *prog, int x);
 void	set_steps_sidedist(t_program *prog, t_ray *ray);
 void	calculate_wall_height(t_program *prog);
 void	render_door(t_program *prog);
+void	apply_texture_rotation(t_program *prog, t_texture *texture, int is_door, int door_index);
+int		find_door_pos(t_program *prog, int x, int y);
 double	get_curr_time(void);
+double	ease_in_out(double t);
+void	initialize_doors(t_program *prog);
 
 #endif
