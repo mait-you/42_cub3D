@@ -101,6 +101,7 @@ BONUS_SRCS = \
 	bonus/srcs_bonus/hook_bonus/on_game_update_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_key_press_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_window_close_bonus.c \
+	bonus/srcs_bonus/hook_bonus/on_mouse_move_bonus.c \
 	bonus/srcs_bonus/hook_bonus/cam_rotation_bonus.c \
 	bonus/srcs_bonus/init_bonus/init_bonus.c \
 	bonus/srcs_bonus/init_bonus/init_player_bonus.c \

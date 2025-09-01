@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 09:34:33 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 12:54:01 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,10 @@ int		on_window_close(t_program *prog);
 int		on_key_press(int keycode, t_program *prog);
 int		on_key_release(int keycode, t_program *prog);
 int		on_game_update(t_program *prog);
+int		on_mouse_move(int x, int y, t_program *prog);
+int		on_mouse_enter(t_program *prog);
+int		on_mouse_leave(t_program *prog);
+
 int		init_mlx_staff(t_program *prog);
 int		draw_background(t_config *config, t_image *img);
 void	put_pixel(t_image *img, int x, int y, unsigned int color);
