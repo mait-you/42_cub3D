@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/31 13:12:57 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 09:34:33 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,5 +37,6 @@ int		create_rgb(t_color color);
 void	draw_circle_border(\
 	t_image *img, t_minimap *minimap, int size, unsigned int color);
 void	draw_circle_gradient(t_image *img, t_minimap *minimap);
+int		init_program(t_program *prog);
 
 #endif /* RENDER_H */

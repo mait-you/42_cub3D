@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 20:23:16 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 10:24:18 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@ static int	set_texture_path(t_config *config, char *identifier, char *path)
 {
 	char	**target;
 
+	if (config->torch_frame >= TORCH_FRAME)
+		return (error_msg("Parse texture", path, "Reched max frames [7]"));
 	if (!ft_strncmp(identifier, "NO", 3))
 		target = &config->textures[NORTH].path;
 	else if (!ft_strncmp(identifier, "SO", 3))
@@ -50,6 +52,8 @@ static int	set_texture_path(t_config *config, char *identifier, char *path)
 		target = &config->textures[EAST].path;
 	else if (!ft_strncmp(identifier, "DOOR", 5))
 		target = &config->door_texture.path;
+	else if (!ft_strncmp(identifier, "TORCH", 6))
+		target = &config->torch_texture[config->torch_frame++].path;
 	else
 		return (error_msg("Parse texture", identifier, "Invalid identifier"));
 	if (*target)

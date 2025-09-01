@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/31 14:03:01 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 10:02:46 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ typedef struct s_minimap	t_minimap;
 # undef WALK_SPEED
 # define WALK_SPEED 0.05
 # undef ROTATION_SPEED
-# define ROTATION_SPEED 0.05
+# define ROTATION_SPEED 0.06
 # undef PLAYER_RADIUS
 # define PLAYER_RADIUS 0.01
 
@@ -97,6 +97,9 @@ typedef struct s_minimap	t_minimap;
 # define MOVE_STEP WALK_SPEED * 2
 # undef BORDER_SIZE
 # define BORDER_SIZE 3
+
+# undef TORCH_FRAME
+# define TORCH_FRAME 7
 
 enum				e_dir
 {
@@ -170,11 +173,13 @@ struct				s_config
 {
 	t_texture		textures[DIR_COUNT];
 	t_texture		door_texture;
+	t_texture		torch_texture[TORCH_FRAME];
 	t_color			floor_color;
 	t_color			ceiling_color;
 	t_point			player_pos;
 	t_dir			player_dir;
 	t_map			map;
+	int				torch_frame;
 };
 
 struct				s_player
@@ -255,11 +260,6 @@ struct s_minimap
 	t_point				offset;
 	t_point				center;
 	int					radius;
-	unsigned int		wall;
-	unsigned int		floor;
-	unsigned int		space;
-	unsigned int		border;
-	unsigned int		player;
 };
 
 struct				s_program

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 15:20:32 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 10:15:03 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,13 +40,13 @@ int	count_args(char **words)
 	return (l);
 }
 
-char	get_map_char(char **map, t_point p, int width, int height)
+char	get_map_char(t_map *map, t_point p)
 {
-	if (p.y < 0 || p.y >= height)
+	if (p.y < 0 || p.y >= map->height)
 		return (CELL_SPACE);
-	if (p.x < 0 || p.x >= width || p.x >= (int)ft_strlen(map[p.y]))
+	if (p.x < 0 || p.x >= map->width || p.x >= (int)ft_strlen(map->grid[p.y]))
 		return (CELL_SPACE);
-	return (map[p.y][p.x]);
+	return (map->grid[p.y][p.x]);
 }
 
 int	get_map_dimensions(t_program *prog, char **map)
