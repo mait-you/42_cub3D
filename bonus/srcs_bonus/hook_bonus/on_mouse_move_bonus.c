@@ -6,25 +6,11 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:57:04 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 13:40:56 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 13:47:27 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
-
-# ifdef __linux__
-int on_mouse_enter(t_program *prog)
-{
-	mlx_mouse_hide(prog->mlx, prog->win);
-	return (0);
-}
-
-int on_mouse_leave(t_program *prog)
-{
-	mlx_mouse_show(prog->mlx, prog->win);
-	return (0);
-}
-#endif
 
 void camera_rotation_angle(t_program *prog, double angle)
 {
@@ -45,24 +31,10 @@ int on_mouse_move(int x, int y, t_program *prog)
 {
 	double	angle;
 	int		dx;
-
-	(void)y;
-#ifdef __linux__
-	const int		center_x = WIN_WIDTH / 2;
-	const double	sensitivity = 0.002;
-#else
 	static int		last_x = -1;
 	const double	sensitivity = 0.002;
 
-#endif
-#ifdef __linux__
-	dx = x - center_x;
-	if (abs(dx) < 2)
-		return 0;
-	angle = dx * sensitivity;
-	camera_rotation_angle(prog, angle);
-	mlx_mouse_move(prog->mlx_ptr, prog->win_ptr, center_x, WIN_HEIGHT / 2);
-#else
+	(void)y;
 	if (last_x == -1)
 		last_x = x;
 	dx = x - last_x;
@@ -71,6 +43,5 @@ int on_mouse_move(int x, int y, t_program *prog)
 		return 0;
 	angle = dx * sensitivity;
 	camera_rotation_angle(prog, angle);
-#endif
 	return 0;
 }
