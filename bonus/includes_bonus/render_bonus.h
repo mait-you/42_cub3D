@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 12:54:01 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 15:51:38 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,11 @@ void	clear_image(\
 void	draw_circle(\
 	t_image *img, t_point cx_cy, int radius, unsigned int color);
 int		is_point_in_circle(t_point x_y, t_point center_x_y, int radius);
-int		create_rgb(t_color color);
 void	draw_circle_border(\
 	t_image *img, t_minimap *minimap, int size, unsigned int color);
-void	draw_circle_gradient(t_image *img, t_minimap *minimap);
+void	draw_circle_gradient(t_program *prog, t_image *img, t_minimap *minimap);
 int		init_program(t_program *prog);
+
+unsigned int	create_rgb(t_program *prog, t_color color);
 
 #endif /* RENDER_H */

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/31 17:23:15 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 16:07:36 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,10 +122,12 @@ void	draw_circle(t_image *img, t_point center, int radius, unsigned int color)
 	}
 }
 
-int	create_rgb(t_color color)
+unsigned int	create_rgb(t_program *prog, t_color color)
 {
-	return ((color.r << 16) | (color.g << 8) | color.b);
-	// return ((color.t << 24) |(color.r << 16) | (color.g << 8) | color.b);
+	const unsigned char	colors[4] = {color.b, color.g, color.r, color.t};
+	const int			c = *(int *)colors;
+
+	return (mlx_get_color_value(prog->mlx_ptr, c));
 }
 
 void	draw_circle_border(\
@@ -155,7 +157,7 @@ void	draw_circle_border(\
 	}
 }
 
-void draw_circle_gradient(t_image *img, t_minimap *minimap)
+void draw_circle_gradient(t_program *prog, t_image *img, t_minimap *minimap)
 {
 	t_color color;
 	int i;
@@ -166,7 +168,8 @@ void draw_circle_gradient(t_image *img, t_minimap *minimap)
 		color.r = 0x09 + ((0xFF - 0x09) * i) / (BORDER_SIZE - 1);
 		color.g = 0x09 + ((0xFF - 0x09) * i) / (BORDER_SIZE - 1);
 		color.b = 0x09 + ((0xFF - 0x09) * i) / (BORDER_SIZE - 1);
-		draw_circle_border(img, minimap, BORDER_SIZE - i, create_rgb(color));
+		draw_circle_border(img, minimap, BORDER_SIZE - i,
+			create_rgb(prog, color));
 		i++;
 	}
 }

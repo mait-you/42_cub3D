@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 10:08:21 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 15:59:40 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,8 @@ int	init_mlx_staff(t_program *prog)
 		return (FAILURE);
 	if (init_screen_img(prog) == FAILURE)
 		return (FAILURE);
+	prog->config.floor_color.rgb = create_rgb(prog, prog->config.floor_color);
+	prog->config.ceiling_color.rgb = create_rgb(prog, prog->config.ceiling_color);
 	return (SUCCESS);
 }
 
@@ -87,8 +89,8 @@ int	init_program(t_program *prog)
 {
 	ft_memset(prog, 0, sizeof(t_program));
 	ft_allocate(0, INIT, prog);
-	prog->config.floor_color = (t_color){-1, -1, -1, 0};
-	prog->config.ceiling_color = (t_color){-1, -1, -1, 0};
+	prog->config.floor_color = (t_color){-1, -1, -1, 0, 0};
+	prog->config.ceiling_color = (t_color){-1, -1, -1, 0, 0};
 	prog->config.player_pos = (t_point){-1, -1};
 	prog->config.player_dir = NO_DIR;
 	prog->minimap.center.x = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;

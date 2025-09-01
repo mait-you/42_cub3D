@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/01 10:44:08 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 15:34:58 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -126,6 +126,7 @@ void	draw_torch(t_program *prog)
 
 int on_game_update(t_program *prog)
 {
+	mlx_clear_window(prog->mlx_ptr, prog->win_ptr);
 	handle_player_movement(prog);
 	draw_background(&prog->config, &prog->screen_img);
 	render_door(prog);

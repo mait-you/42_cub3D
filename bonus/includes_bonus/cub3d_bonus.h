@@ -6,18 +6,18 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/01 10:43:37 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 16:14:01 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_BONUS_H
 # define CUB3D_BONUS_H
 
+# include <mlx.h>
 # include <errno.h>
 # include <fcntl.h>
 # include <limits.h>
 # include <math.h>
-# include <mlx.h>
 # include <sys/time.h>
 # include <stdbool.h>
 # include <stdio.h>
@@ -66,7 +66,7 @@ typedef struct s_minimap	t_minimap;
 # undef HORIZONTAL
 # define HORIZONTAL 1
 # undef WALK_SPEED
-# define WALK_SPEED 0.05
+# define WALK_SPEED 0.06
 # undef ROTATION_SPEED
 # define ROTATION_SPEED 0.06
 # undef PLAYER_RADIUS
@@ -141,7 +141,7 @@ struct				s_color
 	int				r;
 	int				g;
 	int				b;
-	// int				t;
+	int				t;
 	unsigned int	rgb;
 };
 

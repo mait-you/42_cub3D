@@ -6,19 +6,11 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 14:20:12 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/01 15:49:09 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
-
-/*
- * Make RGB color from red, green, blue values
- */
-static int	create_rgb(t_color color)
-{
-	return ((color.r << 16) | (color.g << 8) | color.b);
-}
 
 /*
  * Get red, green, blue numbers from text
