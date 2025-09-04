@@ -6,102 +6,92 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/04 08:25:25 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 09:25:18 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CUB3D_BONUS_H
 # define CUB3D_BONUS_H
 
+/* === SYSTEM INCLUDES === */
 # include <mlx.h>
 # include <errno.h>
 # include <fcntl.h>
 # include <limits.h>
 # include <math.h>
-# include <sys/time.h>
 # include <stdbool.h>
 # include <stdio.h>
 # include <string.h>
+# include <sys/time.h>
 # include <unistd.h>
+
+/* === PROJECT INCLUDES === */
 # include "../../libft/include/get_next_line.h"
 # include "../../libft/include/libft.h"
 # include "parsing_bonus.h"
 # include "ray_casting_bonus.h"
 # include "render_bonus.h"
 
-typedef struct s_program	t_program;
-typedef struct s_config		t_config;
-typedef struct s_color		t_color;
-typedef enum e_dir			t_dir;
-typedef struct s_point		t_point;
-typedef enum e_err_code		t_err_code;
-typedef enum e_cell_type	t_cell_type;
-typedef struct s_texture	t_texture;
-typedef struct s_image		t_image;
-typedef struct s_map		t_map;
-typedef struct s_player		t_player;
-typedef struct s_raycasting	t_ray;
-typedef struct s_keys		t_keys;
-typedef struct s_collision	t_collision;
-typedef struct s_dir_plane	t_dir_plane;
-typedef struct s_door		t_door;
-typedef struct s_minimap	t_minimap;
+/* === TYPE DEFINITIONS === */
+typedef struct s_program		t_program;
+typedef struct s_config			t_config;
+typedef struct s_color			t_color;
+typedef struct s_point			t_point;
+typedef struct s_texture		t_texture;
+typedef struct s_image			t_image;
+typedef struct s_map			t_map;
+typedef struct s_player			t_player;
+typedef struct s_raycasting		t_ray;
+typedef struct s_keys			t_keys;
+typedef struct s_collision		t_collision;
+typedef struct s_dir_plane		t_dir_plane;
+typedef struct s_door			t_door;
+typedef struct s_minimap		t_minimap;
+typedef enum e_dir				t_dir;
+typedef enum e_err_code			t_err_code;
+typedef enum e_cell_type		t_cell_type;
 
-# undef SUCCESS
-# define SUCCESS 0
-# undef FAILURE
-# define FAILURE 1
+/* === PROGRAM CONSTANTS === */
+/* Return codes */
+# define SUCCESS				0
+# define FAILURE				1
 
-# undef TITLE
-# define TITLE "cub3D"
-# undef WIN_WIDTH
-# define WIN_WIDTH 1280
-# undef WIN_HEIGHT
-# define WIN_HEIGHT 720
-# undef DIR_COUNT
-# define DIR_COUNT 4
-# undef VERTICAL
-# define VERTICAL 0
-# undef HORIZONTAL
-# define HORIZONTAL 1
-# undef WALK_SPEED
-# define WALK_SPEED 0.06
-# undef ROTATION_SPEED
-# define ROTATION_SPEED 0.06
-# undef PLAYER_RADIUS
-# define PLAYER_RADIUS 0.01
+/* Window configuration */
+# define TITLE					"cub3D"
+# define WIN_WIDTH				1280
+# define WIN_HEIGHT				720
 
-# undef KEY_W
-# define KEY_W 13
-# undef KEY_A
-# define KEY_A 0
-# undef KEY_S
-# define KEY_S 1
-# undef KEY_D
-# define KEY_D 2
-# undef KEY_LEFT
-# define KEY_LEFT 123
-# undef KEY_RIGHT
-# define KEY_RIGHT 124
-# undef KEY_ESC
-# define KEY_ESC 53
+/* Game constants */
+# define DIR_COUNT				4
+# define VERTICAL				0
+# define HORIZONTAL				1
+# define WALK_SPEED				0.06
+# define ROTATION_SPEED			0.06
+# define PLAYER_RADIUS			0.01
+# define TORCH_FRAME			7
 
-# define MINIMAP_MARGIN 17
-# undef MINIMAP_SCALE
-# define MINIMAP_SCALE 17
-# undef MINIMAP_SIZE
-# define MINIMAP_SIZE 187 // MINIMAP_SCALE * D
-# undef PLAYER_SIZE
-# define PLAYER_SIZE 3
-# undef MOVE_STEP
-# define MOVE_STEP 0.12 // WALK_SPEED * 2
-# undef BORDER_SIZE
-# define BORDER_SIZE 3
+/* Key mappings */
+# define KEY_W					13
+# define KEY_A					0
+# define KEY_S					1
+# define KEY_D					2
+# define KEY_LEFT				123
+# define KEY_RIGHT				124
+# define KEY_ESC				53
 
-# undef TORCH_FRAME
-# define TORCH_FRAME 7
+/* Minimap configuration */
+# define MINIMAP_MARGIN			17
+# define MINIMAP_SCALE			17
+# define MINIMAP_SIZE			187		/* MINIMAP_SCALE * 11 */
+# define PLAYER_SIZE			3
+# define MOVE_STEP				0.12	/* WALK_SPEED * 2 */
+# define BORDER_SIZE			3
 
-enum				e_dir
+/* === ENUMERATIONS === */
+/**
+ * @brief Direction enumeration for texture mapping and player orientation
+ */
+enum e_dir
 {
 	NO_DIR = -1,
 	NORTH,
@@ -110,7 +100,10 @@ enum				e_dir
 	EAST,
 };
 
-enum				e_cell_type
+/**
+ * @brief Map cell type enumeration
+ */
+enum e_cell_type
 {
 	CELL_EMPTY = '0',
 	CELL_WALL = '1',
@@ -122,20 +115,35 @@ enum				e_cell_type
 	CELL_DOOR = 'D',
 };
 
-struct				s_point
+/**
+ * @brief Error code enumeration for better error handling
+ */
+enum e_err_code
 {
-	int				x;
-	int				y;
+	ERR_NONE = 0,
+	ERR_ARGS,
+	ERR_FILE,
+	ERR_MEMORY,
+	ERR_MLX,
+	ERR_TEXTURE,
+	ERR_CONFIG,
+	ERR_MAP,
 };
 
-struct				s_map
+/* === STRUCTURE DEFINITIONS === */
+/**
+ * @brief Point structure for 2D coordinates
+ */
+struct s_point
 {
-	char			**grid;
-	int				width;
-	int				height;
+	int		x;
+	int		y;
 };
 
-struct				s_color
+/**
+ * @brief Color structure with RGBT components
+ */
+struct s_color
 {
 	int				r;
 	int				g;
@@ -144,19 +152,25 @@ struct				s_color
 	unsigned int	rgb;
 };
 
-struct				s_image
+/**
+ * @brief Image structure for MLX image handling
+ */
+struct s_image
 {
-	void			*img_ptr;
-	char			*addr;
-	int				width;
-	int				height;
-	int				bits_per_pixel;
-	int				size_line;
-	int				endian;
-	bool			init;
+	void	*img_ptr;
+	char	*addr;
+	int		width;
+	int		height;
+	int		bits_per_pixel;
+	int		size_line;
+	int		endian;
+	bool	init;
 };
 
-struct				s_texture
+/**
+ * @brief Texture structure for wall and sprite textures
+ */
+struct s_texture
 {
 	t_image			img;
 	char			*path;
@@ -169,116 +183,152 @@ struct				s_texture
 	unsigned int	color;
 };
 
-struct				s_config
+/**
+ * @brief Map structure containing the game grid
+ */
+struct s_map
 {
-	t_texture		textures[DIR_COUNT];
-	t_texture		door_texture;
-	t_texture		torch_texture[TORCH_FRAME];
-	t_color			floor_color;
-	t_color			ceiling_color;
-	t_point			player_pos;
-	t_dir			player_dir;
-	t_map			map;
-	int				torch_frame;
+	char	**grid;
+	int		width;
+	int		height;
 };
 
-struct				s_player
+/**
+ * @brief Player structure with position and direction vectors
+ */
+struct s_player
 {
-	double			pos_x;
-	double			pos_y;
-	double			dir_x;
-	double			dir_y;
-	double			plane_x;
-	double			plane_y;
+	double	pos_x;
+	double	pos_y;
+	double	dir_x;
+	double	dir_y;
+	double	plane_x;
+	double	plane_y;
 };
 
-struct				s_raycasting
+/**
+ * @brief Raycasting structure for DDA algorithm
+ */
+struct s_raycasting
 {
-	double			camera_x;
-	double			raydir_x;
-	double			raydir_y;
-	int				map_x;
-	int				map_y;
-	double			delta_x;
-	double			delta_y;
-	double			sidedist_x;
-	double			sidedist_y;
-	double			step_x;
-	double			step_y;
-	bool			hit;
-	bool			hit_door;
-	int				side;
-	double			perp_wall_dist;
-	int				line_height;
-	int				draw_start;
-	int				draw_end;
-	int				wall_dir;
-	double			wall_x;
+	double	camera_x;
+	double	raydir_x;
+	double	raydir_y;
+	int		map_x;
+	int		map_y;
+	double	delta_x;
+	double	delta_y;
+	double	sidedist_x;
+	double	sidedist_y;
+	double	step_x;
+	double	step_y;
+	bool	hit;
+	bool	hit_door;
+	int		side;
+	double	perp_wall_dist;
+	int		line_height;
+	int		draw_start;
+	int		draw_end;
+	int		wall_dir;
+	double	wall_x;
 };
 
-struct				s_keys
+/**
+ * @brief Key state structure for input handling
+ */
+struct s_keys
 {
-	bool			w;
-	bool			s;
-	bool			a;
-	bool			d;
-	bool			left;
-	bool			right;
+	bool	w;
+	bool	s;
+	bool	a;
+	bool	d;
+	bool	left;
+	bool	right;
 };
 
-struct				s_collision
+/**
+ * @brief Collision detection structure
+ */
+struct s_collision
 {
-	int				cell_x;
-	int				cell_y;
-	double			corner_x;
-	double			corner_y;
-	double			diff_x;
-	double			diff_y;
-	double			dx;
-	double			dy;
-	double			dist;
+	int		cell_x;
+	int		cell_y;
+	double	corner_x;
+	double	corner_y;
+	double	diff_x;
+	double	diff_y;
+	double	dx;
+	double	dy;
+	double	dist;
 };
 
-struct				s_dir_plane
+/**
+ * @brief Direction and plane vectors structure
+ */
+struct s_dir_plane
 {
-	double			dir_x;
-	double			dir_y;
-	double			plane_x;
-	double			plane_y;
+	double	dir_x;
+	double	dir_y;
+	double	plane_x;
+	double	plane_y;
 };
 
-struct				s_door
+/**
+ * @brief Door structure for interactive elements
+ */
+struct s_door
 {
-	t_point			door_pos;
-	bool			door_state;
-	double			door_progress;
-	bool			is_ver_hor;
+	t_point	door_pos;
+	bool	door_state;
+	double	door_progress;
+	bool	is_ver_hor;
 };
 
+/**
+ * @brief Minimap rendering structure
+ */
 struct s_minimap
 {
-	t_point				offset;
-	t_point				center;
-	int					radius;
+	t_point	offset;
+	t_point	center;
+	int		radius;
 };
 
-struct				s_program
+/**
+ * @brief Game configuration structure
+ */
+struct s_config
 {
-	void			*mlx_ptr;
-	void			*win_ptr;
-	t_image			screen_img;
-	char			*file_path;
-	t_config		config;
-	t_player		player;
-	t_ray			raycasting;
-	t_keys			keys;
-	t_collision		collision;
-	int				number_of_doors;
-	double			delta_time;
-	double			prev_time;
-	t_door			*doors;
-	int				number_of_dors;
-	t_minimap		minimap;
+	t_texture	textures[DIR_COUNT];
+	t_texture	door_texture;
+	t_texture	torch_texture[TORCH_FRAME];
+	t_color		floor_color;
+	t_color		ceiling_color;
+	t_point		player_pos;
+	t_dir		player_dir;
+	t_map		map;
+	int			torch_frame;
 };
 
-#endif /* CUB3D_H */
+/**
+ * @brief Main program structure containing all game components
+ */
+struct s_program
+{
+	void		*mlx_ptr;
+	void		*win_ptr;
+	t_image		screen_img;
+	char		*file_path;
+	t_config	config;
+	t_player	player;
+	t_ray		raycasting;
+	t_keys		keys;
+	t_collision	collision;
+	t_door		*doors;
+	t_minimap	minimap;
+	int			number_of_doors;
+	double		delta_time;
+	double		prev_time;
+};
+
+#endif /* CUB3D_BONUS_H */
