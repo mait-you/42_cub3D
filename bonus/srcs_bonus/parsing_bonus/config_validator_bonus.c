@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 08:32:15 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 12:46:32 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,8 +133,6 @@ int	validate_config(t_program *prog)
 	result = check_resources(prog);
 	if (result != SUCCESS)
 		return (result);
-	if (get_map_dimensions(prog, prog->config.map.grid) == FAILURE)
-		return (error_msg("Parse map", "Empty map", NULL));
 	if (is_position_accessible(\
 		prog, &prog->config.map, prog->config.player_pos) == FAILURE)
 		return (error_msg("Error", "Player position not accessible", NULL));

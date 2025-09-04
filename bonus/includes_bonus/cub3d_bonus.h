@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/04 12:21:09 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 13:01:00 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,21 +113,6 @@ enum e_cell_type
 	CELL_PLAYER_E = 'E',
 	CELL_PLAYER_W = 'W',
 	CELL_DOOR = 'D',
-};
-
-/**
- * @brief Error code enumeration for better error handling
- */
-enum e_err_code
-{
-	ERR_NONE = 0,
-	ERR_ARGS,
-	ERR_FILE,
-	ERR_MEMORY,
-	ERR_MLX,
-	ERR_TEXTURE,
-	ERR_CONFIG,
-	ERR_MAP,
 };
 
 /* === STRUCTURE DEFINITIONS === */
@@ -319,6 +304,7 @@ struct s_program
 	void		*win_ptr;
 	t_image		screen_img;
 	char		*file_path;
+	int			fd_file_path;
 	t_config	config;
 	t_player	player;
 	t_ray		raycasting;

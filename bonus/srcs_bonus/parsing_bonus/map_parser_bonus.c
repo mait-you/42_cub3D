@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_parser_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 16:34:39 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/04 12:52:13 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,8 +88,7 @@ static int	validate_map_line(char *line)
  */
 int	parse_map_line(t_program *prog, char *line)
 {
-	static int	y = 0;
-	int			x;
+	int		x;
 
 	line[ft_strcspn(line, "\n")] = '\0';
 	if (validate_map_line(line) == FAILURE)
@@ -99,16 +98,17 @@ int	parse_map_line(t_program *prog, char *line)
 	{
 		if (ft_strchr("NSEW", line[x]))
 		{
-			if (process_player_position(prog, line[x], x, y) == FAILURE)
+			if (process_player_position(\
+				prog, line[x], x, prog->config.map.height) == FAILURE)
 				return (FAILURE);
 			line[x] = '0';
 		}
 		if (line[x] == CELL_DOOR)
 			prog->number_of_doors++;
-		x++;
+		if (++x > prog->config.map.width)
+			prog->config.map.width = x;
 	}
-	y++;
-	add_map_line(&prog->config, line, y);
+	add_map_line(&prog->config, line, ++prog->config.map.height);
 	prog->doors = (t_door *)ft_allocate(\
 		(prog->number_of_doors * 1) * sizeof(t_door), ALLOCATE, NULL);
 	return (SUCCESS);

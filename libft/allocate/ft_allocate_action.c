@@ -14,9 +14,8 @@
 
 static void	*error_cleanup(t_program *prog)
 {
-	(void)prog;
 	ft_putstr_fd_sa(ERR_MALLOC_FAILED, STDERR_FILENO);
-	exit(1);
+	cleanup_exit(prog);
 	return (NULL);
 }
 

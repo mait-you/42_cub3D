@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 09:17:21 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 12:46:46 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,30 +49,3 @@ char	get_map_char(t_map *map, t_point p)
 	return (map->grid[p.y][p.x]);
 }
 
-int	get_map_dimensions(t_program *prog, char **map)
-{
-	int	y;
-	int	x;
-	int	width;
-	int	height;
-
-	y = 0;
-	x = 0;
-	width = 0;
-	height = 0;
-	if (!map)
-		return (FAILURE);
-	while (map[y])
-	{
-		x = ft_strlen(map[y]);
-		if (x > width)
-			width = x;
-		y++;
-		height = y;
-	}
-	prog->config.map.height = height;
-	prog->config.map.width = width;
-	if (height == 0 || width == 0)
-		return (FAILURE);
-	return (SUCCESS);
-}

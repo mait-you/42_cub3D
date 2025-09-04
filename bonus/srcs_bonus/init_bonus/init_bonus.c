@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 11:42:11 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 13:01:58 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ void	init_program(t_program *prog)
 {
 	ft_memset(prog, 0, sizeof(t_program));
 	ft_allocate(0, INIT, prog);
+	prog->fd_file_path = -1;
 	prog->config.floor_color = (t_color){-1, -1, -1, 0, 0};
 	prog->config.ceiling_color = (t_color){-1, -1, -1, 0, 0};
 	prog->config.player_pos = (t_point){-1, -1};
