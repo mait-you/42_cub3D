@@ -1,5 +1,5 @@
 CC					= cc
-CFLAGS				= -Wall -Wextra -Werror -fsanitize=address -g #####(do not forget it)#####
+CFLAGS				= -Wall -Wextra -Werror #-fsanitize=address -g
 LDFLAGS 			= -lmlx -framework OpenGL -framework AppKit
 
 NAME				= cub3D
@@ -100,9 +100,9 @@ BONUS_SRCS = \
 	bonus/srcs_bonus/cleanup_bonus/error_cleanup_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_game_update_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_key_press_bonus.c \
+	bonus/srcs_bonus/hook_bonus/on_key_release_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_window_close_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_mouse_move_bonus.c \
-	bonus/srcs_bonus/hook_bonus/cam_rotation_bonus.c \
 	bonus/srcs_bonus/init_bonus/init_bonus.c \
 	bonus/srcs_bonus/init_bonus/init_player_bonus.c \
 	bonus/srcs_bonus/utils_bonus/parsing_utils_bonus.c \
