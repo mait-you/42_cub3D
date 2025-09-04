@@ -6,16 +6,16 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:57:04 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 13:47:27 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 08:35:48 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-void camera_rotation_angle(t_program *prog, double angle)
+void	camera_rotation_angle(t_program *prog, double angle)
 {
-	const double old_dir_x = prog->player.dir_x;
-	const double old_plane_x = prog->player.plane_x;
+	const double	old_dir_x = prog->player.dir_x;
+	const double	old_plane_x = prog->player.plane_x;
 
 	prog->player.dir_x = prog->player.dir_x * cos(angle)
 		- prog->player.dir_y * sin(angle);
@@ -27,12 +27,12 @@ void camera_rotation_angle(t_program *prog, double angle)
 		+ prog->player.plane_y * cos(angle);
 }
 
-int on_mouse_move(int x, int y, t_program *prog)
+int	on_mouse_move(int x, int y, t_program *prog)
 {
-	double	angle;
-	int		dx;
 	static int		last_x = -1;
 	const double	sensitivity = 0.002;
+	double			angle;
+	int				dx;
 
 	(void)y;
 	if (last_x == -1)
@@ -40,8 +40,8 @@ int on_mouse_move(int x, int y, t_program *prog)
 	dx = x - last_x;
 	last_x = x;
 	if (abs(dx) < 2)
-		return 0;
+		return (0);
 	angle = dx * sensitivity;
 	camera_rotation_angle(prog, angle);
-	return 0;
+	return (0);
 }

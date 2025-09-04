@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:33 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 10:15:12 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 08:40:02 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@
 # define WHITE_SPACES " \t\n\v\f\r"
 
 typedef struct s_program		t_program;
-typedef struct s_point		t_point;
+typedef struct s_point			t_point;
+typedef struct s_map		t_map;
 
 int		parsing(t_program *prog, int ac, char **av);
 int		parse_config_file(t_program *prog);

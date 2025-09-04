@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:10:44 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/31 18:38:29 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/04 08:36:29 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ double	get_curr_time(void)
 {
 	struct timeval	start;
 	gettimeofday(&start, NULL);
-
 	return (start.tv_sec + start.tv_usec / 1000000.0);
 }
 

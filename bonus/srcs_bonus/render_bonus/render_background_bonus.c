@@ -6,12 +6,11 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 11:27:32 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/31 13:07:44 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 08:32:42 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
-
 
 int	draw_background(t_config *config, t_image *img)
 {

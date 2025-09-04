@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 15:59:40 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 08:28:10 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,13 +47,13 @@ int	init_textures(t_program *prog, t_config *config)
 	}
 	load_xpm(prog, &config->door_texture);
 	if (config->door_texture.img.init == false)
-			return (FAILURE);
+		return (FAILURE);
 	return (SUCCESS);
 }
 
-int init_screen_img(t_program *prog)
+int	init_screen_img(t_program *prog)
 {
-	t_image *screen_img;
+	t_image	*screen_img;
 
 	screen_img = &prog->screen_img;
 	screen_img->width = WIN_WIDTH;
@@ -80,8 +80,10 @@ int	init_mlx_staff(t_program *prog)
 		return (FAILURE);
 	if (init_screen_img(prog) == FAILURE)
 		return (FAILURE);
-	prog->config.floor_color.rgb = create_rgb(prog, prog->config.floor_color);
-	prog->config.ceiling_color.rgb = create_rgb(prog, prog->config.ceiling_color);
+	prog->config.floor_color.rgb = create_rgb(\
+		prog, prog->config.floor_color);
+	prog->config.ceiling_color.rgb = create_rgb(\
+		prog, prog->config.ceiling_color);
 	return (SUCCESS);
 }
 

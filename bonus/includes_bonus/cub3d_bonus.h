@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/01 16:14:01 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 08:25:25 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,11 @@
 # include <stdio.h>
 # include <string.h>
 # include <unistd.h>
+# include "../../libft/include/get_next_line.h"
+# include "../../libft/include/libft.h"
+# include "parsing_bonus.h"
+# include "ray_casting_bonus.h"
+# include "render_bonus.h"
 
 typedef struct s_program	t_program;
 typedef struct s_config		t_config;
@@ -41,12 +46,6 @@ typedef struct s_collision	t_collision;
 typedef struct s_dir_plane	t_dir_plane;
 typedef struct s_door		t_door;
 typedef struct s_minimap	t_minimap;
-
-# include "../../libft/include/get_next_line.h"
-# include "../../libft/include/libft.h"
-# include "parsing_bonus.h"
-# include "ray_casting_bonus.h"
-# include "render_bonus.h"
 
 # undef SUCCESS
 # define SUCCESS 0
@@ -91,11 +90,11 @@ typedef struct s_minimap	t_minimap;
 # undef MINIMAP_SCALE
 # define MINIMAP_SCALE 17
 # undef MINIMAP_SIZE
-# define MINIMAP_SIZE (MINIMAP_SCALE * 11)
+# define MINIMAP_SIZE 187 // MINIMAP_SCALE * D
 # undef PLAYER_SIZE
 # define PLAYER_SIZE 3
 # undef MOVE_STEP
-# define MOVE_STEP WALK_SPEED * 2
+# define MOVE_STEP 0.12 // WALK_SPEED * 2
 # undef BORDER_SIZE
 # define BORDER_SIZE 3
 

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:59:01 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 16:28:01 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 08:32:58 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,7 +84,6 @@ static void	draw_map_cell_circular(\
 	draw_square_in_circle(prog, size, pos, color);
 }
 
-
 static void	draw_minimap_cells(\
 	t_program *prog, t_point start, t_point end, t_minimap *minimap)
 {
@@ -126,7 +125,7 @@ int	render_minimap(t_program *prog)
 	start.y = (int)prog->player.pos_y - (minimap->radius / MINIMAP_SCALE) - 2;
 	end.x = (int)prog->player.pos_x + (minimap->radius / MINIMAP_SCALE) + 2;
 	end.y = (int)prog->player.pos_y + (minimap->radius / MINIMAP_SCALE) + 2;
-	draw_circle(&prog->screen_img, minimap->center, minimap->radius, 0x00000000);
+	draw_circle(&prog->screen_img, minimap->center, minimap->radius, 0x000000);
 	draw_minimap_cells(prog, start, end, minimap);
 	draw_player_indicator(prog, minimap);
 	draw_circle_gradient(prog, &prog->screen_img, &prog->minimap);
