@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 08:28:10 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 11:42:11 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,7 +87,7 @@ int	init_mlx_staff(t_program *prog)
 	return (SUCCESS);
 }
 
-int	init_program(t_program *prog)
+void	init_program(t_program *prog)
 {
 	ft_memset(prog, 0, sizeof(t_program));
 	ft_allocate(0, INIT, prog);
@@ -98,5 +98,4 @@ int	init_program(t_program *prog)
 	prog->minimap.center.x = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
 	prog->minimap.center.y = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
 	prog->minimap.radius = MINIMAP_SIZE / 2;
-	return (SUCCESS);
 }

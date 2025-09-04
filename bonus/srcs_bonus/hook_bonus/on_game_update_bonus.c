@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/04 08:43:01 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 12:39:11 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ static int	is_wall(t_program *prog, double x, double y)
 		i = 0;
 		while (i < prog->number_of_doors)
 		{
-			if (prog->doors[i].door_pos.x == (int)x
-				&& prog->doors[i].door_pos.y == (int)y)
+			if (prog->doors[i].door_pos.x == (int)x &&
+				prog->doors[i].door_pos.y == (int)y)
 			{
 				return (prog->doors[i].door_progress < 0.5);
 			}
@@ -112,7 +112,7 @@ void	draw_torch(t_program *prog)
 	t_texture	*texture;
 
 	texture = &prog->config.torch_texture[frame];
-	if (++counter > 4)
+	if (++counter > 7)
 	{
 		frame = (frame + 1) % prog->config.torch_frame;
 		counter = 0;
@@ -122,11 +122,11 @@ void	draw_torch(t_program *prog)
 		1000, 250);
 }
 
-int	on_game_update(t_program *prog)
+int on_game_update(t_program *prog)
 {
 	mlx_clear_window(prog->mlx_ptr, prog->win_ptr);
 	handle_player_movement(prog);
-	draw_background(&prog->config, &prog->screen_img);
+	draw_background(prog, &prog->config, &prog->screen_img);
 	render_door(prog);
 	render_raycasting(prog);
 	render_minimap(prog);

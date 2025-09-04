@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/04 09:30:06 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 11:57:41 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ typedef struct s_texture		t_texture;
 
 /* === FUNCTION DECLARATIONS === */
 int		init_player(t_program *prog);
-void	initialize_doors(t_program *prog);
 
 void	render_raycasting(t_program *prog);
 void	init_ray(t_program *prog, int x);

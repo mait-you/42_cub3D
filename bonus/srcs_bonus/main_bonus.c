@@ -6,21 +6,20 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 10:08:47 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 13:46:57 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 12:36:41 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes_bonus/cub3d_bonus.h"
 
-int	main(int ac, char **av)
+int
+	main(int ac, char **av)
 {
 	t_program	prog;
 
-	if (init_program(&prog) == FAILURE)
-		return (FAILURE);
+	init_program(&prog);
 	if (parsing(&prog, ac, av) == FAILURE)
 		cleanup_exit(&prog);
-	initialize_doors(&prog);
 	if (init_mlx_staff(&prog) == FAILURE)
 		cleanup_exit(&prog);
 	if (init_player(&prog))

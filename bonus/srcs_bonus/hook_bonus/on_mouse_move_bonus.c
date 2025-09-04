@@ -6,13 +6,13 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:57:04 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 08:35:48 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 12:07:22 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-void	camera_rotation_angle(t_program *prog, double angle)
+static void	camera_rotation_angle(t_program *prog, double angle)
 {
 	const double	old_dir_x = prog->player.dir_x;
 	const double	old_plane_x = prog->player.plane_x;

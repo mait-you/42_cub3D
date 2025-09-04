@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 08:21:55 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 11:19:33 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,4 +47,16 @@ unsigned int	create_rgb(t_program *prog, t_color color)
 	const int			c = *(int *)colors;
 
 	return (mlx_get_color_value(prog->mlx_ptr, c));
+}
+
+t_color	create_color(unsigned int rgb)
+{
+	const unsigned char	*bytes = (const unsigned char *)&rgb;
+	t_color			color;
+
+	color.b = bytes[0];
+	color.g = bytes[1];
+	color.r = bytes[2];
+	color.t = bytes[3];
+	return (color);
 }

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 09:35:03 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 11:42:49 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,9 +28,6 @@ static int	validate_file_extension(t_program *prog, char *filepath)
 	return (SUCCESS);
 }
 
-/*
- * Main parsing function
- */
 int	parsing(t_program *prog, int ac, char **av)
 {
 	if (ac != 2)

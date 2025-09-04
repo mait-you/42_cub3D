@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 08:28:36 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 09:17:31 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static int	process_config_line(t_program *prog, char *line)
 {
 	static bool	map_started = false;
 
-	if (!map_started && is_emty_line(line) == SUCCESS)
+	if (!map_started && is_empty_line(line) == SUCCESS)
 		return (SUCCESS);
 	if (map_started)
 	{

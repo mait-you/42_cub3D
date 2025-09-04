@@ -6,13 +6,13 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 10:15:03 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 09:17:21 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-int	is_emty_line(char *line)
+int	is_empty_line(char *line)
 {
 	while (line && *line == ' ')
 		line++;
