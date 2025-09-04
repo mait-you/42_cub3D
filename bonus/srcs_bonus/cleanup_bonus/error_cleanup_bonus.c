@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 13:05:03 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 15:13:56 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,8 @@ void	destroy_images(t_program *prog, t_config *config)
 	while (i < prog->config.torch_frame)
 	{
 		if (config->torch_texture[i].img.img_ptr)
-			mlx_destroy_image(prog->mlx_ptr, config->torch_texture[i].img.img_ptr);
+			mlx_destroy_image(\
+				prog->mlx_ptr, config->torch_texture[i].img.img_ptr);
 		i++;
 	}
 	if (config->door_texture.img.img_ptr)

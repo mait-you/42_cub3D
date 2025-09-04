@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/04 12:22:57 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 15:05:52 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,19 @@ void	calculate_wall_distance(t_program *prog)
 	ray->wall_x -= floor(ray->wall_x);
 }
 
+void	initialize_doors(t_program *prog)
+{
+	int	i;
+
+	i = 0;
+	while (i < prog->number_of_doors)
+	{
+		prog->doors[i].door_state = false;
+		prog->doors[i].door_progress = 0.0;
+		i++;
+	}
+}
+
 void	draw_y(t_program *prog, t_texture texture, int x)
 {
 	t_ray	*ray;
@@ -50,10 +63,7 @@ void	draw_y(t_program *prog, t_texture texture, int x)
 			texture.tex_y = 0;
 		if (texture.tex_y >= texture.img.height)
 			texture.tex_y = texture.img.height - 1;
-		texture.offset = texture.tex_y * texture.img.size_line + texture.tex_x
-			* (texture.img.bits_per_pixel / 8);
-		texture.color = *(unsigned int *)(texture.img.addr + texture.offset);
-		// texture.color = apply_darkness(prog, create_color(texture.color), ray->perp_wall_dist);
+		texture.color = get_pixel(&texture.img, texture.tex_x, texture.tex_y);
 		put_pixel(&prog->screen_img, x, texture.y, texture.color);
 		texture.tex_pos += texture.tex_step;
 		texture.y++;
@@ -146,6 +156,7 @@ void	render_raycasting(t_program *prog)
 {
 	int		x;
 
+	render_door(prog);
 	x = 0;
 	while (x < WIN_WIDTH)
 	{

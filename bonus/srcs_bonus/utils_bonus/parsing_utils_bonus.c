@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 12:46:46 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 15:16:05 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,4 +48,3 @@ char	get_map_char(t_map *map, t_point p)
 		return (CELL_SPACE);
 	return (map->grid[p.y][p.x]);
 }
-

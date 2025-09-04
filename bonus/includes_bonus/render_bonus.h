@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 11:42:01 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 15:13:00 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,9 +31,9 @@ int				on_mouse_move(int x, int y, t_program *prog);
 int				init_mlx_staff(t_program *prog);
 void			init_program(t_program *prog);
 
-int				draw_background(\
-	t_program *prog, t_config *config, t_image *img);
+int				draw_background(t_config *config, t_image *img);
 void			put_pixel(t_image *img, int x, int y, unsigned int color);
+unsigned int	get_pixel(t_image *img, int x, int y);
 
 int				render_minimap(t_program *prog);
 void			draw_square(\
@@ -48,6 +48,5 @@ void			draw_circle_gradient(\
 
 unsigned int	create_rgb(t_program *prog, t_color color);
 t_color			create_color(unsigned int rgb);
-unsigned int	apply_darkness(t_program *prog, t_color color, int dist);
 
 #endif /* RENDER_BONUS_H */

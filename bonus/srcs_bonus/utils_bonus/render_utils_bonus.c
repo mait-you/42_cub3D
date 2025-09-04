@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 11:19:33 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 15:16:19 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,18 @@ void	put_pixel(t_image *img, int x, int y, unsigned int color)
 		offset = y * img->size_line + x * (img->bits_per_pixel / 8);
 		*(unsigned int *)(img->addr + offset) = color;
 	}
+}
+
+unsigned int	get_pixel(t_image *img, int x, int y)
+{
+	int	offset;
+
+	if (x >= 0 && x < img->width && y >= 0 && y < img->height)
+	{
+		offset = y * img->size_line + x * (img->bits_per_pixel / 8);
+		return (*(unsigned int *)(img->addr + offset));
+	}
+	return (0);
 }
 
 void	draw_square(t_image *img, t_point pos, unsigned int color, int size)
@@ -52,7 +64,7 @@ unsigned int	create_rgb(t_program *prog, t_color color)
 t_color	create_color(unsigned int rgb)
 {
 	const unsigned char	*bytes = (const unsigned char *)&rgb;
-	t_color			color;
+	t_color				color;
 
 	color.b = bytes[0];
 	color.g = bytes[1];

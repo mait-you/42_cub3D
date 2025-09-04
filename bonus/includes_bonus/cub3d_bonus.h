@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/04 13:01:00 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 15:07:13 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,8 +65,8 @@ typedef enum e_cell_type		t_cell_type;
 # define DIR_COUNT				4
 # define VERTICAL				0
 # define HORIZONTAL				1
-# define WALK_SPEED				0.05
-# define ROTATION_SPEED			0.05
+# define WALK_SPEED				0.04
+# define ROTATION_SPEED			0.04
 # define PLAYER_RADIUS			0.01
 # define TORCH_FRAME			7
 
@@ -161,7 +161,6 @@ struct s_texture
 	char			*path;
 	int				tex_x;
 	int				tex_y;
-	int				offset;
 	double			tex_pos;
 	double			tex_step;
 	int				y;
