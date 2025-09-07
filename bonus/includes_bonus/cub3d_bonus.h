@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/04 15:07:13 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/07 00:15:57 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,14 @@ typedef enum e_cell_type		t_cell_type;
 # define ROTATION_SPEED			0.04
 # define PLAYER_RADIUS			0.01
 # define TORCH_FRAME			7
+
+/* Raycasting constants */
+# define STEP_LEFT				-1
+# define STEP_RIGHT				1
+# define STEP_UP				-1
+# define STEP_DOWN				1
+# define HIT_WALL				'1'
+# define HIT_DOOR				'D'
 
 /* Key mappings */
 # define KEY_W					13
