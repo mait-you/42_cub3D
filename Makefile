@@ -78,21 +78,22 @@ SRCS = \
 	mandatory/srcs/cleanup/error_cleanup.c \
 	mandatory/srcs/hook/on_game_update.c \
 	mandatory/srcs/hook/on_key_press.c \
+	mandatory/srcs/hook/on_key_release.c \
 	mandatory/srcs/hook/on_window_close.c \
-	mandatory/srcs/hook/cam_rotation.c \
 	mandatory/srcs/init/init.c \
 	mandatory/srcs/init/init_player.c \
-	mandatory/srcs/utils/parsing_utils.c \
-	mandatory/srcs/utils/render_utils.c \
 	mandatory/srcs/parsing/parsing.c \
 	mandatory/srcs/parsing/texture_parser.c \
 	mandatory/srcs/parsing/color_parser.c \
 	mandatory/srcs/parsing/map_parser.c \
 	mandatory/srcs/parsing/config_validator.c \
 	mandatory/srcs/parsing/config_parser.c \
-	mandatory/srcs/render/render_background.c \
 	mandatory/srcs/raycasting/raycast.c \
-	mandatory/srcs/raycasting/dda_algo.c
+	mandatory/srcs/raycasting/dda_algo.c \
+	mandatory/srcs/render/render_background.c \
+	mandatory/srcs/utils/parsing_utils.c \
+	mandatory/srcs/utils/render_utils.c \
+	mandatory/srcs/utils/ray_utils.c
 
 BONUS_SRCS = \
 	bonus/srcs_bonus/main_bonus.c \
