@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   map_parser.c                                       :+:      :+:    :+:   */
+/*   map_parser.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 14:34:43 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 12:52:13 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,23 +15,24 @@
 /*
  * Add new line to map grid
  */
-static int	validate_map_line(char *line)
+static int	add_map_line(t_config *config, char *line, int y)
 {
-	static bool	emty_line_in_map = false;
-	int			i;
+	char	**current_map;
+	int		i;
+	int		trim_len;
 
-	i = 0;
-	skip_spaces(&line);
-	if (!*line)
-		emty_line_in_map = true;
-	while (line[i])
-	{
-		if (!ft_strchr("01 NSEW", line[i]))
-			return (error_msg("Parse map", "Invalid character in map", line));
-		i++;
-	}
-	if (*line && emty_line_in_map)
-		return (error_msg("Error", "empty lines", NULL));
+	trim_len = ft_strlen(line);
+	while (trim_len > 0 && line[trim_len - 1] == CELL_SPACE)
+		trim_len--;
+	current_map = (char **)ft_allocate(\
+		(y + 1) * sizeof(char *), ALLOCATE, NULL);
+	i = -1;
+	while (++i < y && config->map.grid && config->map.grid[i])
+		current_map[i] = config->map.grid[i];
+	current_map[i] = ft_substr(line, 0, trim_len);
+	if (config->map.grid)
+		ft_allocate(0, FREE_ONE, config->map.grid);
+	config->map.grid = current_map;
 	return (SUCCESS);
 }
 
@@ -62,24 +63,23 @@ static int	process_player_position(t_program *prog, char c, int x, int y)
 /*
  * Check if map line has only valid characters
  */
-static int	add_map_line(t_config *config, char *line, int y)
+static int	validate_map_line(char *line)
 {
-	char	**current_map;
-	int		i;
-	int		trim_len;
+	static bool	emty_line_in_map = false;
+	int			i;
 
-	trim_len = ft_strlen(line);
-	while (trim_len > 0 && line[trim_len - 1] == CELL_SPACE)
-		trim_len--;
-	current_map = (char **)ft_allocate(\
-		(y + 1) * sizeof(char *), ALLOCATE, NULL);
-	i = -1;
-	while (++i < y && config->map.grid && config->map.grid[i])
-		current_map[i] = config->map.grid[i];
-	current_map[i] = ft_substr(line, 0, trim_len);
-	if (config->map.grid)
-		ft_allocate(0, FREE_ONE, config->map.grid);
-	config->map.grid = current_map;
+	i = 0;
+	skip_spaces(&line);
+	if (!*line)
+		emty_line_in_map = true;
+	while (line[i])
+	{
+		if (!ft_strchr("01 NSEW", line[i]))
+			return (error_msg("Parse map", "Invalid character in map", line));
+		i++;
+	}
+	if (*line && emty_line_in_map)
+		return (error_msg("Error", "empty lines", NULL));
 	return (SUCCESS);
 }
 
@@ -88,8 +88,7 @@ static int	add_map_line(t_config *config, char *line, int y)
  */
 int	parse_map_line(t_program *prog, char *line)
 {
-	static int	y = 0;
-	int			x;
+	int		x;
 
 	line[ft_strcspn(line, "\n")] = '\0';
 	if (validate_map_line(line) == FAILURE)
@@ -99,13 +98,14 @@ int	parse_map_line(t_program *prog, char *line)
 	{
 		if (ft_strchr("NSEW", line[x]))
 		{
-			if (process_player_position(prog, line[x], x, y) == FAILURE)
+			if (process_player_position(\
+				prog, line[x], x, prog->config.map.height) == FAILURE)
 				return (FAILURE);
 			line[x] = '0';
 		}
-		x++;
+		if (++x > prog->config.map.width)
+			prog->config.map.width = x;
 	}
-	y++;
-	add_map_line(&prog->config, line, y);
+	add_map_line(&prog->config, line, ++prog->config.map.height);
 	return (SUCCESS);
 }
