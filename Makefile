@@ -5,6 +5,8 @@ LDFLAGS 			= -lmlx -lXext -lX11 -lm
 NAME				= cub3D
 BONUS				= cub3D_bonus
 LIBFT				= libft/libft.a
+MLXDIR				= minilibx/
+MLX					= $(MLXDIR)libmlx.a
 
 OBJ_DIR				= obj/
 LIBFT_OBJDIR		= $(OBJ_DIR)libft/
@@ -12,6 +14,7 @@ LIBFT_OBJDIR		= $(OBJ_DIR)libft/
 INC_DIR				= mandatory/includes/
 BONUS_INC_DIR		= bonus/includes_bonus/
 LIBFT_INC_DIR		= libft/include/
+MLX_INC_DIR			= $(MLXDIR)
 
 RED					= \033[0;31m
 GREEN				= \033[0;32m
@@ -128,40 +131,46 @@ BONUS_OBJS = $(BONUS_SRCS:%.c=$(OBJ_DIR)%.o)
 
 all: $(NAME)
 
-$(NAME): $(LIBFT) $(OBJS)
-	$(CC) $(OBJS) $(LIBFT) $(LDFLAGS) $(CFLAGS) -o $(NAME)
+$(NAME): $(LIBFT) $(MLX) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) -L$(MLXDIR) -L./libft -lft -lmlx -lXext -lX11 -lm -o $(NAME)
 	printf "\n$(GREEN)$(BOLD)Successfully built $(CYAN)$(NAME)$(RESET)\n"
 
 bonus: $(BONUS)
 
-$(BONUS): $(LIBFT) $(BONUS_OBJS)
-	$(CC) $(BONUS_OBJS) $(LIBFT) $(LDFLAGS) $(CFLAGS) -o $(BONUS)
+$(BONUS): $(LIBFT) $(MLX) $(BONUS_OBJS)
+	$(CC) $(CFLAGS) $(BONUS_OBJS) -L$(MLXDIR) -L./libft -lft -lmlx -lXext -lX11 -lm -o $(BONUS)
 	printf "\n$(GREEN)$(BOLD)Successfully built $(CYAN)$(BONUS)$(RESET)\n"
 
 $(LIBFT): $(LIBFT_OBJS)
 	ar rcs $(LIBFT) $(LIBFT_OBJS)
 	printf "\n$(GREEN)$(BOLD)Successfully created $(CYAN)$(LIBFT)$(RESET)\n"
 
+$(MLX):
+	$(MAKE) -C $(MLXDIR) &> /dev/null
+	printf "$(GREEN)MLX library built successfully$(RESET)\n"
+
 $(OBJ_DIR)libft/%.o: libft/%.c $(LIBFT_HEADERS)
-	mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -I$(LIBFT_INC_DIR) -c $< -o $@
 	printf "$(CYAN)[libft]$(RESET) Compiling: $(YELLOW)$<$(RESET)           \r"
 
 $(OBJ_DIR)mandatory/%.o: mandatory/%.c $(HEADERS) $(LIBFT_HEADERS)
-	mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -I$(INC_DIR) -I$(LIBFT_INC_DIR) -I$(MLX_INC_DIR) -c $< -o $@
 	printf "$(CYAN)[srcs]$(RESET) Compiling: $(YELLOW)$<$(RESET)           \r"
 
 $(OBJ_DIR)bonus/%.o: bonus/%.c $(BONUS_HEADERS) $(LIBFT_HEADERS)
-	mkdir -p $(dir $@)
-	$(CC) $(CFLAGS) -c $< -o $@
+	@mkdir -p $(dir $@)
+	$(CC) $(CFLAGS) -I$(BONUS_INC_DIR) -I$(LIBFT_INC_DIR) -I$(MLX_INC_DIR) -c $< -o $@
 	printf "$(CYAN)[bonus]$(RESET) Compiling: $(YELLOW)$<$(RESET)           \r"
 
 clean:
+	$(MAKE) -C $(MLXDIR) clean &> /dev/null
 	rm -rf $(OBJ_DIR)
 	printf "$(RED)Cleaned object files$(RESET)\n"
 
 fclean: clean
+	$(MAKE) -C $(MLXDIR) clean &> /dev/null
 	rm -f $(NAME)
 	rm -f $(BONUS)
 	rm -f $(LIBFT)
@@ -170,5 +179,5 @@ fclean: clean
 re: fclean all
 
 .NOTPARALLEL: re
-.PHONY: all bonus clean fclean re
+.PHONY: all bonus clean fclean re mlx_clean
 .SILENT:
