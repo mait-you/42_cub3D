@@ -68,6 +68,30 @@ typedef enum e_cell_type		t_cell_type;
 # define PLAYER_RADIUS			0.01
 # define TORCH_FRAME			7
 
+/* Player initialization constants */
+# define PLAYER_POS_OFFSET		0.5
+# define FOV_PLANE_DIST			0.66
+
+/* Direction vectors */
+# define DIR_NORTH_X			0.0
+# define DIR_NORTH_Y			-1.0
+# define DIR_SOUTH_X			0.0
+# define DIR_SOUTH_Y			1.0
+# define DIR_EAST_X				1.0
+# define DIR_EAST_Y				0.0
+# define DIR_WEST_X				-1.0
+# define DIR_WEST_Y				0.0
+
+/* Plane vectors */
+# define PLANE_NORTH_X			FOV_PLANE_DIST
+# define PLANE_NORTH_Y			0.0
+# define PLANE_SOUTH_X			-FOV_PLANE_DIST
+# define PLANE_SOUTH_Y			0.0
+# define PLANE_EAST_X			0.0
+# define PLANE_EAST_Y			FOV_PLANE_DIST
+# define PLANE_WEST_X			0.0
+# define PLANE_WEST_Y			-FOV_PLANE_DIST
+
 /* Key mappings */
 # define KEY_W					13
 # define KEY_A					0
@@ -253,7 +277,6 @@ struct s_dir_plane
 	double	plane_x;
 	double	plane_y;
 };
-
 
 /**
  * @brief Game configuration structure

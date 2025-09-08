@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/08 17:15:19 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/08 17:20:59 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static int	is_door_pos_ver_or_hor(t_program *prog, t_map *map, t_point p)
 /*
  * Check if position is accessible
  */
-static int	is_position_accessible(t_program *prog, t_map *map, t_point p)
+static int	is_position_accessible(t_map *map, t_point p)
 {
 	char	neighbors[4];
 
@@ -73,7 +73,7 @@ static int	validate_map(t_program *prog, t_config *config)
 			cell = get_map_char(&config->map, p);
 			if (cell == CELL_EMPTY || cell == CELL_DOOR)
 			{
-				if (is_position_accessible(prog, &config->map, p))
+				if (is_position_accessible(&config->map, p))
 					return (error_msg(\
 					"Parse map", "Map not enclosed by walls", NULL));
 			}
@@ -129,8 +129,7 @@ int	validate_config(t_program *prog)
 	result = check_resources(prog);
 	if (result != SUCCESS)
 		return (result);
-	if (is_position_accessible(\
-		prog, &prog->config.map, prog->config.player_pos) == FAILURE)
+	if (is_position_accessible(&prog->config.map, prog->config.player_pos))
 		return (error_msg("Error", "Player position not accessible", NULL));
 	return (validate_map(prog, &prog->config));
 }

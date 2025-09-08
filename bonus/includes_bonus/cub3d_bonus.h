@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/08 17:14:38 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/08 17:16:43 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,36 @@ typedef enum e_cell_type		t_cell_type;
 # define ROTATION_SPEED			0.04
 # define PLAYER_RADIUS			0.01
 # define TORCH_FRAME			7
+
+/* Player initialization constants */
+# define PLAYER_POS_OFFSET		0.5
+# define FOV_PLANE_DIST			0.66
+
+/* Direction vectors */
+# define DIR_NORTH_X			0.0
+# define DIR_NORTH_Y			-1.0
+# define DIR_SOUTH_X			0.0
+# define DIR_SOUTH_Y			1.0
+# define DIR_EAST_X				1.0
+# define DIR_EAST_Y				0.0
+# define DIR_WEST_X				-1.0
+# define DIR_WEST_Y				0.0
+
+/* Plane vectors */
+# define PLANE_NORTH_X			FOV_PLANE_DIST
+# define PLANE_NORTH_Y			0.0
+# define PLANE_SOUTH_X			-FOV_PLANE_DIST
+# define PLANE_SOUTH_Y			0.0
+# define PLANE_EAST_X			0.0
+# define PLANE_EAST_Y			FOV_PLANE_DIST
+# define PLANE_WEST_X			0.0
+# define PLANE_WEST_Y			-FOV_PLANE_DIST
+
+/* Door animation constants */
+# define DOOR_OPEN_DISTANCE		2.0
+# define DOOR_ANIMATION_SPEED	2.5
+# define DOOR_PROGRESS_MIN		0.0
+# define DOOR_PROGRESS_MAX		1.0
 
 /* Raycasting constants */
 # define STEP_LEFT				-1
