@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   on_game_update.c                                   :+:      :+:    :+:   */
+/*   on_game_update.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 09:53:25 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/04 15:15:36 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,7 +89,11 @@ void	handle_player_movement(t_program *prog)
 
 int	on_game_update(t_program *prog)
 {
+	mlx_clear_window(prog->mlx_ptr, prog->win_ptr);
 	handle_player_movement(prog);
+	draw_background(&prog->config, &prog->screen_img);
 	render_raycasting(prog);
+	mlx_put_image_to_window(prog->mlx_ptr, prog->win_ptr,
+		prog->screen_img.img_ptr, 0, 0);
 	return (SUCCESS);
 }

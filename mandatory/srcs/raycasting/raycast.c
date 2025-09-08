@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/29 16:47:19 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/07 09:58:50 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,10 +50,8 @@ void	draw_y(t_program *prog, t_texture texture, int x)
 			texture.tex_y = 0;
 		if (texture.tex_y >= texture.img.height)
 			texture.tex_y = texture.img.height - 1;
-		texture.offset = texture.tex_y * texture.img.size_line + texture.tex_x
-			* (texture.img.bits_per_pixel / 8);
-		texture.color = *(unsigned int *)(texture.img.addr + texture.offset);
-		put_pixel(&prog->img_background, x, texture.y, texture.color);
+		texture.color = get_pixel(&texture.img, texture.tex_x, texture.tex_y);
+		put_pixel(&prog->screen_img, x, texture.y, texture.color);
 		texture.tex_pos += texture.tex_step;
 		texture.y++;
 	}
@@ -100,18 +98,10 @@ void	render_raycasting(t_program *prog)
 {
 	int	x;
 
-	if (prog->img_background.img_ptr)
-	{
-		mlx_destroy_image(prog->mlx_ptr, prog->img_background.img_ptr);
-		prog->img_background.img_ptr = NULL;
-	}
-	draw_background(prog, &prog->config, &prog->img_background);
 	x = 0;
 	while (x < WIN_WIDTH)
 	{
 		cast_ray(prog, x);
 		x++;
 	}
-	mlx_put_image_to_window(prog->mlx_ptr, prog->win_ptr,
-		prog->img_background.img_ptr, 0, 0);
 }

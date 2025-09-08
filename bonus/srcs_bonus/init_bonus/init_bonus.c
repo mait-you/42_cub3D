@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/30 10:53:27 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 13:01:58 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,34 @@ int	init_textures(t_program *prog, t_config *config)
 			return (FAILURE);
 		i++;
 	}
+	i = 0;
+	while (i < config->torch_frame)
+	{
+		load_xpm(prog, &config->torch_texture[i]);
+		if (config->torch_texture[i].img.init == false)
+			return (FAILURE);
+		i++;
+	}
+	load_xpm(prog, &config->door_texture);
+	if (config->door_texture.img.init == false)
+		return (FAILURE);
+	return (SUCCESS);
+}
+
+int	init_screen_img(t_program *prog)
+{
+	t_image	*screen_img;
+
+	screen_img = &prog->screen_img;
+	screen_img->width = WIN_WIDTH;
+	screen_img->height = WIN_HEIGHT;
+	screen_img->img_ptr = mlx_new_image(\
+		prog->mlx_ptr, screen_img->width, screen_img->height);
+	if (!screen_img->img_ptr)
+		return (error_msg("MLX Error", "Failed to create new image", NULL));
+	screen_img->addr = mlx_get_data_addr(screen_img->img_ptr,
+			&screen_img->bits_per_pixel, &screen_img->size_line,
+			&screen_img->endian);
 	return (SUCCESS);
 }
 
@@ -50,5 +78,25 @@ int	init_mlx_staff(t_program *prog)
 		return (error_msg("MLX Error", "Failed to initialize win ptr", NULL));
 	if (init_textures(prog, &prog->config) == FAILURE)
 		return (FAILURE);
+	if (init_screen_img(prog) == FAILURE)
+		return (FAILURE);
+	prog->config.floor_color.rgb = create_rgb(\
+		prog, prog->config.floor_color);
+	prog->config.ceiling_color.rgb = create_rgb(\
+		prog, prog->config.ceiling_color);
 	return (SUCCESS);
+}
+
+void	init_program(t_program *prog)
+{
+	ft_memset(prog, 0, sizeof(t_program));
+	ft_allocate(0, INIT, prog);
+	prog->fd_file_path = -1;
+	prog->config.floor_color = (t_color){-1, -1, -1, 0, 0};
+	prog->config.ceiling_color = (t_color){-1, -1, -1, 0, 0};
+	prog->config.player_pos = (t_point){-1, -1};
+	prog->config.player_dir = NO_DIR;
+	prog->minimap.center.x = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
+	prog->minimap.center.y = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
+	prog->minimap.radius = MINIMAP_SIZE / 2;
 }

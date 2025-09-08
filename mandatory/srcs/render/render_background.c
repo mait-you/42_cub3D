@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   render_background.c                                :+:      :+:    :+:   */
+/*   render_background.c                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 11:27:32 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/11 07:45:29 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 14:39:12 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
-static void	fill_background(t_config *config, t_image *img)
+int	draw_background(t_config *config, t_image *img)
 {
 	int				x;
 	int				y;
@@ -35,18 +35,5 @@ static void	fill_background(t_config *config, t_image *img)
 		}
 		y++;
 	}
-}
-
-int	draw_background(t_program *prog, t_config *config, t_image *img)
-{
-	img->width = WIN_WIDTH;
-	img->height = WIN_HEIGHT;
-	img->img_ptr = mlx_new_image(prog->mlx_ptr, img->width, img->height);
-	if (!img->img_ptr)
-		return (error_msg("MLX Error", "Failed to create new image", NULL));
-	img->addr = mlx_get_data_addr(img->img_ptr,
-			&img->bits_per_pixel, &img->size_line, &img->endian);
-	fill_background(config, img);
-	mlx_put_image_to_window(prog->mlx_ptr, prog->win_ptr, img->img_ptr, 0, 0);
 	return (SUCCESS);
 }

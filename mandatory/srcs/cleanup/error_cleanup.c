@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   error_cleanup.c                                    :+:      :+:    :+:   */
+/*   error_cleanup.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/10 13:25:13 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 15:13:56 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,13 +34,8 @@ void	ft_free_args(char **str)
 	str = ft_allocate(0, FREE_ONE, str);
 }
 
-void	cleanup_exit(t_program *prog)
+void	destroy_images(t_program *prog, t_config *config)
 {
-	t_config	*config;
-
-	config = &prog->config;
-	if (prog->file_path)
-		prog->file_path = ft_allocate(0, FREE_ONE, prog->file_path);
 	if (config->textures[NORTH].img.img_ptr)
 		mlx_destroy_image(prog->mlx_ptr, config->textures[NORTH].img.img_ptr);
 	if (config->textures[SOUTH].img.img_ptr)
@@ -49,10 +44,22 @@ void	cleanup_exit(t_program *prog)
 		mlx_destroy_image(prog->mlx_ptr, config->textures[WEST].img.img_ptr);
 	if (config->textures[EAST].img.img_ptr)
 		mlx_destroy_image(prog->mlx_ptr, config->textures[EAST].img.img_ptr);
-	if (prog->mlx_ptr && prog->img_background.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, prog->img_background.img_ptr);
+	if (prog->mlx_ptr && prog->screen_img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, prog->screen_img.img_ptr);
+}
+
+void	cleanup_exit(t_program *prog)
+{
+	t_config	*config;
+
+	config = &prog->config;
+	if (prog->file_path)
+		prog->file_path = ft_allocate(0, FREE_ONE, prog->file_path);
+	destroy_images(prog, &prog->config);
 	if (prog->mlx_ptr && prog->win_ptr)
 		mlx_destroy_window(prog->mlx_ptr, prog->win_ptr);
+	if (prog->fd_file_path != -1)
+		close(prog->fd_file_path);
 	prog = ft_allocate(0, FREE_ALL, NULL);
 	exit(FAILURE);
 }

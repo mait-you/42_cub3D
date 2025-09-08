@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   init.c                                             :+:      :+:    :+:   */
+/*   init.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/28 13:06:00 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/04 13:01:58 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,23 @@ int	init_textures(t_program *prog, t_config *config)
 	return (SUCCESS);
 }
 
+int	init_screen_img(t_program *prog)
+{
+	t_image	*screen_img;
+
+	screen_img = &prog->screen_img;
+	screen_img->width = WIN_WIDTH;
+	screen_img->height = WIN_HEIGHT;
+	screen_img->img_ptr = mlx_new_image(\
+		prog->mlx_ptr, screen_img->width, screen_img->height);
+	if (!screen_img->img_ptr)
+		return (error_msg("MLX Error", "Failed to create new image", NULL));
+	screen_img->addr = mlx_get_data_addr(screen_img->img_ptr,
+			&screen_img->bits_per_pixel, &screen_img->size_line,
+			&screen_img->endian);
+	return (SUCCESS);
+}
+
 int	init_mlx_staff(t_program *prog)
 {
 	prog->mlx_ptr = mlx_init();
@@ -50,5 +67,22 @@ int	init_mlx_staff(t_program *prog)
 		return (error_msg("MLX Error", "Failed to initialize win ptr", NULL));
 	if (init_textures(prog, &prog->config) == FAILURE)
 		return (FAILURE);
+	if (init_screen_img(prog) == FAILURE)
+		return (FAILURE);
+	prog->config.floor_color.rgb = create_rgb(\
+		prog, prog->config.floor_color);
+	prog->config.ceiling_color.rgb = create_rgb(\
+		prog, prog->config.ceiling_color);
 	return (SUCCESS);
+}
+
+void	init_program(t_program *prog)
+{
+	ft_memset(prog, 0, sizeof(t_program));
+	ft_allocate(0, INIT, prog);
+	prog->fd_file_path = -1;
+	prog->config.floor_color = (t_color){-1, -1, -1, 0, 0};
+	prog->config.ceiling_color = (t_color){-1, -1, -1, 0, 0};
+	prog->config.player_pos = (t_point){-1, -1};
+	prog->config.player_dir = NO_DIR;
 }

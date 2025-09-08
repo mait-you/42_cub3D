@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 11:37:29 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/30 10:53:29 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/04 12:02:52 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ int	init_player(t_program *prog)
 	else if (dir_vu == WEST)
 		init(prog, (t_dir_plane){-1.0, 0.0, 0.0, -0.66});
 	else
-		return (ft_putendl_fd("Error", 1), FAILURE);
+		return (error_msg("Error", "", "init_player"));
+	prog->prev_time = get_curr_time();
 	return (SUCCESS);
 }

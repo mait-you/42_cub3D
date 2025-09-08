@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   dda_algo.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/08/29 16:45:02 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/07 09:42:46 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	perform_dda(t_program *prog)
 		{
 			ray->sidedist_y += ray->delta_y;
 			ray->map_y += ray->step_y;
-			ray->side = HORIZONTEL;
+			ray->side = HORIZONTAL;
 		}
 		if (prog->config.map.grid[ray->map_y][ray->map_x] == '1')
 			ray->hit = true;

@@ -1,5 +1,5 @@
 CC					= cc
-CFLAGS				= -Wall -Wextra -Werror -fsanitize=address -g #####(do not forget it)#####
+CFLAGS				= -Wall -Wextra -Werror #-fsanitize=address -g
 LDFLAGS 			= -lmlx -framework OpenGL -framework AppKit
 
 NAME				= cub3D
@@ -78,21 +78,22 @@ SRCS = \
 	mandatory/srcs/cleanup/error_cleanup.c \
 	mandatory/srcs/hook/on_game_update.c \
 	mandatory/srcs/hook/on_key_press.c \
+	mandatory/srcs/hook/on_key_release.c \
 	mandatory/srcs/hook/on_window_close.c \
-	mandatory/srcs/hook/cam_rotation.c \
 	mandatory/srcs/init/init.c \
 	mandatory/srcs/init/init_player.c \
-	mandatory/srcs/utils/parsing_utils.c \
-	mandatory/srcs/utils/render_utils.c \
 	mandatory/srcs/parsing/parsing.c \
 	mandatory/srcs/parsing/texture_parser.c \
 	mandatory/srcs/parsing/color_parser.c \
 	mandatory/srcs/parsing/map_parser.c \
-	mandatory/srcs/parsing/map_validator.c \
+	mandatory/srcs/parsing/config_validator.c \
 	mandatory/srcs/parsing/config_parser.c \
-	mandatory/srcs/render/render_background.c \
 	mandatory/srcs/raycasting/raycast.c \
-	mandatory/srcs/raycasting/dda_algo.c
+	mandatory/srcs/raycasting/dda_algo.c \
+	mandatory/srcs/render/render_background.c \
+	mandatory/srcs/utils/parsing_utils.c \
+	mandatory/srcs/utils/render_utils.c \
+	mandatory/srcs/utils/ray_utils.c
 
 BONUS_SRCS = \
 	bonus/srcs_bonus/main_bonus.c \
@@ -100,21 +101,26 @@ BONUS_SRCS = \
 	bonus/srcs_bonus/cleanup_bonus/error_cleanup_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_game_update_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_key_press_bonus.c \
+	bonus/srcs_bonus/hook_bonus/on_key_release_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_window_close_bonus.c \
-	bonus/srcs_bonus/hook_bonus/cam_rotation_bonus.c \
+	bonus/srcs_bonus/hook_bonus/on_mouse_move_bonus.c \
 	bonus/srcs_bonus/init_bonus/init_bonus.c \
 	bonus/srcs_bonus/init_bonus/init_player_bonus.c \
 	bonus/srcs_bonus/utils_bonus/parsing_utils_bonus.c \
 	bonus/srcs_bonus/utils_bonus/render_utils_bonus.c \
+	bonus/srcs_bonus/utils_bonus/render_circle_utils_bonus.c \
+	bonus/srcs_bonus/utils_bonus/ray_utils.c \
 	bonus/srcs_bonus/parsing_bonus/parsing_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/texture_parser_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/color_parser_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/map_parser_bonus.c \
-	bonus/srcs_bonus/parsing_bonus/map_validator_bonus.c \
+	bonus/srcs_bonus/parsing_bonus/config_validator_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/config_parser_bonus.c \
 	bonus/srcs_bonus/render_bonus/render_background_bonus.c \
+	bonus/srcs_bonus/render_bonus/render_minimap_bonus.c \
 	bonus/srcs_bonus/raycasting_bonus/raycast_bonus.c \
-	bonus/srcs_bonus/raycasting_bonus/dda_algo_bonus.c
+	bonus/srcs_bonus/raycasting_bonus/dda_algo_bonus.c \
+	bonus/srcs_bonus/raycasting_bonus/door_animation.c
 
 LIBFT_OBJS = $(LIBFT_SRCS:%.c=$(OBJ_DIR)%.o)
 OBJS = $(SRCS:%.c=$(OBJ_DIR)%.o)
