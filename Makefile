@@ -1,6 +1,6 @@
 CC					= cc
 CFLAGS				= -Wall -Wextra -Werror #-fsanitize=address -g
-LDFLAGS 			= -lmlx -framework OpenGL -framework AppKit
+LDFLAGS 			= -lmlx -lXext -lX11 -lm
 
 NAME				= cub3D
 BONUS				= cub3D_bonus
