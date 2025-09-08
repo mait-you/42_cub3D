@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error_cleanup_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 15:13:56 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/08 09:37:41 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,9 +62,9 @@ void	destroy_images(t_program *prog, t_config *config)
 
 void	cleanup_exit(t_program *prog)
 {
-	t_config	*config;
+	// t_config	*config;
 
-	config = &prog->config;
+	// config = &prog->config;
 	if (prog->file_path)
 		prog->file_path = ft_allocate(0, FREE_ONE, prog->file_path);
 	if (prog->doors)

@@ -18,11 +18,13 @@
 static int	is_position_accessible(t_program *prog, t_map *map, t_point p)
 {
 	char	neighbors[4];
-	int		height;
-	int		width;
+	// int		height;
+	// int		width;
 
-	height = prog->config.map.height;
-	width = prog->config.map.width;
+	// height = prog->config.map.height;
+	// width = prog->config.map.width;
+	(void)prog;
+
 	neighbors[0] = get_map_char(map, (t_point){p.x - 1, p.y});
 	neighbors[1] = get_map_char(map, (t_point){p.x + 1, p.y});
 	neighbors[2] = get_map_char(map, (t_point){p.x, p.y - 1});

@@ -50,9 +50,9 @@ void	destroy_images(t_program *prog, t_config *config)
 
 void	cleanup_exit(t_program *prog)
 {
-	t_config	*config;
+	// t_config	*config;
 
-	config = &prog->config;
+	// config = &prog->config;
 	if (prog->file_path)
 		prog->file_path = ft_allocate(0, FREE_ONE, prog->file_path);
 	destroy_images(prog, &prog->config);

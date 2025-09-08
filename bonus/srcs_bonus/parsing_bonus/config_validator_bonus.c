@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config_validator_bonus.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 12:46:32 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/08 09:37:58 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,11 +45,12 @@ static int	is_door_pos_ver_or_hor(t_program *prog, t_map *map, t_point p)
 static int	is_position_accessible(t_program *prog, t_map *map, t_point p)
 {
 	char	neighbors[4];
-	int		height;
-	int		width;
+	// int		height;
+	// int		width;
 
-	height = prog->config.map.height;
-	width = prog->config.map.width;
+	// height = prog->config.map.height;
+	// width = prog->config.map.width;
+	(void)prog;
 	neighbors[0] = get_map_char(map, (t_point){p.x - 1, p.y});
 	neighbors[1] = get_map_char(map, (t_point){p.x + 1, p.y});
 	neighbors[2] = get_map_char(map, (t_point){p.x, p.y - 1});
