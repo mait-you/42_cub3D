@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/08 17:20:59 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/08 17:45:28 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,28 +14,19 @@
 
 static int	is_door_pos_ver_or_hor(t_program *prog, t_map *map, t_point p)
 {
-	static int	i = -1;
-	char		neighbors[4];
+	static int	i = 0;
+	const char	neighbors[4] = {
+		get_map_char(map, (t_point){p.x - 1, p.y}),
+		get_map_char(map, (t_point){p.x + 1, p.y}),
+		get_map_char(map, (t_point){p.x, p.y - 1}),
+		get_map_char(map, (t_point){p.x, p.y + 1}),
+	};
 
-	i++;
-	neighbors[0] = get_map_char(map, (t_point){p.x - 1, p.y});
-	neighbors[1] = get_map_char(map, (t_point){p.x + 1, p.y});
-	neighbors[2] = get_map_char(map, (t_point){p.x, p.y - 1});
-	neighbors[3] = get_map_char(map, (t_point){p.x, p.y + 1});
-	if (neighbors[0] == CELL_WALL && neighbors[1] == CELL_WALL
-		&& neighbors[2] == CELL_EMPTY && neighbors[3] == CELL_EMPTY)
-	{
-		prog->doors[i].door_pos = p;
-		prog->doors[i].is_ver_hor = HORIZONTAL;
-		return (SUCCESS);
-	}
-	if (neighbors[2] == CELL_WALL && neighbors[3] == CELL_WALL
-		&& neighbors[0] == CELL_EMPTY && neighbors[1] == CELL_EMPTY)
-	{
-		prog->doors[i].door_pos = p;
-		prog->doors[i].is_ver_hor = VERTICAL;
-		return (SUCCESS);
-	}
+	prog->doors[i++].door_pos = p;
+	if (neighbors[0] == CELL_WALL && neighbors[1] == CELL_WALL)
+		return ((prog->doors[i].is_ver_hor = HORIZONTAL), SUCCESS);
+	if (neighbors[2] == CELL_WALL && neighbors[3] == CELL_WALL)
+		return ((prog->doors[i].is_ver_hor = VERTICAL), SUCCESS);
 	return (FAILURE);
 }
 
@@ -74,14 +65,14 @@ static int	validate_map(t_program *prog, t_config *config)
 			if (cell == CELL_EMPTY || cell == CELL_DOOR)
 			{
 				if (is_position_accessible(&config->map, p))
-					return (error_msg(\
-					"Parse map", "Map not enclosed by walls", NULL));
+					return (error_msg("Parse map", \
+						"Map not enclosed by walls", config->map.grid[p.y]));
 			}
 			if (cell == CELL_DOOR)
 			{
 				if (is_door_pos_ver_or_hor(prog, &config->map, p))
-					return (error_msg(\
-					"Parse map", "Door must be between walls", NULL));
+					return (error_msg("Parse map", \
+						"Door must be between walls", config->map.grid[p.y]));
 			}
 		}
 	}
