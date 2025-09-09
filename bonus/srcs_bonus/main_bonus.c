@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 10:08:47 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 12:36:41 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 11:35:11 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,10 @@ int
 		cleanup_exit(&prog);
 	if (init_player(&prog))
 		cleanup_exit(&prog);
-	mlx_hook(prog.win_ptr, 17, 1L << 17, on_window_close, &prog);
-	mlx_hook(prog.win_ptr, 2, 1L << 0, on_key_press, &prog);
-	mlx_hook(prog.win_ptr, 3, 1L << 1, on_key_release, &prog);
-	mlx_hook(prog.win_ptr, 6, 1L << 6, on_mouse_move, &prog);
+	mlx_hook(prog.win_ptr, 17, 0, on_window_close, &prog);
+	mlx_hook(prog.win_ptr, 2, 0, on_key_press, &prog);
+	mlx_hook(prog.win_ptr, 3, 0, on_key_release, &prog);
+	mlx_hook(prog.win_ptr, 6, 0, on_mouse_move, &prog);
 	mlx_loop_hook(prog.mlx_ptr, on_game_update, &prog);
 	mlx_loop(prog.mlx_ptr);
 	cleanup_exit(&prog);

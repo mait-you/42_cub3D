@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/09 10:32:58 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 11:29:10 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static int	is_door_pos_ver_or_hor(t_program *prog, t_map *map, t_point p)
 {
-	static int	i = 0;
+	static int	i = -1;
 	const char	neighbors[4] = {
 		get_map_char(map, (t_point){p.x - 1, p.y}),
 		get_map_char(map, (t_point){p.x + 1, p.y}),
@@ -22,11 +22,17 @@ static int	is_door_pos_ver_or_hor(t_program *prog, t_map *map, t_point p)
 		get_map_char(map, (t_point){p.x, p.y + 1}),
 	};
 
-	prog->doors[i++].door_pos = p;
+	i++;
 	if (neighbors[0] == CELL_WALL && neighbors[1] == CELL_WALL)
+	{
+		prog->doors[i].door_pos = p;
 		return ((prog->doors[i].is_ver_hor = HORIZONTAL), SUCCESS);
+	}
 	if (neighbors[2] == CELL_WALL && neighbors[3] == CELL_WALL)
+	{
+		prog->doors[i].door_pos = p;
 		return ((prog->doors[i].is_ver_hor = VERTICAL), SUCCESS);
+	}
 	return (FAILURE);
 }
 
