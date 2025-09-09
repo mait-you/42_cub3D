@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/09 11:01:13 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 16:14:39 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ typedef enum e_dir				t_dir;
 typedef enum e_err_code			t_err_code;
 typedef enum e_cell_type		t_cell_type;
 typedef enum e_colors			t_colors;
-typedef unsigned char 			t_col;
+typedef unsigned char			t_col;
 
 /* === PROGRAM CONSTANTS === */
 /* Return codes */

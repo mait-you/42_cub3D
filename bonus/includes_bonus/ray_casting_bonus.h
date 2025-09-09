@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_casting_bonus.h                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/06 22:21:12 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/09 15:27:44 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,5 +42,8 @@ void		render_door(t_program *prog);
 int			find_door_pos(t_program *prog, int x, int y);
 double		get_curr_time(void);
 double		ease_in_out(double t);
+void		calculate_wall_distance(t_program *prog);
+void		draw_wall_line(t_program *prog, int screen_x);
+int			check_corner_collision(t_program *prog, double nx, double ny);
 
 #endif /* RAY_CASTING_BONUS_H */

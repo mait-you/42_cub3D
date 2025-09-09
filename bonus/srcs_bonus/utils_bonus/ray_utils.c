@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:10:44 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/04 15:16:32 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 15:27:21 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,4 +46,56 @@ void	camera_rotation(t_program *prog, int keycode)
 		- prog->player.plane_y * sin(rotate_speed);
 	prog->player.plane_y = old_plane_x * sin(rotate_speed)
 		+ prog->player.plane_y * cos(rotate_speed);
+}
+
+void	set_steps_sidedist(t_program *prog, t_ray *ray)
+{
+	if (ray->raydir_x < 0)
+	{
+		ray->step_x = STEP_LEFT;
+		ray->sidedist_x = (prog->player.pos_x - ray->map_x) * ray->delta_x;
+	}
+	else
+	{
+		ray->step_x = STEP_RIGHT;
+		ray->sidedist_x = (ray->map_x + 1.0 - prog->player.pos_x)
+			* ray->delta_x;
+	}
+	if (ray->raydir_y < 0)
+	{
+		ray->step_y = STEP_UP;
+		ray->sidedist_y = (prog->player.pos_y - ray->map_y) * ray->delta_y;
+	}
+	else
+	{
+		ray->step_y = STEP_DOWN;
+		ray->sidedist_y = (ray->map_y + 1.0 - prog->player.pos_y)
+			* ray->delta_y;
+	}
+}
+
+int	check_corner_collision(t_program *prog, double nx, double ny)
+{
+	t_collision	collision;
+
+	collision = prog->collision;
+	collision.dx = 0.0;
+	collision.dy = 0.0;
+	collision.cell_x = (int)prog->player.pos_x;
+	collision.cell_y = (int)prog->player.pos_y;
+	collision.dx = nx - prog->player.pos_x;
+	collision.dy = ny - prog->player.pos_y;
+	if (collision.dx > 0)
+		collision.corner_x = collision.cell_x + 1.0;
+	else
+		collision.corner_x = collision.cell_x + 0;
+	if (collision.dy > 0)
+		collision.corner_y = collision.cell_y + 1.0;
+	else
+		collision.corner_y = collision.cell_y + 0;
+	collision.diff_x = nx - collision.corner_x;
+	collision.diff_y = ny - collision.corner_y;
+	collision.dist = sqrt(collision.diff_x * collision.diff_x + collision.diff_y
+			* collision.diff_y);
+	return (collision.dist < PLAYER_RADIUS);
 }

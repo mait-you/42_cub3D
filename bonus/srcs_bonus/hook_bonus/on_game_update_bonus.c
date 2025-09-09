@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   on_game_update_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/09 11:51:58 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 15:20:53 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,32 +33,6 @@ static int	is_wall(t_program *prog, double x, double y)
 		}
 	}
 	return (1);
-}
-
-static int	check_corner_collision(t_program *prog, double nx, double ny)
-{
-	t_collision	collision;
-
-	collision = prog->collision;
-	collision.dx = 0.0;
-	collision.dy = 0.0;
-	collision.cell_x = (int)prog->player.pos_x;
-	collision.cell_y = (int)prog->player.pos_y;
-	collision.dx = nx - prog->player.pos_x;
-	collision.dy = ny - prog->player.pos_y;
-	if (collision.dx > 0)
-		collision.corner_x = collision.cell_x + 1.0;
-	else
-		collision.corner_x = collision.cell_x + 0;
-	if (collision.dy > 0)
-		collision.corner_y = collision.cell_y + 1.0;
-	else
-		collision.corner_y = collision.cell_y + 0;
-	collision.diff_x = nx - collision.corner_x;
-	collision.diff_y = ny - collision.corner_y;
-	collision.dist = sqrt(collision.diff_x * collision.diff_x + collision.diff_y
-			* collision.diff_y);
-	return (collision.dist < PLAYER_RADIUS);
 }
 
 void	player_moves(t_program *prog, double *new_pos_x, double *new_pos_y)
