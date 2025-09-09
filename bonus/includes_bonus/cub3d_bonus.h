@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/08 17:23:56 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 11:01:13 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,8 @@ typedef struct s_minimap		t_minimap;
 typedef enum e_dir				t_dir;
 typedef enum e_err_code			t_err_code;
 typedef enum e_cell_type		t_cell_type;
+typedef enum e_colors			t_colors;
+typedef unsigned char 			t_col;
 
 /* === PROGRAM CONSTANTS === */
 /* Return codes */
@@ -126,6 +128,23 @@ typedef enum e_cell_type		t_cell_type;
 # define BORDER_SIZE			3
 
 /* === ENUMERATIONS === */
+
+/**
+ * @brief Colors for your program
+ */
+enum e_colors
+{
+	NO_COLOR = -1,
+	BLACK = 0x000000,
+	RED = 0xFF0000,
+	GREEN = 0x00FF00,
+	YELLOW = 0xFFFF00,
+	BLUE = 0x0000FF,
+	PURPLE = 0x800080,
+	CYAN = 0x00FFFF,
+	WHITE = 0xFFFFFF
+};
+
 /**
  * @brief Direction enumeration for texture mapping and player orientation
  */
@@ -168,11 +187,12 @@ struct s_point
  */
 struct s_color
 {
-	int				r;
-	int				g;
-	int				b;
-	int				t;
-	unsigned int	rgb;
+	t_col			r;
+	t_col			g;
+	t_col			b;
+	t_col			t;		/* alpha/transparency */
+	unsigned int	rgbt;	/* 0xRRGGBBAA */
+	bool			init;
 };
 
 /**

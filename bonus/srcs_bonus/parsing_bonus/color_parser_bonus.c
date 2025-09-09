@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 15:48:40 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 10:32:16 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,19 +23,19 @@ static int	parse_color_value(char *str)
 	if (!str)
 		return (error_msg("Parse color", "Color value is empty", str));
 	i = 0;
-	value = 0;
+	value = BLACK;
 	while (str[i])
 	{
 		if (str[i] == '-')
 			return (error_msg("Parse color", \
-				"Invalid value: must be unsigned", str), -1);
+				"Invalid value: must be unsigned", str), NO_COLOR);
 		if (str[i] < '0' || str[i] > '9')
 			return (error_msg("Parse color", \
-				"Invalid character: expected digit", str), -1);
+				"Invalid character: expected digit", str), NO_COLOR);
 		value = value * 10 + (str[i] - '0');
 		if (value > 255)
 			return (error_msg("Parse color", \
-				"Value out of range [0, 255]", str), -1);
+				"Value out of range [0, 255]", str), NO_COLOR);
 		i++;
 	}
 	return (value);
@@ -44,26 +44,27 @@ static int	parse_color_value(char *str)
 static int	parse_rgb_values(char *rgb_str, t_color *color)
 {
 	char	**values;
-	char	*trimmed_value;
+	char	*trimmed;
+	int		i;
+	int		rgb[3];
 
 	values = ft_split(rgb_str, ',');
 	if (count_args(values) != 3)
-		return (ft_free_args(values), \
-			error_msg("Parse color", "Color must have exactly 3 values",
-				rgb_str));
-	trimmed_value = ft_strtrim(values[0], " ");
-	color->r = parse_color_value(trimmed_value);
-	trimmed_value = ft_allocate(0, ALLOCATE, trimmed_value);
-	trimmed_value = ft_strtrim(values[1], " ");
-	color->g = parse_color_value(trimmed_value);
-	trimmed_value = ft_allocate(0, ALLOCATE, trimmed_value);
-	trimmed_value = ft_strtrim(values[2], " ");
-	color->b = parse_color_value(ft_strtrim(values[2], " "));
-	trimmed_value = ft_allocate(0, ALLOCATE, trimmed_value);
-	ft_free_args(values);
-	if (color->r == -1 || color->g == -1 || color->b == -1)
-		return (FAILURE);
-	return (SUCCESS);
+		return (ft_free_args(values),
+			error_msg("Parse color", \
+				"Color must have exactly 3 values", rgb_str));
+	i = 0;
+	while (i < 3)
+	{
+		trimmed = ft_strtrim(values[i], " ");
+		rgb[i] = parse_color_value(trimmed);
+		ft_allocate(0, ALLOCATE, trimmed);
+		if (rgb[i] == NO_COLOR)
+			return (ft_free_args(values), FAILURE);
+		i++;
+	}
+	*color = (t_color){rgb[0], rgb[2], rgb[2], 0, 0, true};
+	return (ft_free_args(values), SUCCESS);
 }
 
 /*
@@ -80,7 +81,7 @@ static int	set_color_value(t_config *config, char *identifier, char *rgb_str)
 	else
 		return (error_msg("Parse color", "Invalid color identifier",
 				identifier));
-	if (target_color->r != -1)
+	if (target_color->init == true)
 		return (error_msg("Parse color", "Duplicate color definition",
 				identifier));
 	return (parse_rgb_values(rgb_str, target_color));

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/08 17:45:28 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 10:32:58 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,9 +99,9 @@ static int	check_resources(t_program *prog)
 		result = error_msg("Error", "DOOR texture missing", NULL);
 	if (!prog->config.torch_texture[1].path)
 		result = error_msg("Error", "TORCH texture missing. unless 2", NULL);
-	if (prog->config.floor_color.r == -1)
+	if (prog->config.floor_color.init == false)
 		result = error_msg("Error", "Floor color missing", NULL);
-	if (prog->config.ceiling_color.r == -1)
+	if (prog->config.ceiling_color.init == false)
 		result = error_msg("Error", "Ceiling color missing", NULL);
 	if (!prog->config.map.grid)
 		result = error_msg("Error", "No map found", NULL);

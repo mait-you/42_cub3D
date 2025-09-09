@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 11:27:32 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 14:39:12 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 10:02:59 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,9 +27,9 @@ int	draw_background(t_config *config, t_image *img)
 		while (x < img->width)
 		{
 			if (y < mid_height)
-				color = config->ceiling_color.rgb;
+				color = config->ceiling_color.rgbt;
 			else
-				color = config->floor_color.rgb;
+				color = config->floor_color.rgbt;
 			put_pixel(img, x, y, color);
 			x++;
 		}
