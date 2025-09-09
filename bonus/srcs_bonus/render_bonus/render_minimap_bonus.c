@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:59:01 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 08:32:58 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 10:03:09 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ static void	draw_map_cell_circular(\
 	if (cell == CELL_WALL)
 		color = 0x00303030;
 	else if (cell == CELL_EMPTY)
-		color = prog->config.floor_color.rgb;
+		color = prog->config.floor_color.rgbt;
 	else if (cell == CELL_DOOR)
 		color = 0x68462B;
 	else

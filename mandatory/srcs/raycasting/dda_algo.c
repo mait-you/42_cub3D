@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   dda_algo.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/07 09:42:46 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/08 11:43:10 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,8 +75,12 @@ void	init_ray(t_program *prog, int x)
 	ray->map_y = (int)prog->player.pos_y;
 	if (ray->raydir_x != 0)
 		ray->delta_x = fabs(1.0 / ray->raydir_x);
+	else
+		ray->delta_x = 1e30;
 	if (ray->raydir_y != 0)
 		ray->delta_y = fabs(1.0 / ray->raydir_y);
+	else
+		ray->delta_y = 1e30;
 	set_steps_sidedist(prog, ray);
 }
 

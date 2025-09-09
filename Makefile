@@ -108,11 +108,13 @@ BONUS_SRCS = \
 	bonus/srcs_bonus/hook_bonus/on_window_close_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_mouse_move_bonus.c \
 	bonus/srcs_bonus/init_bonus/init_bonus.c \
-	bonus/srcs_bonus/init_bonus/init_player_bonus.c \
+	bonus/srcs_bonus/init_bonus/init_raycasting.c \
 	bonus/srcs_bonus/utils_bonus/parsing_utils_bonus.c \
 	bonus/srcs_bonus/utils_bonus/render_utils_bonus.c \
 	bonus/srcs_bonus/utils_bonus/render_circle_utils_bonus.c \
 	bonus/srcs_bonus/utils_bonus/ray_utils.c \
+	bonus/srcs_bonus/utils_bonus/cast_ray_utils.c \
+	bonus/srcs_bonus/utils_bonus/texture_utils.c \
 	bonus/srcs_bonus/parsing_bonus/parsing_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/texture_parser_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/color_parser_bonus.c \

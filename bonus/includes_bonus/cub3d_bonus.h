@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/08 09:40:28 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/09 16:25:07 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,8 @@ typedef struct s_minimap		t_minimap;
 typedef enum e_dir				t_dir;
 typedef enum e_err_code			t_err_code;
 typedef enum e_cell_type		t_cell_type;
+typedef enum e_colors			t_colors;
+typedef unsigned char			t_col;
 
 /* === PROGRAM CONSTANTS === */
 /* Return codes */
@@ -69,6 +71,36 @@ typedef enum e_cell_type		t_cell_type;
 # define ROTATION_SPEED			0.04
 # define PLAYER_RADIUS			0.01
 # define TORCH_FRAME			7
+
+/* Player initialization constants */
+# define PLAYER_POS_OFFSET		0.5
+# define FOV_PLANE_DIST			0.66
+
+/* Direction vectors */
+# define DIR_NORTH_X			0.0
+# define DIR_NORTH_Y			-1.0
+# define DIR_SOUTH_X			0.0
+# define DIR_SOUTH_Y			1.0
+# define DIR_EAST_X				1.0
+# define DIR_EAST_Y				0.0
+# define DIR_WEST_X				-1.0
+# define DIR_WEST_Y				0.0
+
+/* Plane vectors */
+# define PLANE_NORTH_X			FOV_PLANE_DIST
+# define PLANE_NORTH_Y			0.0
+# define PLANE_SOUTH_X			-FOV_PLANE_DIST
+# define PLANE_SOUTH_Y			0.0
+# define PLANE_EAST_X			0.0
+# define PLANE_EAST_Y			FOV_PLANE_DIST
+# define PLANE_WEST_X			0.0
+# define PLANE_WEST_Y			-FOV_PLANE_DIST
+
+/* Door animation constants */
+# define DOOR_OPEN_DISTANCE		2.0
+# define DOOR_ANIMATION_SPEED	2.5
+# define DOOR_PROGRESS_MIN		0.0
+# define DOOR_PROGRESS_MAX		1.0
 
 /* Raycasting constants */
 # define STEP_LEFT				-1
@@ -96,6 +128,23 @@ typedef enum e_cell_type		t_cell_type;
 # define BORDER_SIZE			3
 
 /* === ENUMERATIONS === */
+
+/**
+ * @brief Colors for your program
+ */
+enum e_colors
+{
+	NO_COLOR = -1,
+	BLACK = 0x000000,
+	RED = 0xFF0000,
+	GREEN = 0x00FF00,
+	YELLOW = 0xFFFF00,
+	BLUE = 0x0000FF,
+	PURPLE = 0x800080,
+	CYAN = 0x00FFFF,
+	WHITE = 0xFFFFFF
+};
+
 /**
  * @brief Direction enumeration for texture mapping and player orientation
  */
@@ -138,11 +187,12 @@ struct s_point
  */
 struct s_color
 {
-	int				r;
-	int				g;
-	int				b;
-	int				t;
-	unsigned int	rgb;
+	t_col			r;
+	t_col			g;
+	t_col			b;
+	t_col			t;		/* alpha/transparency */
+	unsigned int	rgbt;	/* 0xRRGGBBAA */
+	bool			init;
 };
 
 /**

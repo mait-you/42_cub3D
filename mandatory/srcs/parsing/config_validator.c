@@ -15,15 +15,9 @@
 /*
  * Check if position is accessible
  */
-static int	is_position_accessible(t_program *prog, t_map *map, t_point p)
+static int	is_position_accessible(t_map *map, t_point p)
 {
 	char	neighbors[4];
-	// int		height;
-	// int		width;
-
-	// height = prog->config.map.height;
-	// width = prog->config.map.width;
-	(void)prog;
 
 	neighbors[0] = get_map_char(map, (t_point){p.x - 1, p.y});
 	neighbors[1] = get_map_char(map, (t_point){p.x + 1, p.y});
@@ -38,7 +32,7 @@ static int	is_position_accessible(t_program *prog, t_map *map, t_point p)
 /*
  * Check if map is properly enclosed and doors are valid
  */
-static int	validate_map(t_program *prog, t_config *config)
+static int	validate_map(t_config *config)
 {
 	t_point	p;
 	char	cell;
@@ -52,7 +46,7 @@ static int	validate_map(t_program *prog, t_config *config)
 			cell = get_map_char(&config->map, p);
 			if (cell == CELL_EMPTY)
 			{
-				if (is_position_accessible(prog, &config->map, p))
+				if (is_position_accessible(&config->map, p))
 					return (error_msg(\
 					"Parse map", "Map not enclosed by walls", NULL));
 			}
@@ -98,8 +92,7 @@ int	validate_config(t_program *prog)
 	result = check_resources(prog);
 	if (result != SUCCESS)
 		return (result);
-	if (is_position_accessible(\
-		prog, &prog->config.map, prog->config.player_pos) == FAILURE)
+	if (is_position_accessible(&prog->config.map, prog->config.player_pos))
 		return (error_msg("Error", "Player position not accessible", NULL));
-	return (validate_map(prog, &prog->config));
+	return (validate_map(&prog->config));
 }

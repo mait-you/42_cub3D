@@ -4,15 +4,15 @@ SO ./textures/s_wall.xpm
 WE ./textures/w_wall.xpm
 EA ./textures/e_wall.xpm
 
-  DOOR           ./textures/door.xpm
+DOOR ./textures/door.xpm
 
-  TORCH           ./textures/torch_frame_1.xpm
-  TORCH           ./textures/torch_frame_2.xpm
-  TORCH           ./textures/torch_frame_3.xpm
-  TORCH           ./textures/torch_frame_4.xpm
-  TORCH           ./textures/torch_frame_5.xpm
-  TORCH           ./textures/torch_frame_6.xpm
-  TORCH           ./textures/torch_frame_7.xpm
+TORCH ./textures/torch_frame_1.xpm
+TORCH ./textures/torch_frame_2.xpm
+TORCH ./textures/torch_frame_3.xpm
+TORCH ./textures/torch_frame_4.xpm
+TORCH ./textures/torch_frame_5.xpm
+TORCH ./textures/torch_frame_6.xpm
+TORCH ./textures/torch_frame_7.xpm
 
 F 71, 79, 150
 C 31, 37, 100

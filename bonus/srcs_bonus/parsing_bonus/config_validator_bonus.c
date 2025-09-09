@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   config_validator_bonus.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/08 09:37:58 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/09 16:27:13 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,26 +15,23 @@
 static int	is_door_pos_ver_or_hor(t_program *prog, t_map *map, t_point p)
 {
 	static int	i = -1;
-	char		neighbors[4];
+	const char	neighbors[4] = {
+		get_map_char(map, (t_point){p.x - 1, p.y}),
+		get_map_char(map, (t_point){p.x + 1, p.y}),
+		get_map_char(map, (t_point){p.x, p.y - 1}),
+		get_map_char(map, (t_point){p.x, p.y + 1}),
+	};
 
 	i++;
-	neighbors[0] = get_map_char(map, (t_point){p.x - 1, p.y});
-	neighbors[1] = get_map_char(map, (t_point){p.x + 1, p.y});
-	neighbors[2] = get_map_char(map, (t_point){p.x, p.y - 1});
-	neighbors[3] = get_map_char(map, (t_point){p.x, p.y + 1});
-	if (neighbors[0] == CELL_WALL && neighbors[1] == CELL_WALL
-		&& neighbors[2] == CELL_EMPTY && neighbors[3] == CELL_EMPTY)
+	if (neighbors[0] == CELL_WALL && neighbors[1] == CELL_WALL)
 	{
 		prog->doors[i].door_pos = p;
-		prog->doors[i].is_ver_hor = HORIZONTAL;
-		return (SUCCESS);
+		return ((prog->doors[i].is_ver_hor = HORIZONTAL), SUCCESS);
 	}
-	if (neighbors[2] == CELL_WALL && neighbors[3] == CELL_WALL
-		&& neighbors[0] == CELL_EMPTY && neighbors[1] == CELL_EMPTY)
+	if (neighbors[2] == CELL_WALL && neighbors[3] == CELL_WALL)
 	{
 		prog->doors[i].door_pos = p;
-		prog->doors[i].is_ver_hor = VERTICAL;
-		return (SUCCESS);
+		return ((prog->doors[i].is_ver_hor = VERTICAL), SUCCESS);
 	}
 	return (FAILURE);
 }
@@ -42,15 +39,10 @@ static int	is_door_pos_ver_or_hor(t_program *prog, t_map *map, t_point p)
 /*
  * Check if position is accessible
  */
-static int	is_position_accessible(t_program *prog, t_map *map, t_point p)
+static int	is_position_accessible(t_map *map, t_point p)
 {
 	char	neighbors[4];
-	// int		height;
-	// int		width;
 
-	// height = prog->config.map.height;
-	// width = prog->config.map.width;
-	(void)prog;
 	neighbors[0] = get_map_char(map, (t_point){p.x - 1, p.y});
 	neighbors[1] = get_map_char(map, (t_point){p.x + 1, p.y});
 	neighbors[2] = get_map_char(map, (t_point){p.x, p.y - 1});
@@ -78,15 +70,15 @@ static int	validate_map(t_program *prog, t_config *config)
 			cell = get_map_char(&config->map, p);
 			if (cell == CELL_EMPTY || cell == CELL_DOOR)
 			{
-				if (is_position_accessible(prog, &config->map, p))
-					return (error_msg(\
-					"Parse map", "Map not enclosed by walls", NULL));
+				if (is_position_accessible(&config->map, p))
+					return (error_msg("Parse map", \
+						"Map not enclosed by walls", config->map.grid[p.y]));
 			}
 			if (cell == CELL_DOOR)
 			{
 				if (is_door_pos_ver_or_hor(prog, &config->map, p))
-					return (error_msg(\
-					"Parse map", "Door must be between walls", NULL));
+					return (error_msg("Parse map", \
+						"Door must be between walls", config->map.grid[p.y]));
 			}
 		}
 	}
@@ -113,9 +105,9 @@ static int	check_resources(t_program *prog)
 		result = error_msg("Error", "DOOR texture missing", NULL);
 	if (!prog->config.torch_texture[1].path)
 		result = error_msg("Error", "TORCH texture missing. unless 2", NULL);
-	if (prog->config.floor_color.r == -1)
+	if (prog->config.floor_color.init == false)
 		result = error_msg("Error", "Floor color missing", NULL);
-	if (prog->config.ceiling_color.r == -1)
+	if (prog->config.ceiling_color.init == false)
 		result = error_msg("Error", "Ceiling color missing", NULL);
 	if (!prog->config.map.grid)
 		result = error_msg("Error", "No map found", NULL);
@@ -134,8 +126,7 @@ int	validate_config(t_program *prog)
 	result = check_resources(prog);
 	if (result != SUCCESS)
 		return (result);
-	if (is_position_accessible(\
-		prog, &prog->config.map, prog->config.player_pos) == FAILURE)
+	if (is_position_accessible(&prog->config.map, prog->config.player_pos))
 		return (error_msg("Error", "Player position not accessible", NULL));
 	return (validate_map(prog, &prog->config));
 }
