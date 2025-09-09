@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/09 12:01:09 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 13:21:01 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,6 @@ void	draw_texture_column(t_program *prog, t_texture texture, int screen_x)
 		if (texture.tex_y >= texture.img.height)
 			texture.tex_y = texture.img.height - 1;
 		texture.color = get_pixel(&texture.img, texture.tex_x, texture.tex_y);
-
 		put_pixel(&prog->screen_img, screen_x, screen_y, texture.color);
 
 		texture.tex_pos += texture.tex_step;
@@ -145,6 +144,9 @@ void	setup_texture_coordinates(t_program *prog, t_texture *texture)
 	ray = &prog->raycasting;
 
 	texture->tex_x = (int)(ray->wall_x * (double)texture->img.width);
+	if (!ray->hit_door && (ray->wall_dir == NORTH || ray->wall_dir == EAST))
+		texture->tex_x = texture->img.width - texture->tex_x - 1;
+
 	if (texture->tex_x < 0)
 		texture->tex_x = 0;
 	if (texture->tex_x >= texture->img.width)
@@ -165,22 +167,21 @@ void	draw_wall_line(t_program *prog, int screen_x)
 
 	ray = &prog->raycasting;
 	door_index = 0;
-
+	should_render = false;
 	if (ray->hit_door)
 	{
 		should_render = handle_door_rendering(prog, &texture, &door_index);
 		if (!should_render)
-			return;
+			return ;
 	}
 	else
 	{
 		texture = choose_wall_texture(prog);
 	}
-
 	setup_texture_coordinates(prog, &texture);
 
-	correct_texture(prog, &texture, ray->hit_door, door_index);
-
+	if (should_render)
+		correct_texture(prog, &texture, ray->hit_door, door_index);
 	draw_texture_column(prog, texture, screen_x);
 }
 
@@ -196,8 +197,6 @@ void	cast_single_ray(t_program *prog, int screen_column)
 void	render_raycasting(t_program *prog)
 {
 	int		screen_column;
-
-	render_door(prog);
 
 	screen_column = 0;
 	while (screen_column < WIN_WIDTH)
