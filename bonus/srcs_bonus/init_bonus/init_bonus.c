@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/09 10:22:16 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 17:02:37 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,9 +94,9 @@ void	init_program(t_program *prog)
 	prog->fd_file_path = -1;
 	prog->config.player_pos = (t_point){-1, -1};
 	prog->config.player_dir = NO_DIR;
-	// prog->config.ceiling_color = (t_color)\
+	// prog->config.ceiling_color = (t_color)
 	// 	{NO_COLOR, NO_COLOR, NO_COLOR, BLACK, BLACK};
-	// prog->config.floor_color = (t_color)\
+	// prog->config.floor_color = (t_color)
 	// 	{NO_COLOR, NO_COLOR, NO_COLOR, BLACK, BLACK};
 	prog->minimap.center.x = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
 	prog->minimap.center.y = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
