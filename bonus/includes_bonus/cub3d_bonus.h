@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/10 10:33:01 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/10 10:34:14 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,14 +138,14 @@ typedef unsigned char			t_col;
 enum e_colors
 {
 	NO_COLOR = -1,
-	BLACK   = 0x000000,
-	RED     = 0xFF0000,
-	GREEN   = 0x00FF00,
-	YELLOW  = 0xFFFF00,
-	BLUE    = 0x0000FF,
-	PURPLE  = 0x800080,
-	CYAN    = 0x00FFFF,
-	WHITE   = 0xFFFFFF
+	BLACK = 0x000000,
+	RED = 0xFF0000,
+	GREEN = 0x00FF00,
+	YELLOW = 0xFFFF00,
+	BLUE = 0x0000FF,
+	PURPLE = 0x800080,
+	CYAN = 0x00FFFF,
+	WHITE = 0xFFFFFF
 };
 
 /**

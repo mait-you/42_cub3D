@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/10 08:42:57 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/10 10:40:35 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,18 @@ void	ft_free_args(char **str)
 
 void	destroy_images(t_program *prog, t_config *config)
 {
-	int	i;
+	t_texture	*texture;
+	int			i;
 
-	if (config->wall_textures[NORTH].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, config->wall_textures[NORTH].img.img_ptr);
-	if (config->wall_textures[SOUTH].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, config->wall_textures[SOUTH].img.img_ptr);
-	if (config->wall_textures[WEST].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, config->wall_textures[WEST].img.img_ptr);
-	if (config->wall_textures[EAST].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, config->wall_textures[EAST].img.img_ptr);
+	texture = config->wall_textures;
+	if (texture[NORTH].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, texture[NORTH].img.img_ptr);
+	if (texture[SOUTH].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, texture[SOUTH].img.img_ptr);
+	if (texture[WEST].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, texture[WEST].img.img_ptr);
+	if (texture[EAST].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, texture[EAST].img.img_ptr);
 	i = 0;
 	while (i < prog->torch_frame)
 	{

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/10 08:43:06 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/10 10:36:57 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,10 +94,6 @@ void	init_program(t_program *prog)
 	prog->fd_file_path = -1;
 	prog->config.player_pos = (t_point){-1, -1};
 	prog->config.player_dir = NO_DIR;
-	// prog->config.ceiling_color = (t_color)\
-	// 	{NO_COLOR, NO_COLOR, NO_COLOR, BLACK, BLACK};
-	// prog->config.floor_color = (t_color)\
-	// 	{NO_COLOR, NO_COLOR, NO_COLOR, BLACK, BLACK};
 	prog->minimap.center.x = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
 	prog->minimap.center.y = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
 	prog->minimap.radius = MINIMAP_SIZE / 2;

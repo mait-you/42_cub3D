@@ -6,13 +6,13 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 12:12:03 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/10 10:16:32 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/10 10:38:20 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-static void player_plane_direction_debugging_info(
+static void	player_plane_direction_debugging_info(\
 	const t_config *config, const t_player *player)
 {
 	if (config->player_dir == NORTH)
@@ -25,7 +25,6 @@ static void player_plane_direction_debugging_info(
 		printf("  🧭 Direction: \e[33mWEST\e[0m (%d)\n", config->player_dir);
 	else
 		printf("  🧭 Direction: \e[35mUNKNOWN\e[0m (%d)\n", config->player_dir);
-
 	printf("  ➡️  Direction Vector: x=\e[36m%.3f\e[0m, y=\e[36m%.3f\e[0m\n",
 		player->dir_x,
 		player->dir_y);
@@ -34,7 +33,7 @@ static void player_plane_direction_debugging_info(
 		player->plane_y);
 }
 
-static void player_keys_pressed_debugging_info(t_program *prog)
+static void	player_keys_pressed_debugging_info(t_program *prog)
 {
 	printf("  🎮 Keys Pressed: ");
 	if (prog->keys.w)
@@ -55,10 +54,10 @@ static void player_keys_pressed_debugging_info(t_program *prog)
 	printf("\n");
 }
 
-void player_debugging_info(t_program *prog)
+void	player_debugging_info(t_program *prog)
 {
-	const t_config *config = &prog->config;
-	const t_player *player = &prog->player;
+	const t_config	*config = &prog->config;
+	const t_player	*player = &prog->player;
 
 	printf("\e[1;33m--- PLAYER INFO ---\e[0m\n");
 	printf("  📍 Grid Position: x=\e[36m%d\e[0m, y=\e[36m%d\e[0m\n",
@@ -72,12 +71,13 @@ void player_debugging_info(t_program *prog)
 	printf("  ⏱️  Delta Time: \e[36m%.6f\e[0m\n", prog->delta_time);
 	printf("  🕐 Previous Time: \e[36m%.6f\e[0m\n", prog->prev_time);
 	printf("  🚪 Number of Doors: \e[35m%d\e[0m\n", prog->number_of_doors);
-	printf("  🔥 Torch Frame: \e[33m%d\e[0m/\e[33m%d\e[0m\n", prog->torch_frame, TORCH_FRAME - 1);
+	printf("  🔥 Torch Frame: \e[33m%d\e[0m/\e[33m%d\e[0m\n", \
+		prog->torch_frame, TORCH_FRAME - 1);
 }
 
 void	map_debugging_info(t_program *prog)
 {
-	const t_config *config = &prog->config;
+	const t_config	*config = &prog->config;
 
 	printf("\e[1;33m--- COLORS INFO ---\e[0m\n");
 	printf("\e[1;36m🗺️  Map:\e[0m\n");
