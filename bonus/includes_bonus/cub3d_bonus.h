@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/10 10:25:37 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/10 10:33:01 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ typedef unsigned char			t_col;
 # define DIR_COUNT				4
 # define VERTICAL				0
 # define HORIZONTAL				1
-# define WALK_SPEED				1
+# define WALK_SPEED				0.05
 # define ROTATION_SPEED			0.05
 # define PLAYER_RADIUS			0.01
 # define TORCH_FRAME			7
