@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/09 10:22:16 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/10 08:43:06 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	load_xpm(t_program *prog, t_texture *texture)
 	texture->img.addr = mlx_get_data_addr(texture->img.img_ptr,
 			&texture->img.bits_per_pixel, &texture->img.size_line,
 			&texture->img.endian);
-	texture->img.init = true;
+	texture->img.load = true;
 	return (SUCCESS);
 }
 
@@ -32,21 +32,21 @@ int	init_textures(t_program *prog, t_config *config)
 	i = 0;
 	while (i < DIR_COUNT)
 	{
-		load_xpm(prog, &config->textures[i]);
-		if (config->textures[i].img.init == false)
+		load_xpm(prog, &config->wall_textures[i]);
+		if (config->wall_textures[i].img.load == false)
 			return (FAILURE);
 		i++;
 	}
 	i = 0;
-	while (i < config->torch_frame)
+	while (i < prog->torch_frame)
 	{
 		load_xpm(prog, &config->torch_texture[i]);
-		if (config->torch_texture[i].img.init == false)
+		if (config->torch_texture[i].img.load == false)
 			return (FAILURE);
 		i++;
 	}
 	load_xpm(prog, &config->door_texture);
-	if (config->door_texture.img.init == false)
+	if (config->door_texture.img.load == false)
 		return (FAILURE);
 	return (SUCCESS);
 }

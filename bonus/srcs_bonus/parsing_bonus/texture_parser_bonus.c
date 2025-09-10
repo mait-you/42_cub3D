@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 10:24:18 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/10 08:43:42 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,24 +36,25 @@ static int	validate_texture_path(char *path, char *identifier)
 /*
  * Sets texture path for one wall direction
  */
-static int	set_texture_path(t_config *config, char *identifier, char *path)
+static int	set_texture_path(\
+	t_program *prog, t_config *config, char *identifier, char *path)
 {
 	char	**target;
 
-	if (config->torch_frame >= TORCH_FRAME)
+	if (prog->torch_frame >= TORCH_FRAME)
 		return (error_msg("Parse texture", path, "Reched max frames [7]"));
 	if (!ft_strncmp(identifier, "NO", 3))
-		target = &config->textures[NORTH].path;
+		target = &config->wall_textures[NORTH].path;
 	else if (!ft_strncmp(identifier, "SO", 3))
-		target = &config->textures[SOUTH].path;
+		target = &config->wall_textures[SOUTH].path;
 	else if (!ft_strncmp(identifier, "WE", 3))
-		target = &config->textures[WEST].path;
+		target = &config->wall_textures[WEST].path;
 	else if (!ft_strncmp(identifier, "EA", 3))
-		target = &config->textures[EAST].path;
+		target = &config->wall_textures[EAST].path;
 	else if (!ft_strncmp(identifier, "DOOR", 5))
 		target = &config->door_texture.path;
 	else if (!ft_strncmp(identifier, "TORCH", 6))
-		target = &config->torch_texture[config->torch_frame++].path;
+		target = &config->torch_texture[prog->torch_frame++].path;
 	else
 		return (error_msg("Parse texture", identifier, "Invalid identifier"));
 	if (*target)
@@ -82,7 +83,7 @@ int	parse_texture_line(t_program *prog, char *line)
 		result = SUCCESS;
 	trimmed_line = ft_allocate(0, FREE_ONE, trimmed_line);
 	if (result == SUCCESS)
-		result = set_texture_path(&prog->config, parts[0], parts[1]);
+		result = set_texture_path(prog, &prog->config, parts[0], parts[1]);
 	ft_free_args(parts);
 	return (result);
 }

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/09 12:17:08 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/10 10:25:37 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,12 @@ typedef enum e_dir				t_dir;
 typedef enum e_err_code			t_err_code;
 typedef enum e_cell_type		t_cell_type;
 typedef enum e_colors			t_colors;
-typedef unsigned char 			t_col;
+typedef unsigned char			t_col;
 
 /* === PROGRAM CONSTANTS === */
+/*  */
+# define DEBUGGING				1
+
 /* Return codes */
 # define SUCCESS				0
 # define FAILURE				1
@@ -67,8 +70,8 @@ typedef unsigned char 			t_col;
 # define DIR_COUNT				4
 # define VERTICAL				0
 # define HORIZONTAL				1
-# define WALK_SPEED				0.04
-# define ROTATION_SPEED			0.04
+# define WALK_SPEED				1
+# define ROTATION_SPEED			0.05
 # define PLAYER_RADIUS			0.01
 # define TORCH_FRAME			7
 
@@ -207,7 +210,7 @@ struct s_image
 	int		bits_per_pixel;
 	int		size_line;
 	int		endian;
-	bool	init;
+	bool	load;
 };
 
 /**
@@ -341,7 +344,7 @@ struct s_minimap
  */
 struct s_config
 {
-	t_texture	textures[DIR_COUNT];
+	t_texture	wall_textures[DIR_COUNT];
 	t_texture	door_texture;
 	t_texture	torch_texture[TORCH_FRAME];
 	t_color		floor_color;
@@ -349,7 +352,6 @@ struct s_config
 	t_point		player_pos;
 	t_dir		player_dir;
 	t_map		map;
-	int			torch_frame;
 };
 
 /**
@@ -372,6 +374,7 @@ struct s_program
 	int			number_of_doors;
 	double		delta_time;
 	double		prev_time;
+	int			torch_frame;
 };
 
 #endif /* CUB3D_BONUS_H */

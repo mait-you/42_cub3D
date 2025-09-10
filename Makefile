@@ -105,12 +105,13 @@ BONUS_SRCS = \
 	bonus/srcs_bonus/hook_bonus/on_window_close_bonus.c \
 	bonus/srcs_bonus/hook_bonus/on_mouse_move_bonus.c \
 	bonus/srcs_bonus/init_bonus/init_bonus.c \
-	bonus/srcs_bonus/init_bonus/init_player_bonus.c \
+	bonus/srcs_bonus/init_bonus/init_raycasting_bonus.c \
 	bonus/srcs_bonus/utils_bonus/parsing_utils_bonus.c \
 	bonus/srcs_bonus/utils_bonus/render_utils_bonus.c \
 	bonus/srcs_bonus/utils_bonus/render_circle_utils_bonus.c \
-	bonus/srcs_bonus/utils_bonus/ray_utils.c \
-	bonus/srcs_bonus/utils_bonus/debugging_bonus.c \
+	bonus/srcs_bonus/utils_bonus/ray_utils_bonus.c \
+	bonus/srcs_bonus/utils_bonus/cast_ray_utils_bonus.c \
+	bonus/srcs_bonus/utils_bonus/texture_utils_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/parsing_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/texture_parser_bonus.c \
 	bonus/srcs_bonus/parsing_bonus/color_parser_bonus.c \
@@ -121,7 +122,10 @@ BONUS_SRCS = \
 	bonus/srcs_bonus/render_bonus/render_minimap_bonus.c \
 	bonus/srcs_bonus/raycasting_bonus/raycast_bonus.c \
 	bonus/srcs_bonus/raycasting_bonus/dda_algo_bonus.c \
-	bonus/srcs_bonus/raycasting_bonus/door_animation.c
+	bonus/srcs_bonus/raycasting_bonus/door_animation_bonus.c \
+	bonus/srcs_bonus/debugging_bonus/debugging_0_bonus.c \
+	bonus/srcs_bonus/debugging_bonus/debugging_1_bonus.c \
+	bonus/srcs_bonus/debugging_bonus/debugging_2_bonus.c
 
 LIBFT_OBJS = $(LIBFT_SRCS:%.c=$(OBJ_DIR)%.o)
 OBJS = $(SRCS:%.c=$(OBJ_DIR)%.o)

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/09 11:29:10 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/10 08:43:51 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,13 +93,13 @@ static int	check_resources(t_program *prog)
 	int	result;
 
 	result = SUCCESS;
-	if (!prog->config.textures[NORTH].path)
+	if (!prog->config.wall_textures[NORTH].path)
 		result = error_msg("Error", "NO texture missing", NULL);
-	if (!prog->config.textures[SOUTH].path)
+	if (!prog->config.wall_textures[SOUTH].path)
 		result = error_msg("Error", "SO texture missing", NULL);
-	if (!prog->config.textures[WEST].path)
+	if (!prog->config.wall_textures[WEST].path)
 		result = error_msg("Error", "WE texture missing", NULL);
-	if (!prog->config.textures[EAST].path)
+	if (!prog->config.wall_textures[EAST].path)
 		result = error_msg("Error", "EA texture missing", NULL);
 	if (!prog->config.door_texture.path)
 		result = error_msg("Error", "DOOR texture missing", NULL);
