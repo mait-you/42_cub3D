@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 15:13:00 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 12:12:58 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,5 +48,6 @@ void			draw_circle_gradient(\
 
 unsigned int	create_rgb(t_program *prog, t_color color);
 t_color			create_color(unsigned int rgb);
+void			print_debugging_info(t_program *prog);
 
 #endif /* RENDER_BONUS_H */

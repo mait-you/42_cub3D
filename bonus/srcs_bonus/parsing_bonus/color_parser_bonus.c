@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/09 10:32:16 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 12:26:59 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ static int	parse_rgb_values(char *rgb_str, t_color *color)
 			return (ft_free_args(values), FAILURE);
 		i++;
 	}
-	*color = (t_color){rgb[0], rgb[2], rgb[2], 0, 0, true};
+	*color = (t_color){rgb[0], rgb[1], rgb[2], 0, 0, true};
 	return (ft_free_args(values), SUCCESS);
 }
 

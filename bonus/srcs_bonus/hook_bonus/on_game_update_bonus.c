@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/09 11:51:58 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/09 12:59:47 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,5 +133,7 @@ int	on_game_update(t_program *prog)
 	mlx_put_image_to_window(prog->mlx_ptr, prog->win_ptr,
 		prog->screen_img.img_ptr, 0, 0);
 	draw_torch(prog);
+	if (1)
+		print_debugging_info(prog);
 	return (SUCCESS);
 }
