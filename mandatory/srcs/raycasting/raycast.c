@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/07 09:58:50 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 18:49:04 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ void	draw_wall_line(t_program *prog, int x)
 		texture.tex_x = 0;
 	if (texture.tex_x >= texture.img.width)
 		texture.tex_x = texture.img.width - 1;
-	if (ray->wall_dir == EAST || ray->wall_dir == SOUTH)
+	if (ray->wall_dir == NORTH || ray->wall_dir == EAST)
 		texture.tex_x = texture.img.width - texture.tex_x - 1;
 	texture.tex_step = (double)texture.img.height / ray->line_height;
 	texture.tex_pos = (ray->draw_start - WIN_HEIGHT / 2 + ray->line_height / 2)

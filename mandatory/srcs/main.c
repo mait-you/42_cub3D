@@ -12,8 +12,7 @@
 
 #include "../includes/cub3d.h"
 
-int
-	main(int ac, char **av)
+int main(int ac, char **av)
 {
 	t_program	prog;
 
@@ -24,9 +23,9 @@ int
 		cleanup_exit(&prog, FAILURE);
 	if (init_player(&prog))
 		cleanup_exit(&prog, FAILURE);
-	mlx_hook(prog.win_ptr, 17, 1L << 17, on_window_close, &prog);
-	mlx_hook(prog.win_ptr, 2, 1L << 0, on_key_press, &prog);
-	mlx_hook(prog.win_ptr, 3, 1L << 1, on_key_release, &prog);
+	mlx_hook(prog.win_ptr, 17, 0, on_window_close, &prog);
+	mlx_hook(prog.win_ptr, 2, 0, on_key_press, &prog);
+	mlx_hook(prog.win_ptr, 3, 0, on_key_release, &prog);
 	mlx_loop_hook(prog.mlx_ptr, on_game_update, &prog);
 	mlx_loop(prog.mlx_ptr);
 	cleanup_exit(&prog, FAILURE);
