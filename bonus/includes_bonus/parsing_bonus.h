@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:33 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 09:28:55 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 09:44:31 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,6 @@ int		get_map_dimensions(t_program *prog, char **map);
 int		error_msg(char *msg_type, char *the_error, char *msg);
 void	error_cleanup_exit(\
 	t_program *prog, char *msg_type, char *the_error, char *msg);
-void	cleanup_exit(t_program *prog);
+void	cleanup_exit(t_program *prog, int exit_code);
 
 #endif /* PARSING_BONUS_H */

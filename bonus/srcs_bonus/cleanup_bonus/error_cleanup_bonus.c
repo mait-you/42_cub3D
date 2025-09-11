@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/10 10:40:35 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 09:59:33 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	error_cleanup_exit(
 	t_program *prog, char *msg_type, char *the_error, char *msg)
 {
 	error_msg(msg_type, the_error, msg);
-	cleanup_exit(prog);
+	cleanup_exit(prog, FAILURE);
 }
 
 void	ft_free_args(char **str)
@@ -62,7 +62,7 @@ void	destroy_images(t_program *prog, t_config *config)
 		mlx_destroy_image(prog->mlx_ptr, prog->screen_img.img_ptr);
 }
 
-void	cleanup_exit(t_program *prog)
+void	cleanup_exit(t_program *prog, int exit_code)
 {
 	t_config	*config;
 
@@ -77,5 +77,5 @@ void	cleanup_exit(t_program *prog)
 	if (prog->fd_file_path != -1)
 		close(prog->fd_file_path);
 	prog = ft_allocate(0, FREE_ALL, NULL);
-	exit(FAILURE);
+	exit(exit_code);
 }

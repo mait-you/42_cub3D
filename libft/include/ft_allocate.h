@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 16:34:35 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 13:05:15 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 09:44:37 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,6 @@ void	*ft_memset_sa(void *b, int c, size_t len);
 void	*ft_calloc_sa(size_t size);
 void	ft_putstr_fd_sa(char *s, int fd);
 
-void	cleanup_exit(t_program *prog);
+void	cleanup_exit(t_program *prog, int exit_code);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 09:45:33 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/10 09:54:19 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 09:59:43 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	on_key_press(int keycode, t_program *prog)
 {
 	if (keycode == KEY_ESC)
-		cleanup_exit(prog);
+		cleanup_exit(prog, SUCCESS);
 	if (keycode == KEY_LEFT)
 		prog->keys.left = true;
 	if (keycode == KEY_RIGHT)

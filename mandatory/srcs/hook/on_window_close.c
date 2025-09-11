@@ -14,6 +14,6 @@
 
 int	on_window_close(t_program *prog)
 {
-	cleanup_exit(prog);
+	cleanup_exit(prog, SUCCESS);
 	return (SUCCESS);
 }
