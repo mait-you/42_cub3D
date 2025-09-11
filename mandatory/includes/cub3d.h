@@ -101,7 +101,6 @@ typedef enum e_cell_type		t_cell_type;
 # define KEY_RIGHT				124
 # define KEY_ESC				53
 
-
 /* === ENUMERATIONS === */
 /**
  * @brief Direction enumeration for texture mapping and player orientation

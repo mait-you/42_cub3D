@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   init_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/11 13:30:03 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 18:56:08 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-static  int	load_xpm(t_program *prog, t_texture *texture)
+static int	load_xpm(t_program *prog, t_texture *texture)
 {
 	texture->img.img_ptr = mlx_xpm_file_to_image(prog->mlx_ptr, texture->path,
 			&texture->img.width, &texture->img.height);
@@ -25,7 +25,7 @@ static  int	load_xpm(t_program *prog, t_texture *texture)
 	return (SUCCESS);
 }
 
-static  int	init_textures(t_program *prog, t_config *config)
+static int	init_textures(t_program *prog, t_config *config)
 {
 	int	i;
 

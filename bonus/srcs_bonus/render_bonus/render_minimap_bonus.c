@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_minimap_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:59:01 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/11 14:04:20 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 18:56:57 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ static void	draw_square_in_circle(\
 			pixel.y = pos.y + py;
 			if (is_point_in_circle(\
 				pixel, minimap->center, minimap->radius))
-					put_pixel(minimap->ptr_to_screen_img, pixel, color);
+				put_pixel(minimap->ptr_to_screen_img, pixel, color);
 			px++;
 		}
 		py++;
