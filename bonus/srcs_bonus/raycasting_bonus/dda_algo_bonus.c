@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   dda_algo_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/09 16:02:53 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/11 22:51:18 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,30 +59,30 @@ bool	check_wall_collision(t_program *prog, t_ray *ray)
 		return (true);
 	}
 	else if (current_cell == HIT_DOOR)
-		return (handle_door_collision(prog, ray));
+		return (ray_hits_door(prog, ray));
 	return (false);
 }
 
-bool	handle_door_collision(t_program *prog, t_ray *ray)
+bool	ray_hits_door(t_program *prog, t_ray *ray)
 {
 	int		door_index;
 	double	door_progress;
-	double	hit_position;
-	double	shifted_position;
+	double	door_hit_offset;
+	double	door_block_pos;
 
 	door_index = find_door_pos(prog, ray->map_x, ray->map_y);
 	if (door_index < 0)
 		return (false);
 	door_progress = ease_in_out(prog->doors[door_index].door_progress);
 	if (ray->side == VERTICAL)
-		hit_position = prog->player.pos_y + (ray->sidedist_x - ray->delta_x)
+		door_hit_offset = prog->player.pos_y + (ray->sidedist_x - ray->delta_x)
 			* ray->raydir_y;
 	else
-		hit_position = prog->player.pos_x + (ray->sidedist_y - ray->delta_y)
+		door_hit_offset = prog->player.pos_x + (ray->sidedist_y - ray->delta_y)
 			* ray->raydir_x;
-	hit_position -= floor(hit_position);
-	shifted_position = hit_position + door_progress;
-	if (shifted_position >= 1.0)
+	door_hit_offset -= floor(door_hit_offset);
+	door_block_pos = door_hit_offset + door_progress;
+	if (door_block_pos >= 1.0)
 		return (false);
 	else
 	{

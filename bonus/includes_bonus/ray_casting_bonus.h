@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ray_casting_bonus.h                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/09 15:27:44 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/11 22:42:02 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void		perform_dda(t_program *prog);
 void		calculate_wall_height(t_program *prog);
 void		step_to_next_grid_line(t_ray *ray);
 bool		check_wall_collision(t_program *prog, t_ray *ray);
-bool		handle_door_collision(t_program *prog, t_ray *ray);
+bool		ray_hits_door(t_program *prog, t_ray *ray);
 t_texture	choose_wall_texture(t_program *prog);
 bool		handle_door_rendering(t_program *prog, t_texture *texture,
 				int *door_index);
@@ -38,7 +38,7 @@ void		correct_texture(t_program *prog, t_texture *texture,
 				int is_door, int door_index);
 void		camera_rotation(t_program *prog, int keycode);
 void		handle_player_movement(t_program *prog);
-void		render_door(t_program *prog);
+void		update_doors(t_program *prog);
 int			find_door_pos(t_program *prog, int x, int y);
 double		get_curr_time(void);
 double		ease_in_out(double t);

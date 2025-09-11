@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/09 16:02:47 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/11 22:07:56 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ bool	handle_door_rendering(t_program *prog, t_texture *texture,
 	return (true);
 }
 
-void	cast_single_ray(t_program *prog, int screen_column)
+void	cast_ray(t_program *prog, int screen_column)
 {
 	init_ray(prog, screen_column);
 	perform_dda(prog);
@@ -46,7 +46,7 @@ void	render_raycasting(t_program *prog)
 	screen_column = 0;
 	while (screen_column < WIN_WIDTH)
 	{
-		cast_single_ray(prog, screen_column);
+		cast_ray(prog, screen_column);
 		screen_column++;
 	}
 }
