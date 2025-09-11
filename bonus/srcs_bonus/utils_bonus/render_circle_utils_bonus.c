@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 08:37:49 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 13:48:36 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,63 +28,42 @@ int	is_point_in_circle(t_point x_y, t_point center_x_y, int radius)
 void	draw_circle(\
 	t_image *img, t_point center, int radius, unsigned int color)
 {
-	int	x;
-	int	y;
+	t_point	current;
 
-	y = center.y - radius;
-	while (y <= center.y + radius)
+	current.y = center.y - radius;
+	while (current.y <= center.y + radius)
 	{
-		x = center.x - radius;
-		while (x <= center.x + radius)
+		current.x = center.x - radius;
+		while (current.x <= center.x + radius)
 		{
-			if (is_point_in_circle((t_point){x, y}, center, radius))
-				put_pixel(img, x, y, color);
-			x++;
+			if (is_point_in_circle(current, center, radius))
+				put_pixel(img, current, color);
+			current.x++;
 		}
-		y++;
+		current.y++;
 	}
 }
 
-void	draw_circle_border(\
-	t_image *img, t_minimap *minimap, int size, unsigned int color)
+void	draw_minimap_circle_border(\
+	t_minimap *minimap, int start, int size, unsigned int color)
 {
-	t_point	center;
+	t_point	current;
 	int		outer;
 	int		inner;
-	int		x;
-	int		y;
 
-	center = minimap->center;
-	outer = minimap->radius;
+	outer = start;
 	inner = outer - size;
-	y = center.y - outer;
-	while (y <= center.y + outer)
+	current.y = minimap->center.y - outer;
+	while (current.y <= minimap->center.y + outer)
 	{
-		x = center.x - outer;
-		while (x <= center.x + outer)
+		current.x = minimap->center.x - outer;
+		while (current.x <= minimap->center.x + outer)
 		{
-			if (is_point_in_circle((t_point){x, y}, center, outer) &&
-				!is_point_in_circle((t_point){x, y}, center, inner))
-				put_pixel(img, x, y, color);
-			x++;
+			if (is_point_in_circle(current, minimap->center, outer) &&
+				!is_point_in_circle(current, minimap->center, inner))
+				put_pixel(minimap->ptr_to_screen_img, current, color);
+			current.x++;
 		}
-		y++;
-	}
-}
-
-void	draw_circle_gradient(t_program *prog, t_image *img, t_minimap *minimap)
-{
-	t_color	color;
-	int		i;
-
-	i = 0;
-	while (i < BORDER_SIZE)
-	{
-		color.r = 0x09 + ((0xFF - 0x09) * i) / (BORDER_SIZE - 1);
-		color.g = 0x09 + ((0xFF - 0x09) * i) / (BORDER_SIZE - 1);
-		color.b = 0x09 + ((0xFF - 0x09) * i) / (BORDER_SIZE - 1);
-		draw_circle_border(img, minimap, BORDER_SIZE - i,
-			create_rgb(prog, color));
-		i++;
+		current.y++;
 	}
 }

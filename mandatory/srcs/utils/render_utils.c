@@ -42,15 +42,3 @@ unsigned int	create_rgb(t_program *prog, t_color color)
 
 	return (mlx_get_color_value(prog->mlx_ptr, c));
 }
-
-t_color	create_color(unsigned int rgb)
-{
-	const unsigned char	*bytes = (const unsigned char *)&rgb;
-	t_color				color;
-
-	color.b = bytes[0];
-	color.g = bytes[1];
-	color.r = bytes[2];
-	color.t = bytes[3];
-	return (color);
-}

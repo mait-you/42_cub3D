@@ -6,13 +6,13 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/10 10:36:57 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 13:30:03 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-int	load_xpm(t_program *prog, t_texture *texture)
+static  int	load_xpm(t_program *prog, t_texture *texture)
 {
 	texture->img.img_ptr = mlx_xpm_file_to_image(prog->mlx_ptr, texture->path,
 			&texture->img.width, &texture->img.height);
@@ -25,7 +25,7 @@ int	load_xpm(t_program *prog, t_texture *texture)
 	return (SUCCESS);
 }
 
-int	init_textures(t_program *prog, t_config *config)
+static  int	init_textures(t_program *prog, t_config *config)
 {
 	int	i;
 
@@ -51,7 +51,7 @@ int	init_textures(t_program *prog, t_config *config)
 	return (SUCCESS);
 }
 
-int	init_screen_img(t_program *prog)
+static int	init_screen_img(t_program *prog)
 {
 	t_image	*screen_img;
 
@@ -94,6 +94,7 @@ void	init_program(t_program *prog)
 	prog->fd_file_path = -1;
 	prog->config.player_pos = (t_point){-1, -1};
 	prog->config.player_dir = NO_DIR;
+	prog->minimap.ptr_to_screen_img = &prog->screen_img;
 	prog->minimap.center.x = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
 	prog->minimap.center.y = (MINIMAP_SIZE / 2) + MINIMAP_MARGIN;
 	prog->minimap.radius = MINIMAP_SIZE / 2;

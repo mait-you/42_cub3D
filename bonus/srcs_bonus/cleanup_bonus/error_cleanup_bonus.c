@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/11 09:59:33 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 10:05:52 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,6 +76,9 @@ void	cleanup_exit(t_program *prog, int exit_code)
 		mlx_destroy_window(prog->mlx_ptr, prog->win_ptr);
 	if (prog->fd_file_path != -1)
 		close(prog->fd_file_path);
+	if (config->map.grid)
+		ft_free_args(config->map.grid);
+	config->map.grid = NULL;
 	prog = ft_allocate(0, FREE_ALL, NULL);
 	exit(exit_code);
 }

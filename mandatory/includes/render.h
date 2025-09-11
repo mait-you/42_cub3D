@@ -35,6 +35,5 @@ void			put_pixel(t_image *img, int x, int y, unsigned int color);
 unsigned int	get_pixel(t_image *img, int x, int y);
 
 unsigned int	create_rgb(t_program *prog, t_color color);
-t_color			create_color(unsigned int rgb);
 
 #endif /* RENDER_H */

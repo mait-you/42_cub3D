@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:02:11 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/10 08:43:22 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 13:39:03 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	draw_texture_column(t_program *prog, t_texture texture, int screen_x)
 		if (texture.tex_y >= texture.img.height)
 			texture.tex_y = texture.img.height - 1;
 		texture.color = get_pixel(&texture.img, texture.tex_x, texture.tex_y);
-		put_pixel(&prog->screen_img, screen_x, screen_y, texture.color);
+		put_pixel(&prog->screen_img, (t_point){screen_x, screen_y}, texture.color);
 		texture.tex_pos += texture.tex_step;
 		screen_y++;
 	}

@@ -101,13 +101,6 @@ typedef enum e_cell_type		t_cell_type;
 # define KEY_RIGHT				124
 # define KEY_ESC				53
 
-/* Minimap configuration */
-# define MINIMAP_MARGIN			17
-# define MINIMAP_SCALE			17
-# define MINIMAP_SIZE			187		/* MINIMAP_SCALE * 11 */
-# define PLAYER_SIZE			3
-# define MOVE_STEP				0.12	/* WALK_SPEED * 2 */
-# define BORDER_SIZE			3
 
 /* === ENUMERATIONS === */
 /**

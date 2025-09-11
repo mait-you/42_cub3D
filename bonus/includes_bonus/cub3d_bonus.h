@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/11 10:01:31 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 14:03:56 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,7 +127,6 @@ typedef unsigned char			t_col;
 # define MINIMAP_SCALE			17
 # define MINIMAP_SIZE			187		/* MINIMAP_SCALE * 11 */
 # define PLAYER_SIZE			3
-# define MOVE_STEP				0.12	/* WALK_SPEED * 2 */
 # define BORDER_SIZE			3
 
 /* === ENUMERATIONS === */
@@ -138,14 +137,14 @@ typedef unsigned char			t_col;
 enum e_colors
 {
 	NO_COLOR = -1,
-	BLACK = 0x000000,
-	RED = 0xFF0000,
-	GREEN = 0x00FF00,
-	YELLOW = 0xFFFF00,
-	BLUE = 0x0000FF,
-	PURPLE = 0x800080,
-	CYAN = 0x00FFFF,
-	WHITE = 0xFFFFFF
+	BORDER_1_COLOR = 0xFFFFFF,
+	BORDER_2_COLOR = 0x9F9F9F,
+	BORDER_3_COLOR = 0x4F4F4F,
+	VOID_COLOR = 0x00000000,
+	WALL_COLOR = 0x00303030,
+	DOOR_COLOR = 0x0068462B,
+	PLAYER_IND_COLOR = 0x00F0F0F0,
+	PLAYER_DIR_COLOR = 0x00090909,
 };
 
 /**
@@ -336,6 +335,7 @@ struct s_minimap
 {
 	t_point	offset;
 	t_point	center;
+	t_image	*ptr_to_screen_img;
 	int		radius;
 };
 
