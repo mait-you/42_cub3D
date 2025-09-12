@@ -34,6 +34,6 @@ int				draw_background(t_config *config, t_image *img);
 void			put_pixel(t_image *img, int x, int y, unsigned int color);
 unsigned int	get_pixel(t_image *img, int x, int y);
 
-unsigned int	create_rgb(t_program *prog, t_color color);
+unsigned int	create_argb(t_program *prog, t_color color);
 
 #endif /* RENDER_H */

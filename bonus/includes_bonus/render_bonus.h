@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/12 09:18:30 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/12 09:58:03 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void			init_program(t_program *prog);
 
 int				draw_background(t_config *config, t_image *img);
 void			put_pixel(t_image *img, t_point point, unsigned int color);
-unsigned int	get_pixel(t_image *img, int x, int y);
+unsigned int	get_pixel(t_image *img, t_point point);
 
 int				render_minimap(t_program *prog);
 void			draw_square(\
@@ -44,7 +44,7 @@ void			draw_circle(\
 void			draw_minimap_circle_border(\
 	t_minimap *minimap, int start, int size, unsigned int color);
 
-unsigned int	create_rgb(t_program *prog, t_color color);
+unsigned int	create_argb(t_program *prog, t_color color);
 t_color			create_color(unsigned int rgbt);
 
 void			print_debugging_info(t_program *prog);

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 10:08:47 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/11 15:08:33 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/12 09:29:46 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,4 +33,3 @@ int
 	cleanup_exit(&prog, FAILURE);
 	return (FAILURE);
 }
-//debugging

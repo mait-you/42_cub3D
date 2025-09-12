@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/11 15:01:37 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/12 10:46:19 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ typedef unsigned char			t_col;
 
 /* === PROGRAM CONSTANTS === */
 /*  */
-# define DEBUGGING				1
+# define DEBUGGING				0
 
 /* Return codes */
 # define SUCCESS				0
@@ -193,8 +193,8 @@ struct s_color
 	t_col			r;
 	t_col			g;
 	t_col			b;
-	t_col			t;		/* alpha/transparency */
-	unsigned int	rgbt;	/* 0xRRGGBBAA */
+	t_col			a;		/* alpha/transparency */
+	unsigned int	rgbt;	/* 0xTTRRGGBB */
 	bool			init;
 };
 

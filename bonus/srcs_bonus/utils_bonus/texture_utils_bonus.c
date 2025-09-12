@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:02:11 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/12 09:19:21 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/12 09:36:40 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@ void	draw_texture_column(t_program *prog, t_texture texture, int screen_x)
 {
 	t_ray	*ray;
 	int		screen_y;
+	t_point	point;
 
 	ray = &prog->raycasting;
 	screen_y = texture.y;
@@ -26,9 +27,10 @@ void	draw_texture_column(t_program *prog, t_texture texture, int screen_x)
 			texture.tex_y = 0;
 		if (texture.tex_y >= texture.img.height)
 			texture.tex_y = texture.img.height - 1;
-		texture.color = get_pixel(&texture.img, texture.tex_x, texture.tex_y);
-		put_pixel(&prog->screen_img, (t_point){screen_x, screen_y},
-			texture.color);
+		point = (t_point){texture.tex_x, texture.tex_y};
+		texture.color = get_pixel(&texture.img, point);
+		point = (t_point){screen_x, screen_y};
+		put_pixel(&prog->screen_img, point, texture.color);
 		texture.tex_pos += texture.tex_step;
 		screen_y++;
 	}
