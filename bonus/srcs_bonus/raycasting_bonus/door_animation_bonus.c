@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   door_animation.c                                   :+:      :+:    :+:   */
+/*   door_animation_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:27:02 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/09 16:06:44 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/11 21:55:05 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-static void	door_moves(t_program *prog, int i)
+static void	update_door_progress(t_program *prog, int i)
 {
 	if (prog->doors[i].door_state
 		&& prog->doors[i].door_progress < DOOR_PROGRESS_MAX)
@@ -30,7 +30,7 @@ static void	door_moves(t_program *prog, int i)
 	}
 }
 
-void	render_door(t_program *prog)
+void	update_doors(t_program *prog)
 {
 	int		i;
 	double	distance;
@@ -48,7 +48,7 @@ void	render_door(t_program *prog)
 					- PLAYER_POS_OFFSET, 2) + pow(prog->player.pos_y
 					- prog->doors[i].door_pos.y - PLAYER_POS_OFFSET, 2));
 		prog->doors[i].door_state = (distance < DOOR_OPEN_DISTANCE);
-		door_moves(prog, i);
+		update_door_progress(prog, i);
 		i++;
 	}
 }

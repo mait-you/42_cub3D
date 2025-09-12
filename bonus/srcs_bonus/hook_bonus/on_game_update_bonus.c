@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   on_game_update_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/11 14:04:37 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 22:13:52 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,7 @@ int	on_game_update(t_program *prog)
 	mlx_clear_window(prog->mlx_ptr, prog->win_ptr);
 	handle_player_movement(prog);
 	draw_background(&prog->config, &prog->screen_img);
-	render_door(prog);
+	update_doors(prog);
 	render_raycasting(prog);
 	render_minimap(prog);
 	mlx_put_image_to_window(prog->mlx_ptr, prog->win_ptr,
