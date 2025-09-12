@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/11 14:03:56 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 15:01:37 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ typedef unsigned char			t_col;
 # define VERTICAL				0
 # define HORIZONTAL				1
 # define WALK_SPEED				0.04
-# define ROTATION_SPEED			0.04
+# define ROTATION_SPEED			0.05
 # define PLAYER_RADIUS			0.01
 # define TORCH_FRAME			7
 
@@ -126,7 +126,7 @@ typedef unsigned char			t_col;
 # define MINIMAP_MARGIN			17
 # define MINIMAP_SCALE			17
 # define MINIMAP_SIZE			187		/* MINIMAP_SCALE * 11 */
-# define PLAYER_SIZE			3
+# define PLAYER_SIZE			4
 # define BORDER_SIZE			3
 
 /* === ENUMERATIONS === */
@@ -143,6 +143,7 @@ enum e_colors
 	VOID_COLOR = 0x00000000,
 	WALL_COLOR = 0x00303030,
 	DOOR_COLOR = 0x0068462B,
+	PLAYER_BORDER_COLOR = 0x000F0F0F,
 	PLAYER_IND_COLOR = 0x00F0F0F0,
 	PLAYER_DIR_COLOR = 0x00090909,
 };

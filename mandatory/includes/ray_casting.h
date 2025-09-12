@@ -35,6 +35,4 @@ void	render_door(t_program *prog);
 void	apply_texture_rotation(\
 	t_program *prog, t_texture *texture, int is_door, int door_index);
 
-
-
 #endif /* RAY_CASTING_H */

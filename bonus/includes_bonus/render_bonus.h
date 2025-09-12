@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/11 13:49:03 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/12 09:12:55 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,6 @@ void			draw_circle(\
 	t_image *img, t_point cx_cy, int radius, unsigned int color);
 void			draw_minimap_circle_border(\
 	t_minimap *minimap, int start, int size, unsigned int color);
-
 
 unsigned int	create_rgb(t_program *prog, t_color color);
 t_color			create_color(unsigned int rgbt);

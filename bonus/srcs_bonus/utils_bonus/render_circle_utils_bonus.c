@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/11 13:48:36 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/12 09:14:10 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,8 @@ void	draw_minimap_circle_border(\
 		current.x = minimap->center.x - outer;
 		while (current.x <= minimap->center.x + outer)
 		{
-			if (is_point_in_circle(current, minimap->center, outer) &&
-				!is_point_in_circle(current, minimap->center, inner))
+			if (is_point_in_circle(current, minimap->center, outer)
+				&& !is_point_in_circle(current, minimap->center, inner))
 				put_pixel(minimap->ptr_to_screen_img, current, color);
 			current.x++;
 		}

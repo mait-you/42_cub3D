@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 12:12:03 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/10 10:39:40 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/11 15:14:49 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,13 @@ void	texture_debugging_info(t_program *prog)
 	const t_config	*config = &prog->config;
 
 	printf("\e[1;33m--- TEXTERS INFO ---\e[0m\n");
+	printf("Screen Img img_ptr[%p]\n", prog->screen_img.img_ptr);
+	printf("Screen Img addr[%p]\n", prog->screen_img.addr);
+	printf("Screen Img width[%d]\n", prog->screen_img.width);
+	printf("Screen Img height[%d]\n", prog->screen_img.height);
+	printf("Screen Img endian[%d]\n", prog->screen_img.endian);
+	printf("Screen Img size_line[%d]\n", prog->screen_img.size_line);
+	printf("Screen Img bits_per_pixel[%d]\n", prog->screen_img.bits_per_pixel);
 	print_texture(config->wall_textures, "Wall Textures", DIR_COUNT);
 	print_texture(&config->door_texture, "Door Texture", 1);
 	print_texture(config->torch_texture, "Torch Textures", TORCH_FRAME);

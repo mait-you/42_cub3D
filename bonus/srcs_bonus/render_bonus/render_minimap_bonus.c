@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:59:01 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/11 14:04:20 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/12 09:13:15 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,14 +17,19 @@ static void	draw_player_indicator(t_program *prog, t_minimap *minimap)
 	t_point	center;
 	t_point	dir_end;
 	int		dir_length;
+	int		size;
 
 	center.x = minimap->radius + MINIMAP_MARGIN;
 	center.y = minimap->radius + MINIMAP_MARGIN;
-	draw_circle(&prog->screen_img, center, PLAYER_SIZE, PLAYER_IND_COLOR);
 	dir_length = PLAYER_SIZE + 1;
 	dir_end.x = center.x + (prog->player.dir_x * dir_length);
 	dir_end.y = center.y + (prog->player.dir_y * dir_length);
-	draw_circle(&prog->screen_img, dir_end, PLAYER_SIZE - 1, PLAYER_DIR_COLOR);
+	size = PLAYER_SIZE;
+	draw_circle(&prog->screen_img, center, PLAYER_SIZE, PLAYER_IND_COLOR);
+	size = PLAYER_SIZE - 1;
+	draw_minimap_circle_border(minimap, size, 1, PLAYER_BORDER_COLOR);
+	size = PLAYER_SIZE / 2;
+	draw_circle(&prog->screen_img, dir_end, size, PLAYER_DIR_COLOR);
 }
 
 static void	draw_square_in_circle(\
@@ -44,7 +49,7 @@ static void	draw_square_in_circle(\
 			pixel.y = pos.y + py;
 			if (is_point_in_circle(\
 				pixel, minimap->center, minimap->radius))
-					put_pixel(minimap->ptr_to_screen_img, pixel, color);
+				put_pixel(minimap->ptr_to_screen_img, pixel, color);
 			px++;
 		}
 		py++;
