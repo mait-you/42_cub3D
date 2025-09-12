@@ -1,102 +1,125 @@
-# MiniLibX on macOS — low-level guide (simple English, markdown)
+# MiniLibX Guide - Low Level Graphics on macOS
 
 ## What is MiniLibX?
 
-MiniLibX (or `mlx`) is a small C library.
-It helps you make windows, draw pixels, and get keyboard/mouse events.
-On macOS, MiniLibX uses **AppKit (Cocoa)** and **OpenGL** under the hood. ([harm-smits.github.io][1])
+MiniLibX is a **simple graphics library** for C programming. It helps you make:
+- Windows with graphics
+- Basic drawings (lines, circles, pixels)
+- Handle keyboard and mouse events
+- Display images
 
----
+MiniLibX is an easy way to create graphical software, without any X-Window/Cocoa programming knowledge.
 
-## Short low-level story — how it works (step by step)
+## How MiniLibX Works on macOS (Low Level)
 
-1. Your program calls `mlx_init()`. This starts the library and the connection with the OS. ([harm-smits.github.io][1])
-2. You create a window with `mlx_new_window()`. The library uses macOS frameworks to show a real window. ([harm-smits.github.io][1])
-3. You make an image buffer (memory) with `mlx_new_image()`.
+### The Old Way vs New Way
 
-   * You write pixels to this buffer (use `mlx_get_data_addr()` and set bytes).
-4. To show pixels, you call `mlx_put_image_to_window()` or similar. This draws the image buffer to the window surface.
-5. The library has an **event loop**. It listens for key, mouse, and expose (redraw) events. You set hook functions like `mlx_key_hook()` and `mlx_loop()` to run your code when events happen. ([harm-smits.github.io][2])
+**Old Way (Linux):**
+- Used X11 system
+- Needed XQuartz on Mac
+- More complex setup
 
-This is simple: `program -> mlx -> AppKit/OpenGL -> macOS window`. ([harm-smits.github.io][1])
+**New Way (macOS):**
+- Uses Cocoa (AppKit) and OpenGL without X11
+- Direct connection to macOS graphics
+- Faster and simpler
 
----
+### What Happens Inside macOS?
 
-## Why we use these linker flags?
+When you use MiniLibX on macOS, this happens:
 
-In Makefiles you often see:
+1. **Your C Code** → Calls MiniLibX functions
+2. **MiniLibX Library** → Talks to macOS frameworks
+3. **AppKit Framework** → Creates windows and handles events
+4. **OpenGL Framework** → Draws graphics fast using GPU
+5. **macOS System** → Shows everything on screen
+
+```
+Your Program → MiniLibX → AppKit + OpenGL → GPU → Screen
+```
+
+## Why We Need Those LDFLAGS?
+
+The line `LDFLAGS = -lmlx -framework OpenGL -framework AppKit` tells the compiler:
+
+### `-lmlx`
+- **What it does**: Links the MiniLibX library
+- **Why we need it**: Your program needs MiniLibX functions
+- **Low level**: Connects your code to `libmlx.dylib` file
+
+### `-framework OpenGL`
+- **What it does**: Links OpenGL framework
+- **Why we need it**: MiniLibX uses OpenGL for fast graphics
+- **Low level**: Uses GPU for drawing (much faster than CPU)
+- **What it gives**: Hardware acceleration for graphics
+
+### `-framework AppKit`
+- **What it does**: Links AppKit (Cocoa) framework
+- **Why we need it**: MiniLibX needs Cocoa of MacOSX (AppKit)
+- **Low level**: Creates native macOS windows and events
+- **What it gives**: 
+  - Window creation
+  - Keyboard/mouse input
+  - macOS look and feel
+
+## Simple Example with Explanation
+
+```c
+#include <mlx.h>
+
+int main(void)
+{
+    void *mlx_ptr;      // Connection to graphics system
+    void *win_ptr;      // Window pointer
+    
+    // Step 1: Connect to graphics system (AppKit + OpenGL)
+    mlx_ptr = mlx_init();
+    
+    // Step 2: Create window using AppKit
+    win_ptr = mlx_new_window(mlx_ptr, 800, 600, "My Window");
+    
+    // Step 3: Keep window open and wait for events
+    mlx_loop(mlx_ptr);
+    
+    return (0);
+}
+```
+
+### What Happens Low Level:
+
+1. `mlx_init()` - Creates connection to AppKit and OpenGL
+2. `mlx_new_window()` - Asks AppKit to create native macOS window
+3. `mlx_loop()` - Starts event loop (waits for keyboard, mouse, close button)
+
+## Makefile Example (C Language)
 
 ```makefile
+NAME = my_program
+SOURCES = main.c
+OBJECTS = $(SOURCES:.c=.o)
+
+# Compiler settings for C
+CC = cc
+CFLAGS = -Wall -Wextra -Werror
+
+# Link flags - THIS IS THE IMPORTANT PART
 LDFLAGS = -lmlx -framework OpenGL -framework AppKit
+
+# Build rule
+$(NAME): $(OBJECTS)
+	$(CC) $(OBJECTS) $(LDFLAGS) -o $(NAME)
+
+# Object files rule
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Clean rules
+clean:
+	rm -f $(OBJECTS)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean $(NAME)
 ```
 
-Short explanation for each part (very simple):
-
-* `-lmlx`
-  Link the `mlx` library. This is the compiled miniLibX library file (for example `libmlx.a` or `libmlx.dylib`). It gives your program the `mlx_` functions. ([GitHub][3])
-
-* `-framework OpenGL`
-  Tells the macOS linker to use the **OpenGL framework**. MiniLibX uses OpenGL calls to draw or to create the image surface on macOS. So we must link OpenGL. ([harm-smits.github.io][1])
-
-* `-framework AppKit`
-  AppKit is the Cocoa GUI framework on macOS. It lets the program create windows and get events. MiniLibX calls AppKit functions, so we must link AppKit. ([harm-smits.github.io][1])
-
-So the linker flags give your program the code it needs from: `mlx`, `OpenGL`, and `AppKit`. If you forget one, the build can fail with "undefined symbol" errors. ([Stack Overflow][4])
-
----
-
-## Example compile commands
-
-Build `mlx` first (from `mlx` folder):
-
-```bash
-make -C mlx
-```
-
-Then compile your program (example):
-
-```bash
-gcc main.c -I. -Lmlx -lmlx -framework OpenGL -framework AppKit -o myprog
-```
-
-Or if you link the static file directly:
-
-```bash
-gcc main.c -I. mlx/libmlx_Darwin.a -framework OpenGL -framework AppKit -o myprog
-```
-
-(These are common lines used in projects that use MiniLibX.) ([harm-smits.github.io][1])
-
----
-
-## Small note about versions and macOS
-
-* Some MiniLibX forks or versions exist. They all use macOS frameworks but details can change. If you have errors, check the `mlx` README for your version. ([GitHub][3])
-* On Linux, MiniLibX used X11 in old versions. On macOS it uses Cocoa/AppKit + OpenGL now. ([harm-smits.github.io][1])
-
----
-
-## Troubleshoot tips (short)
-
-* If you see **undefined symbols**, you probably miss a flag or the `mlx` build failed. Rebuild `mlx`. ([Stack Overflow][4])
-* If window opens but drawing is wrong, check pixel format and `mlx_get_data_addr()` usage. ([Medium][5])
-
----
-
-## Useful links (source used)
-
-* MiniLibX documentation (getting started). ([harm-smits.github.io][1])
-* MiniLibX (events) — how hooks and loop work. ([harm-smits.github.io][2])
-* MiniLibX Git mirror and notes about AppKit/OpenGL. ([GitHub][3])
-* Example common build error and flags discussion. ([Stack Overflow][4])
-
----
-
-If you want, I can make a small example program (`main.c`) that draws pixels and use these flags.
-Tell me and I will add code in simple steps.
-
-[1]: https://harm-smits.github.io/42docs/libs/minilibx/getting_started.html?utm_source=chatgpt.com "Getting started | 42 Docs - GitHub Pages"
-[2]: https://harm-smits.github.io/42docs/libs/minilibx/events.html?utm_source=chatgpt.com "Events | 42 Docs"
-[3]: https://github.com/dannywillems/minilibx-mac-osx?utm_source=chatgpt.com "Minilibx (native version for Mac OSX), a basic graphical library in C ..."
-[4]: https://stackoverflow.com/questions/76119208/undefined-symbols-when-compiling-minilibx-on-macos?utm_source=chatgpt.com "Undefined Symbols when compiling MinilibX on macOS"
-[5]: https://medium.com/%40efinda/at-least-i-know-how-to-manipulate-an-mlx-image-%EF%B8%8F-c2a74ff7b0e5?utm_source=chatgpt.com "At Least I Know How to Manipulate an MLX Image ‍♂️ | by efinda"
