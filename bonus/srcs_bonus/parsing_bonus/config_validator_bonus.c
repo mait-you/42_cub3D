@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/10 08:43:51 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/13 13:25:14 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,6 +113,8 @@ static int	check_resources(t_program *prog)
 		result = error_msg("Error", "No map found", NULL);
 	if (prog->config.player_pos.x == -1)
 		result = error_msg("Error", "No player position found", NULL);
+	if (!prog->number_of_doors)
+		result = error_msg("Error", "No Door found", NULL);
 	return (result);
 }
 
