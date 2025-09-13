@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/13 13:25:14 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/13 13:29:25 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,34 +88,30 @@ static int	validate_map(t_program *prog, t_config *config)
 /*
  * Check if textures, colors, and basic fields exist
  */
-static int	check_resources(t_program *prog)
+static void	check_resources(t_program *prog, int *result)
 {
-	int	result;
-
-	result = SUCCESS;
 	if (!prog->config.wall_textures[NORTH].path)
-		result = error_msg("Error", "NO texture missing", NULL);
+		*result = error_msg("Error", "NO texture missing", NULL);
 	if (!prog->config.wall_textures[SOUTH].path)
-		result = error_msg("Error", "SO texture missing", NULL);
+		*result = error_msg("Error", "SO texture missing", NULL);
 	if (!prog->config.wall_textures[WEST].path)
-		result = error_msg("Error", "WE texture missing", NULL);
+		*result = error_msg("Error", "WE texture missing", NULL);
 	if (!prog->config.wall_textures[EAST].path)
-		result = error_msg("Error", "EA texture missing", NULL);
+		*result = error_msg("Error", "EA texture missing", NULL);
 	if (!prog->config.door_texture.path)
-		result = error_msg("Error", "DOOR texture missing", NULL);
+		*result = error_msg("Error", "DOOR texture missing", NULL);
 	if (!prog->config.torch_texture[1].path)
-		result = error_msg("Error", "TORCH texture missing. unless 2", NULL);
+		*result = error_msg("Error", "TORCH texture missing. unless 2", NULL);
 	if (prog->config.floor_color.init == false)
-		result = error_msg("Error", "Floor color missing", NULL);
+		*result = error_msg("Error", "Floor color missing", NULL);
 	if (prog->config.ceiling_color.init == false)
-		result = error_msg("Error", "Ceiling color missing", NULL);
+		*result = error_msg("Error", "Ceiling color missing", NULL);
 	if (!prog->config.map.grid)
-		result = error_msg("Error", "No map found", NULL);
+		*result = error_msg("Error", "No map found", NULL);
 	if (prog->config.player_pos.x == -1)
-		result = error_msg("Error", "No player position found", NULL);
+		*result = error_msg("Error", "No player position found", NULL);
 	if (!prog->number_of_doors)
-		result = error_msg("Error", "No Door found", NULL);
-	return (result);
+		*result = error_msg("Error", "No Door found", NULL);
 }
 
 /*
@@ -125,7 +121,8 @@ int	validate_config(t_program *prog)
 {
 	int	result;
 
-	result = check_resources(prog);
+	result = SUCCESS;
+	check_resources(prog, &result);
 	if (result != SUCCESS)
 		return (result);
 	if (is_position_accessible(&prog->config.map, prog->config.player_pos))
