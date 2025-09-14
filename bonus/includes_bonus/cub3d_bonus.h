@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/14 15:41:22 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 15:43:47 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -196,7 +196,7 @@ struct s_color
 	t_col			g;
 	t_col			b;
 	t_col			a;		/* alpha/transparency */
-	t_col			rgbt;	/* 0xTTRRGGBB */
+	unsigned int	rgbt;	/* 0xTTRRGGBB */
 	bool			init;
 };
 
@@ -226,7 +226,7 @@ struct s_texture
 	double			tex_pos;
 	double			tex_step;
 	int				y;
-	t_col			color;
+	unsigned int	color;
 };
 
 /**
