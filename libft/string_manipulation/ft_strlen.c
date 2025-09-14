@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/21 16:04:47 by mait-you          #+#    #+#             */
-/*   Updated: 2025/04/29 09:32:59 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 10:53:56 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ size_t	ft_strlen(const char *s)
 	size_t	l;
 
 	l = 0;
-	while (*(s++))
+	while (s && *(s++))
 		l++;
 	return (l);
 }

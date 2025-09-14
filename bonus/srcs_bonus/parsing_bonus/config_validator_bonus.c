@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/13 13:29:25 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 14:12:14 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,19 +26,18 @@ static int	is_door_pos_ver_or_hor(t_program *prog, t_map *map, t_point p)
 	if (neighbors[0] == CELL_WALL && neighbors[1] == CELL_WALL)
 	{
 		prog->doors[i].door_pos = p;
-		return ((prog->doors[i].is_ver_hor = HORIZONTAL), SUCCESS);
+		prog->doors[i].is_ver_hor = HORIZONTAL;
+		return (SUCCESS);
 	}
 	if (neighbors[2] == CELL_WALL && neighbors[3] == CELL_WALL)
 	{
 		prog->doors[i].door_pos = p;
-		return ((prog->doors[i].is_ver_hor = VERTICAL), SUCCESS);
+		prog->doors[i].is_ver_hor = VERTICAL;
+		return (SUCCESS);
 	}
 	return (FAILURE);
 }
 
-/*
- * Check if position is accessible
- */
 static int	is_position_accessible(t_map *map, t_point p)
 {
 	char	neighbors[4];
@@ -53,9 +52,6 @@ static int	is_position_accessible(t_map *map, t_point p)
 	return (SUCCESS);
 }
 
-/*
- * Check if map is properly enclosed and doors are valid
- */
 static int	validate_map(t_program *prog, t_config *config)
 {
 	t_point	p;
@@ -71,13 +67,13 @@ static int	validate_map(t_program *prog, t_config *config)
 			if (cell == CELL_EMPTY || cell == CELL_DOOR)
 			{
 				if (is_position_accessible(&config->map, p))
-					return (error_msg("Parse map", \
+					return (error_msg("Map Error", \
 						"Map not enclosed by walls", config->map.grid[p.y]));
 			}
 			if (cell == CELL_DOOR)
 			{
 				if (is_door_pos_ver_or_hor(prog, &config->map, p))
-					return (error_msg("Parse map", \
+					return (error_msg("Map Error", \
 						"Door must be between walls", config->map.grid[p.y]));
 			}
 		}
@@ -85,38 +81,33 @@ static int	validate_map(t_program *prog, t_config *config)
 	return (SUCCESS);
 }
 
-/*
- * Check if textures, colors, and basic fields exist
- */
 static void	check_resources(t_program *prog, int *result)
 {
 	if (!prog->config.wall_textures[NORTH].path)
-		*result = error_msg("Error", "NO texture missing", NULL);
+		*result = error_msg("Texture Error", "NO texture missing", NULL);
 	if (!prog->config.wall_textures[SOUTH].path)
-		*result = error_msg("Error", "SO texture missing", NULL);
+		*result = error_msg("Texture Error", "SO texture missing", NULL);
 	if (!prog->config.wall_textures[WEST].path)
-		*result = error_msg("Error", "WE texture missing", NULL);
+		*result = error_msg("Texture Error", "WE texture missing", NULL);
 	if (!prog->config.wall_textures[EAST].path)
-		*result = error_msg("Error", "EA texture missing", NULL);
+		*result = error_msg("Texture Error", "EA texture missing", NULL);
 	if (!prog->config.door_texture.path)
-		*result = error_msg("Error", "DOOR texture missing", NULL);
+		*result = error_msg("Texture Error", "DOOR texture missing", NULL);
 	if (!prog->config.torch_texture[1].path)
-		*result = error_msg("Error", "TORCH texture missing. unless 2", NULL);
+		*result = error_msg
+			("Texture Error", "TORCH texture missing. unless 2", NULL);
 	if (prog->config.floor_color.init == false)
-		*result = error_msg("Error", "Floor color missing", NULL);
+		*result = error_msg("Color Error", "Floor color missing", NULL);
 	if (prog->config.ceiling_color.init == false)
-		*result = error_msg("Error", "Ceiling color missing", NULL);
+		*result = error_msg("Color Error", "Ceiling color missing", NULL);
 	if (!prog->config.map.grid)
-		*result = error_msg("Error", "No map found", NULL);
+		*result = error_msg("Map Error", "No map found", NULL);
 	if (prog->config.player_pos.x == -1)
-		*result = error_msg("Error", "No player position found", NULL);
-	if (!prog->number_of_doors)
-		*result = error_msg("Error", "No Door found", NULL);
+		*result = error_msg("Map Error", "No player position found", NULL);
+	if (prog->number_of_doors == 0)
+		*result = error_msg("Map Error", "No Door found", NULL);
 }
 
-/*
- * Check if all config is complete and valid
- */
 int	validate_config(t_program *prog)
 {
 	int	result;

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/16 08:13:03 by mait-you          #+#    #+#             */
-/*   Updated: 2025/07/30 18:10:20 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 09:36:51 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,8 @@
 # include "ft_allocate.h"
 # include "libft.h"
 
-# ifndef BUFFER_SIZE
-#  define BUFFER_SIZE 42
-# endif
+# undef BUFFER_SIZE
+# define BUFFER_SIZE 512
 
 char	*get_next_line(int fd);
 char	*ft_strjoin_gln(char *s1, char *s2);

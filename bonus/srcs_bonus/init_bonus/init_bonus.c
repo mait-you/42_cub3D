@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/12 09:58:03 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 13:22:37 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,14 +84,16 @@ int	init_mlx_staff(t_program *prog)
 		prog, prog->config.floor_color);
 	prog->config.ceiling_color.rgbt = create_argb(\
 		prog, prog->config.ceiling_color);
+	
 	return (SUCCESS);
 }
 
-void	init_program(t_program *prog)
+void	init_program(t_program *prog, char *av)
 {
 	ft_memset(prog, 0, sizeof(t_program));
 	ft_allocate(0, INIT, prog);
-	prog->fd_file_path = -1;
+	prog->config.file_path = av;
+	prog->config.fd_file_path = -1;
 	prog->config.player_pos = (t_point){-1, -1};
 	prog->config.player_dir = NO_DIR;
 	prog->minimap.ptr_to_screen_img = &prog->screen_img;

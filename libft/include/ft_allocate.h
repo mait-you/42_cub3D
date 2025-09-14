@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 16:34:35 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/11 09:44:37 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 10:56:23 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,6 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-
-# undef CUB3D_PROMPT
-# define CUB3D_PROMPT "\e[1;31mcub3D\e[1;32m : \e[0m Error\n"
 
 # undef ERR_MALLOC_FAILED
 # define ERR_MALLOC_FAILED ": \e[1;33mALLOCATION\e[90m: malloc failed\e[0m\n"
@@ -52,6 +49,6 @@ void	*ft_memset_sa(void *b, int c, size_t len);
 void	*ft_calloc_sa(size_t size);
 void	ft_putstr_fd_sa(char *s, int fd);
 
-void	cleanup_exit(t_program *prog, int exit_code);
+int		cleanup_exit(t_program *prog, int exit_code);
 
 #endif

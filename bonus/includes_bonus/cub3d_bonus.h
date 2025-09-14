@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/12 10:46:19 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 12:10:49 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,8 @@ typedef unsigned char			t_col;
 /* === PROGRAM CONSTANTS === */
 /*  */
 # define DEBUGGING				0
+
+# define CUB3D_PROMPT			"\e[1;36mcub3D\e[1;31m : Error\e[0m\n"
 
 /* Return codes */
 # define SUCCESS				0
@@ -345,6 +347,9 @@ struct s_minimap
  */
 struct s_config
 {
+	char		*file_path;
+	int			fd_file_path;
+	int			lines_offset;
 	t_texture	wall_textures[DIR_COUNT];
 	t_texture	door_texture;
 	t_texture	torch_texture[TORCH_FRAME];
@@ -363,8 +368,6 @@ struct s_program
 	void		*mlx_ptr;
 	void		*win_ptr;
 	t_image		screen_img;
-	char		*file_path;
-	int			fd_file_path;
 	t_config	config;
 	t_player	player;
 	t_ray		raycasting;

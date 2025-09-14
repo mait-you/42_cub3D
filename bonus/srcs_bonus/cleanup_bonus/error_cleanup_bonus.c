@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/11 10:05:52 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 13:26:11 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,23 +62,24 @@ void	destroy_images(t_program *prog, t_config *config)
 		mlx_destroy_image(prog->mlx_ptr, prog->screen_img.img_ptr);
 }
 
-void	cleanup_exit(t_program *prog, int exit_code)
+int	cleanup_exit(t_program *prog, int exit_code)
 {
 	t_config	*config;
 
 	config = &prog->config;
-	if (prog->file_path)
-		prog->file_path = ft_allocate(0, FREE_ONE, prog->file_path);
+	if (prog->config.fd_file_path != -1)
+		close(prog->config.fd_file_path);
+	prog->config.fd_file_path = -1;
 	if (prog->doors)
 		prog->doors = ft_allocate(0, FREE_ONE, prog->doors);
 	destroy_images(prog, &prog->config);
 	if (prog->mlx_ptr && prog->win_ptr)
 		mlx_destroy_window(prog->mlx_ptr, prog->win_ptr);
-	if (prog->fd_file_path != -1)
-		close(prog->fd_file_path);
 	if (config->map.grid)
 		ft_free_args(config->map.grid);
 	config->map.grid = NULL;
 	prog = ft_allocate(0, FREE_ALL, NULL);
-	exit(exit_code);
+	if (exit_code != -1)
+		exit(exit_code);
+	return (FAILURE);
 }

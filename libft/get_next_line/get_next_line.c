@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/13 09:24:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/08/02 13:34:59 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 10:55:42 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ static char	*get_line(int fd, char *backup_line, char *buffer)
 
 char	*get_next_line(int fd)
 {
-	static char		*backup_lines[FD_SETSIZE];
+	static char		*backup_lines[OPEN_MAX];
 	char			buffer[BUFFER_SIZE + 1];
 	char			*line;
 
