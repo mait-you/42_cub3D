@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/14 14:17:39 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 14:41:31 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,17 +39,17 @@ static int	set_texture_path(\
 	char	**target;
 
 	if (!ft_strncmp(identifier, "NO", 3))
-		target = &config->wall_textures[NORTH].path;
+		target = &config->wall_textures[NORTH].texture_path;
 	else if (!ft_strncmp(identifier, "SO", 3))
-		target = &config->wall_textures[SOUTH].path;
+		target = &config->wall_textures[SOUTH].texture_path;
 	else if (!ft_strncmp(identifier, "WE", 3))
-		target = &config->wall_textures[WEST].path;
+		target = &config->wall_textures[WEST].texture_path;
 	else if (!ft_strncmp(identifier, "EA", 3))
-		target = &config->wall_textures[EAST].path;
+		target = &config->wall_textures[EAST].texture_path;
 	else if (!ft_strncmp(identifier, "DOOR", 5))
-		target = &config->door_texture.path;
+		target = &config->door_texture.texture_path;
 	else if (!ft_strncmp(identifier, "TORCH", 6))
-		target = &config->torch_texture[prog->torch_frame++].path;
+		target = &config->torch_texture[prog->torch_frame++].texture_path;
 	else
 		return (error_msg("Texture Error", "Invalid identifier", identifier));
 	if (*target)

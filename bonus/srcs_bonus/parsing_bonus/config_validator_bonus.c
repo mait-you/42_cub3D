@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/14 14:12:14 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 15:39:54 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,17 +83,17 @@ static int	validate_map(t_program *prog, t_config *config)
 
 static void	check_resources(t_program *prog, int *result)
 {
-	if (!prog->config.wall_textures[NORTH].path)
+	if (!prog->config.wall_textures[NORTH].texture_path)
 		*result = error_msg("Texture Error", "NO texture missing", NULL);
-	if (!prog->config.wall_textures[SOUTH].path)
+	if (!prog->config.wall_textures[SOUTH].texture_path)
 		*result = error_msg("Texture Error", "SO texture missing", NULL);
-	if (!prog->config.wall_textures[WEST].path)
+	if (!prog->config.wall_textures[WEST].texture_path)
 		*result = error_msg("Texture Error", "WE texture missing", NULL);
-	if (!prog->config.wall_textures[EAST].path)
+	if (!prog->config.wall_textures[EAST].texture_path)
 		*result = error_msg("Texture Error", "EA texture missing", NULL);
-	if (!prog->config.door_texture.path)
+	if (!prog->config.door_texture.texture_path)
 		*result = error_msg("Texture Error", "DOOR texture missing", NULL);
-	if (!prog->config.torch_texture[1].path)
+	if (!prog->config.torch_texture[1].texture_path)
 		*result = error_msg
 			("Texture Error", "TORCH texture missing. unless 2", NULL);
 	if (prog->config.floor_color.init == false)
@@ -117,6 +117,6 @@ int	validate_config(t_program *prog)
 	if (result != SUCCESS)
 		return (result);
 	if (is_position_accessible(&prog->config.map, prog->config.player_pos))
-		return (error_msg("Error", "Player position not accessible", NULL));
+		return (error_msg("Map Error", "Player position not accessible", NULL));
 	return (validate_map(prog, &prog->config));
 }

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 12:12:03 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/11 15:14:49 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 14:41:51 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,15 +27,11 @@ static void	print_texture(\
 	while (i < texture_num)
 	{
 		printf("  \e[33m[%d]\e[0m ", i);
-		if (texture[i].path)
-			printf("\e[32m✓\e[0m path='%s' ", texture[i].path);
+		if (texture[i].texture_path)
+			printf("\e[32m✓\e[0m path='%s' ", texture[i].texture_path);
 		else
 			printf("\e[31m✗\e[0m path=NULL ");
 		printf("📏 %dx%d ", texture[i].img.width, texture[i].img.height);
-		if (texture[i].img.load)
-			printf("\e[32m✓ loaded\e[0m\n");
-		else
-			printf("\e[31m✗ not loaded\e[0m\n");
 		i++;
 	}
 }

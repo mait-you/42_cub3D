@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/14 12:10:49 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 15:41:22 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -196,7 +196,7 @@ struct s_color
 	t_col			g;
 	t_col			b;
 	t_col			a;		/* alpha/transparency */
-	unsigned int	rgbt;	/* 0xTTRRGGBB */
+	t_col			rgbt;	/* 0xTTRRGGBB */
 	bool			init;
 };
 
@@ -212,7 +212,6 @@ struct s_image
 	int		bits_per_pixel;
 	int		size_line;
 	int		endian;
-	bool	load;
 };
 
 /**
@@ -221,13 +220,13 @@ struct s_image
 struct s_texture
 {
 	t_image			img;
-	char			*path;
+	char			*texture_path;
 	int				tex_x;
 	int				tex_y;
 	double			tex_pos;
 	double			tex_step;
 	int				y;
-	unsigned int	color;
+	t_col			color;
 };
 
 /**
