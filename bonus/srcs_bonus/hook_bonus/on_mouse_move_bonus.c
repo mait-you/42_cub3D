@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   on_mouse_move_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/01 10:57:04 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/13 13:15:54 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 10:50:08 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@
  ? x′=x⋅cos(θ)−y⋅sin(θ)
  ? y′=x⋅sin(θ)+y⋅cos(θ)
  */
-static void apply_rotation_formula(double *x, double *y, double angle)
+static void	apply_rotation_formula(double *x, double *y, double angle)
 {
-	const double old_x = *x;
+	const double	old_x = *x;
 
 	*x = old_x * cos(angle) - *y * sin(angle);
 	*y = old_x * sin(angle) + *y * cos(angle);
