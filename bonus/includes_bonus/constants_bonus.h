@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 16:45:49 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 17:38:41 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,7 @@
 # define PLAYER_DIR_COLOR	0x00090909
 # define NO_COLOR	-1
 
-# define PIXEL_SIZE		4
+# define PIXEL_SIZE				4
+# define MOUSE_SENSITIVITY		0.002
 
 #endif /* CONSTANTS_BONUS_H */
