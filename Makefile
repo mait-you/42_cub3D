@@ -23,9 +23,10 @@ WHITE				= \033[0;37m
 BOLD				= \033[1m
 RESET				= \033[0m
 
-HEADERS				= $(INC_DIR)cub3d.h $(INC_DIR)constants.h $(INC_DIR)types.h $(INC_DIR)parsing.h $(INC_DIR)raycasting.h $(INC_DIR)rendering.h
-BONUS_HEADERS		= $(BONUS_INC_DIR)cub3d_bonus.h $(BONUS_INC_DIR)parsing_bonus.h $(BONUS_INC_DIR)ray_casting_bonus.h \
-					$(BONUS_INC_DIR)render_bonus.h
+HEADERS				= $(INC_DIR)cub3d.h $(INC_DIR)constants.h $(INC_DIR)types.h \
+					$(INC_DIR)parsing.h $(INC_DIR)raycasting.h $(INC_DIR)rendering.h
+BONUS_HEADERS		= $(BONUS_INC_DIR)cub3d_bonus.h $(BONUS_INC_DIR)constants_bonus.h $(BONUS_INC_DIR)types_bonus.h \
+					$(BONUS_INC_DIR)parsing_bonus.h $(BONUS_INC_DIR)raycasting_bonus.h $(BONUS_INC_DIR)rendering_bonus.h
 LIBFT_HEADERS		= $(LIBFT_INC_DIR)ft_allocate.h $(LIBFT_INC_DIR)get_next_line.h \
 					$(LIBFT_INC_DIR)libft.h
 

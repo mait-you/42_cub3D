@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   constants.h.h                                      :+:      :+:    :+:   */
+/*   constants.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:19:44 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:29:36 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@
 /* === PROGRAM CONSTANTS === */
 # define CUB3D_PROMPT		"\e[1;36mcub3D\e[1;31m : Error\e[0m\n"
 # define TITLE			"cub3D"
-# define WHITE_SPACES		" \t\n\v\f\r"
 
 /* === RETURN CODES === */
 # define SUCCESS		0
