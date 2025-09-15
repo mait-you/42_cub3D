@@ -122,10 +122,7 @@ BONUS_SRCS = \
 	bonus/srcs_bonus/render_bonus/render_minimap_bonus.c \
 	bonus/srcs_bonus/raycasting_bonus/raycast_bonus.c \
 	bonus/srcs_bonus/raycasting_bonus/dda_algo_bonus.c \
-	bonus/srcs_bonus/raycasting_bonus/door_animation_bonus.c \
-	bonus/srcs_bonus/debugging_bonus/debugging_0_bonus.c \
-	bonus/srcs_bonus/debugging_bonus/debugging_1_bonus.c \
-	bonus/srcs_bonus/debugging_bonus/debugging_2_bonus.c
+	bonus/srcs_bonus/raycasting_bonus/door_animation_bonus.c
 
 LIBFT_OBJS = $(LIBFT_SRCS:%.c=$(OBJ_DIR)%.o)
 OBJS = $(SRCS:%.c=$(OBJ_DIR)%.o)

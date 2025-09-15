@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 10:29:28 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 10:59:47 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,6 @@ typedef unsigned char			t_col;
 
 /* === PROGRAM CONSTANTS === */
 /*  */
-# define DEBUGGING				0
-
 # define CUB3D_PROMPT			"\e[1;36mcub3D\e[1;31m : Error\e[0m\n"
 
 /* Return codes */
