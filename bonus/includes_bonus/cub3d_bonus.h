@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 10:59:47 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:15:47 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -294,15 +294,17 @@ struct s_keys
  */
 struct s_collision
 {
-	int		cell_x;
-	int		cell_y;
-	double	corner_x;
-	double	corner_y;
-	double	diff_x;
-	double	diff_y;
-	double	dx;
-	double	dy;
-	double	dist;
+	double		current_x;
+	double		current_y;
+	int			cell_x;
+	int			cell_y;
+	double		move_dir_x;
+	double		move_dir_y;
+	double		corner_x;
+	double		corner_y;
+	double		dist_to_corner_x;
+	double		dist_to_corner_y;
+	double		distance;
 };
 
 /**
