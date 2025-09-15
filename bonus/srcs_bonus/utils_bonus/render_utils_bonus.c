@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/15 14:02:37 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 16:48:28 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ void	put_pixel(t_image *img, t_point point, unsigned int color)
 	if (point.x >= 0 && point.x < img->width
 		&& point.y >= 0 && point.y < img->height)
 	{
-		offset = point.y * img->size_line + point.x * (img->bits_per_pixel / 8);
+		offset = point.y * img->size_line + point.x * PIXEL_SIZE;
 		*(unsigned int *)(img->addr + offset) = color;
 	}
 }
@@ -31,7 +31,7 @@ unsigned int	get_pixel(t_image *img, t_point point)
 	if (point.x >= 0 && point.x < img->width
 		&& point.y >= 0 && point.y < img->height)
 	{
-		offset = point.y * img->size_line + point.x * (img->bits_per_pixel / 8);
+		offset = point.y * img->size_line + point.x * PIXEL_SIZE;
 		return (*(unsigned int *)(img->addr + offset));
 	}
 	return (0);

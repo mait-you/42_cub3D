@@ -18,7 +18,7 @@ void	put_pixel(t_image *img, int x, int y, unsigned int color)
 
 	if (x >= 0 && x < img->width && y >= 0 && y < img->height)
 	{
-		offset = y * img->size_line + x * (img->bits_per_pixel / 8);
+		offset = y * img->size_line + x * PIXEL_SIZE;
 		*(unsigned int *)(img->addr + offset) = color;
 	}
 }
@@ -29,7 +29,7 @@ unsigned int	get_pixel(t_image *img, int x, int y)
 
 	if (x >= 0 && x < img->width && y >= 0 && y < img->height)
 	{
-		offset = y * img->size_line + x * (img->bits_per_pixel / 8);
+		offset = y * img->size_line + x * PIXEL_SIZE;
 		return (*(unsigned int *)(img->addr + offset));
 	}
 	return (0);

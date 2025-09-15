@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:44:46 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 16:46:15 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,5 +75,7 @@
 
 /* === PREDEFINED COLORS === */
 # define NO_COLOR	-1
+
+# define PIXEL_SIZE		4
 
 #endif /* CONSTANTS_H */
