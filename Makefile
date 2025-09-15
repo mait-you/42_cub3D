@@ -27,50 +27,26 @@ HEADERS				= $(INC_DIR)cub3d.h $(INC_DIR)constants.h $(INC_DIR)types.h \
 					$(INC_DIR)parsing.h $(INC_DIR)raycasting.h $(INC_DIR)rendering.h
 BONUS_HEADERS		= $(BONUS_INC_DIR)cub3d_bonus.h $(BONUS_INC_DIR)constants_bonus.h $(BONUS_INC_DIR)types_bonus.h \
 					$(BONUS_INC_DIR)parsing_bonus.h $(BONUS_INC_DIR)raycasting_bonus.h $(BONUS_INC_DIR)rendering_bonus.h
-LIBFT_HEADERS		= $(LIBFT_INC_DIR)ft_allocate.h $(LIBFT_INC_DIR)get_next_line.h \
-					$(LIBFT_INC_DIR)libft.h
+LIBFT_HEADERS		= $(LIBFT_INC_DIR)ft_allocate.h $(LIBFT_INC_DIR)libft.h
 
 LIBFT_SRCS = \
 	libft/allocate/ft_allocate.c \
 	libft/allocate/ft_allocate_action.c \
 	libft/allocate/ft_allocate_utils.c \
 	libft/string_manipulation/ft_strlen.c \
-	libft/string_manipulation/ft_strlcpy.c \
-	libft/string_manipulation/ft_strlcat.c \
 	libft/string_manipulation/ft_strchr.c \
-	libft/string_manipulation/ft_strrchr.c \
 	libft/string_manipulation/ft_strcspn.c \
 	libft/string_manipulation/ft_strncmp.c \
-	libft/string_manipulation/ft_strnstr.c \
 	libft/string_manipulation/ft_strdup.c \
-	libft/string_transformations/ft_toupper.c \
-	libft/string_transformations/ft_tolower.c \
 	libft/string_transformations/ft_strtrim.c \
 	libft/string_transformations/ft_substr.c \
-	libft/string_transformations/ft_strjoin.c \
-	libft/string_transformations/ft_itoa.c \
-	libft/string_transformations/ft_strmapi.c \
-	libft/string_transformations/ft_striteri.c \
-	libft/string_transformations/ft_atoi.c \
 	libft/string_transformations/ft_split.c \
+	libft/string_transformations/ft_strjoin.c \
 	libft/memory_management/ft_memset.c \
 	libft/memory_management/ft_memcpy.c \
-	libft/memory_management/ft_memmove.c \
-	libft/memory_management/ft_bzero.c \
-	libft/memory_management/ft_memchr.c \
-	libft/memory_management/ft_memcmp.c \
-	libft/memory_management/ft_calloc.c \
-	libft/character_checks/ft_isalpha.c \
-	libft/character_checks/ft_isdigit.c \
-	libft/character_checks/ft_isalnum.c \
-	libft/character_checks/ft_isascii.c \
-	libft/character_checks/ft_isprint.c \
 	libft/output_functions/ft_putchar_fd.c \
 	libft/output_functions/ft_putstr_fd.c \
-	libft/output_functions/ft_putendl_fd.c \
-	libft/output_functions/ft_putnbr_fd.c \
-	libft/get_next_line/get_next_line.c \
-	libft/get_next_line/get_next_line_utils.c
+	libft/get_next_line/get_next_line.c
 
 SRCS = \
 	mandatory/srcs/main.c \

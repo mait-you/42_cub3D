@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:22:54 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 16:09:03 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@
 # include <unistd.h>
 
 /* === PROJECT INCLUDES === */
-# include "../../libft/include/get_next_line.h"
 # include "../../libft/include/libft.h"
 
 /* === LOCAL INCLUDES === */
