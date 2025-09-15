@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/11 22:51:18 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 10:17:46 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ bool	ray_hits_door(t_program *prog, t_ray *ray)
 	else
 		door_hit_offset = prog->player.pos_x + (ray->sidedist_y - ray->delta_y)
 			* ray->raydir_x;
-	door_hit_offset -= floor(door_hit_offset);
+	door_hit_offset -= (int)door_hit_offset;
 	door_block_pos = door_hit_offset + door_progress;
 	if (door_block_pos >= 1.0)
 		return (false);
