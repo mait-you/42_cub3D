@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/26 16:34:35 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/14 10:56:23 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 14:23:02 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,6 @@
 
 # include <unistd.h>
 # include <stdlib.h>
-
-# undef ERR_MALLOC_FAILED
-# define ERR_MALLOC_FAILED ": \e[1;33mALLOCATION\e[90m: malloc failed\e[0m\n"
 
 typedef struct s_program			t_program;
 typedef struct s_allocation_node	t_allocation_node;
@@ -49,6 +46,7 @@ void	*ft_memset_sa(void *b, int c, size_t len);
 void	*ft_calloc_sa(size_t size);
 void	ft_putstr_fd_sa(char *s, int fd);
 
+int		error_msg(const char *msg_type, const char *the_error, const char *msg);
 int		cleanup_exit(t_program *prog, int exit_code);
 
 #endif

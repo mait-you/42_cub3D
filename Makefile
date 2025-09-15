@@ -1,5 +1,5 @@
 CC					= cc
-CFLAGS				= -Wall -Wextra -Werror #-fsanitize=address -g
+CFLAGS				= -Wall -Wextra -Werror
 LDFLAGS 			= -lmlx -framework OpenGL -framework AppKit
 
 NAME				= cub3D
@@ -164,9 +164,9 @@ clean:
 	printf "$(RED)Cleaned object files$(RESET)\n"
 
 fclean: clean
+	rm -f $(LIBFT)
 	rm -f $(NAME)
 	rm -f $(BONUS)
-	rm -f $(LIBFT)
 	printf "$(RED)Cleaned object and binary $(CYAN)$(NAME)$(RESET), $(CYAN)$(BONUS)$(RESET) and $(CYAN)$(LIBFT)$(RESET)\n"
 
 re: fclean all
