@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycast.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/11 18:49:04 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 10:39:27 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,13 +64,13 @@ void	draw_wall_line(t_program *prog, int x)
 
 	ray = &prog->raycasting;
 	if (ray->wall_dir == NORTH)
-		texture = prog->config.textures[NORTH];
+		texture = prog->config.wall_textures[NORTH];
 	else if (ray->wall_dir == SOUTH)
-		texture = prog->config.textures[SOUTH];
+		texture = prog->config.wall_textures[SOUTH];
 	else if (ray->wall_dir == EAST)
-		texture = prog->config.textures[EAST];
+		texture = prog->config.wall_textures[EAST];
 	else
-		texture = prog->config.textures[WEST];
+		texture = prog->config.wall_textures[WEST];
 	texture.tex_x = (int)(ray->wall_x * (double)texture.img.width);
 	if (texture.tex_x < 0)
 		texture.tex_x = 0;

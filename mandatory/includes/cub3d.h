@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cub3d.h                                      :+:      :+:    :+:   */
+/*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/04 15:07:13 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 10:38:11 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef CUB3D_H
-# define CUB3D_H
+#ifndef CUB3D
+# define CUB3D
 
 /* === SYSTEM INCLUDES === */
 # include <mlx.h>
@@ -46,10 +46,14 @@ typedef struct s_keys			t_keys;
 typedef struct s_collision		t_collision;
 typedef struct s_dir_plane		t_dir_plane;
 typedef enum e_dir				t_dir;
-typedef enum e_err_code			t_err_code;
 typedef enum e_cell_type		t_cell_type;
+typedef enum e_colors			t_colors;
+typedef unsigned char			t_col;
 
 /* === PROGRAM CONSTANTS === */
+/*  */
+# define CUB3D_PROMPT			"\e[1;36mcub3D\e[1;31m : Error\e[0m\n"
+
 /* Return codes */
 # define SUCCESS				0
 # define FAILURE				1
@@ -64,9 +68,9 @@ typedef enum e_cell_type		t_cell_type;
 # define VERTICAL				0
 # define HORIZONTAL				1
 # define WALK_SPEED				0.04
-# define ROTATION_SPEED			0.04
+# define ROTATION_SPEED			0.05
 # define PLAYER_RADIUS			0.01
-# define TORCH_FRAME			7
+
 
 /* Player initialization constants */
 # define PLAYER_POS_OFFSET		0.5
@@ -92,6 +96,13 @@ typedef enum e_cell_type		t_cell_type;
 # define PLANE_WEST_X			0.0
 # define PLANE_WEST_Y			-FOV_PLANE_DIST
 
+/* Raycasting constants */
+# define STEP_LEFT				-1
+# define STEP_RIGHT				1
+# define STEP_UP				-1
+# define STEP_DOWN				1
+# define HIT_WALL				'1'
+
 /* Key mappings */
 # define KEY_W					13
 # define KEY_A					0
@@ -102,6 +113,23 @@ typedef enum e_cell_type		t_cell_type;
 # define KEY_ESC				53
 
 /* === ENUMERATIONS === */
+/**
+ * @brief Predefined colors
+ */
+enum e_colors
+{
+	NO_COLOR = -1,
+	BORDER_1_COLOR = 0xFFFFFF,
+	BORDER_2_COLOR = 0x9F9F9F,
+	BORDER_3_COLOR = 0x4F4F4F,
+	VOID_COLOR = 0x00000000,
+	WALL_COLOR = 0x00303030,
+	DOOR_COLOR = 0x0068462B,
+	PLAYER_BORDER_COLOR = 0x000F0F0F,
+	PLAYER_IND_COLOR = 0x00F0F0F0,
+	PLAYER_DIR_COLOR = 0x00090909,
+};
+
 /**
  * @brief Direction enumeration for texture mapping and player orientation
  */
@@ -143,11 +171,12 @@ struct s_point
  */
 struct s_color
 {
-	int				r;
-	int				g;
-	int				b;
-	int				t;
-	unsigned int	rgb;
+	t_col			r;
+	t_col			g;
+	t_col			b;
+	t_col			a;		/* alpha/transparency */
+	unsigned int	rgbt;	/* 0xTTRRGGBB */
+	bool			init;
 };
 
 /**
@@ -162,7 +191,6 @@ struct s_image
 	int		bits_per_pixel;
 	int		size_line;
 	int		endian;
-	bool	init;
 };
 
 /**
@@ -171,7 +199,7 @@ struct s_image
 struct s_texture
 {
 	t_image			img;
-	char			*path;
+	char			*texture_path;
 	int				tex_x;
 	int				tex_y;
 	double			tex_pos;
@@ -220,7 +248,6 @@ struct s_raycasting
 	double	step_x;
 	double	step_y;
 	bool	hit;
-	bool	hit_door;
 	int		side;
 	double	perp_wall_dist;
 	int		line_height;
@@ -270,18 +297,21 @@ struct s_dir_plane
 	double	plane_y;
 };
 
+
 /**
  * @brief Game configuration structure
  */
 struct s_config
 {
-	t_texture	textures[DIR_COUNT];
+	char		*file_path;
+	int			fd_file_path;
+	int			lines_offset;
+	t_texture	wall_textures[DIR_COUNT];
 	t_color		floor_color;
 	t_color		ceiling_color;
 	t_point		player_pos;
 	t_dir		player_dir;
 	t_map		map;
-	int			torch_frame;
 };
 
 /**
@@ -292,8 +322,6 @@ struct s_program
 	void		*mlx_ptr;
 	void		*win_ptr;
 	t_image		screen_img;
-	char		*file_path;
-	int			fd_file_path;
 	t_config	config;
 	t_player	player;
 	t_ray		raycasting;
@@ -303,4 +331,4 @@ struct s_program
 	double		prev_time;
 };
 
-#endif /* CUB3D_H */
+#endif /* CUB3D */

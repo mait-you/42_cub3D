@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/14 15:43:47 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 10:29:28 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,6 @@ typedef struct s_dir_plane		t_dir_plane;
 typedef struct s_door			t_door;
 typedef struct s_minimap		t_minimap;
 typedef enum e_dir				t_dir;
-typedef enum e_err_code			t_err_code;
 typedef enum e_cell_type		t_cell_type;
 typedef enum e_colors			t_colors;
 typedef unsigned char			t_col;

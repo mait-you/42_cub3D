@@ -6,15 +6,12 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/04 12:46:32 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 15:39:54 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
-/*
- * Check if position is accessible
- */
 static int	is_position_accessible(t_map *map, t_point p)
 {
 	char	neighbors[4];
@@ -29,9 +26,6 @@ static int	is_position_accessible(t_map *map, t_point p)
 	return (SUCCESS);
 }
 
-/*
- * Check if map is properly enclosed and doors are valid
- */
 static int	validate_map(t_config *config)
 {
 	t_point	p;
@@ -47,52 +41,43 @@ static int	validate_map(t_config *config)
 			if (cell == CELL_EMPTY)
 			{
 				if (is_position_accessible(&config->map, p))
-					return (error_msg(\
-					"Parse map", "Map not enclosed by walls", NULL));
+					return (error_msg("Map Error", \
+						"Map not enclosed by walls", config->map.grid[p.y]));
 			}
 		}
 	}
 	return (SUCCESS);
 }
 
-/*
- * Check if textures, colors, and basic fields exist
- */
-static int	check_resources(t_program *prog)
+static void	check_resources(t_program *prog, int *result)
 {
-	int	result;
-
-	result = SUCCESS;
-	if (!prog->config.textures[NORTH].path)
-		result = error_msg("Error", "NO texture missing", NULL);
-	if (!prog->config.textures[SOUTH].path)
-		result = error_msg("Error", "SO texture missing", NULL);
-	if (!prog->config.textures[WEST].path)
-		result = error_msg("Error", "WE texture missing", NULL);
-	if (!prog->config.textures[EAST].path)
-		result = error_msg("Error", "EA texture missing", NULL);
-	if (prog->config.floor_color.r == -1)
-		result = error_msg("Error", "Floor color missing", NULL);
-	if (prog->config.ceiling_color.r == -1)
-		result = error_msg("Error", "Ceiling color missing", NULL);
+	if (!prog->config.wall_textures[NORTH].texture_path)
+		*result = error_msg("Texture Error", "NO texture missing", NULL);
+	if (!prog->config.wall_textures[SOUTH].texture_path)
+		*result = error_msg("Texture Error", "SO texture missing", NULL);
+	if (!prog->config.wall_textures[WEST].texture_path)
+		*result = error_msg("Texture Error", "WE texture missing", NULL);
+	if (!prog->config.wall_textures[EAST].texture_path)
+		*result = error_msg("Texture Error", "EA texture missing", NULL);
+	if (prog->config.floor_color.init == false)
+		*result = error_msg("Color Error", "Floor color missing", NULL);
+	if (prog->config.ceiling_color.init == false)
+		*result = error_msg("Color Error", "Ceiling color missing", NULL);
 	if (!prog->config.map.grid)
-		result = error_msg("Error", "No map found", NULL);
+		*result = error_msg("Map Error", "No map found", NULL);
 	if (prog->config.player_pos.x == -1)
-		result = error_msg("Error", "No player position found", NULL);
-	return (result);
+		*result = error_msg("Map Error", "No player position found", NULL);
 }
 
-/*
- * Check if all config is complete and valid
- */
 int	validate_config(t_program *prog)
 {
 	int	result;
 
-	result = check_resources(prog);
+	result = SUCCESS;
+	check_resources(prog, &result);
 	if (result != SUCCESS)
 		return (result);
 	if (is_position_accessible(&prog->config.map, prog->config.player_pos))
-		return (error_msg("Error", "Player position not accessible", NULL));
+		return (error_msg("Map Error", "Player position not accessible", NULL));
 	return (validate_map(&prog->config));
 }

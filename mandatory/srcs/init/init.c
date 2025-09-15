@@ -12,39 +12,10 @@
 
 #include "../../includes/cub3d.h"
 
-int	load_xpm(t_program *prog, t_texture *texture)
+static int	init_screen_img(t_program *prog)
 {
-	texture->img.img_ptr = mlx_xpm_file_to_image(prog->mlx_ptr, texture->path,
-			&texture->img.width, &texture->img.height);
-	if (!texture->img.img_ptr)
-		return (error_msg("MLX Error", "Failed to load texture", NULL));
-	texture->img.addr = mlx_get_data_addr(texture->img.img_ptr,
-			&texture->img.bits_per_pixel, &texture->img.size_line,
-			&texture->img.endian);
-	texture->img.init = true;
-	return (SUCCESS);
-}
+	t_image *const	screen_img = &prog->screen_img;
 
-int	init_textures(t_program *prog, t_config *config)
-{
-	int	i;
-
-	i = 0;
-	while (i < DIR_COUNT)
-	{
-		load_xpm(prog, &config->textures[i]);
-		if (config->textures[i].img.init == false)
-			return (FAILURE);
-		i++;
-	}
-	return (SUCCESS);
-}
-
-int	init_screen_img(t_program *prog)
-{
-	t_image	*screen_img;
-
-	screen_img = &prog->screen_img;
 	screen_img->width = WIN_WIDTH;
 	screen_img->height = WIN_HEIGHT;
 	screen_img->img_ptr = mlx_new_image(\
@@ -57,11 +28,37 @@ int	init_screen_img(t_program *prog)
 	return (SUCCESS);
 }
 
+static int	load_texture(t_program *prog, t_texture *texture)
+{
+	texture->img.img_ptr = mlx_xpm_file_to_image(prog->mlx_ptr, \
+		texture->texture_path, &texture->img.width, &texture->img.height);
+	if (!texture->img.img_ptr)
+		return (error_msg("MLX Error", "Failed to load texture", NULL));
+	texture->img.addr = mlx_get_data_addr(texture->img.img_ptr,
+			&texture->img.bits_per_pixel, &texture->img.size_line,
+			&texture->img.endian);
+	return (SUCCESS);
+}
+
+static int	init_textures(t_program *prog, t_config *config)
+{
+	int	i;
+
+	i = 0;
+	while (i < DIR_COUNT)
+	{
+		if (load_texture(prog, &config->wall_textures[i]) == FAILURE)
+			return (FAILURE);
+		i++;
+	}
+	return (SUCCESS);
+}
+
 int	init_mlx_staff(t_program *prog)
 {
 	prog->mlx_ptr = mlx_init();
 	if (!prog->mlx_ptr)
-		return (error_msg("MLX Error", "Failed to initialize mlx", NULL));
+		return (error_msg("MLX Error", "Failed to initialize mlx ptr", NULL));
 	prog->win_ptr = mlx_new_window(prog->mlx_ptr, WIN_WIDTH, WIN_HEIGHT, TITLE);
 	if (!prog->win_ptr)
 		return (error_msg("MLX Error", "Failed to initialize win ptr", NULL));
@@ -69,20 +66,19 @@ int	init_mlx_staff(t_program *prog)
 		return (FAILURE);
 	if (init_screen_img(prog) == FAILURE)
 		return (FAILURE);
-	prog->config.floor_color.rgb = create_argb(\
+	prog->config.floor_color.rgbt = create_argb(\
 		prog, prog->config.floor_color);
-	prog->config.ceiling_color.rgb = create_argb(\
+	prog->config.ceiling_color.rgbt = create_argb(\
 		prog, prog->config.ceiling_color);
 	return (SUCCESS);
 }
 
-void	init_program(t_program *prog)
+void	init_program(t_program *prog, char *av)
 {
 	ft_memset(prog, 0, sizeof(t_program));
 	ft_allocate(0, INIT, prog);
-	prog->fd_file_path = -1;
-	prog->config.floor_color = (t_color){-1, -1, -1, 0, 0};
-	prog->config.ceiling_color = (t_color){-1, -1, -1, 0, 0};
+	prog->config.file_path = av;
+	prog->config.fd_file_path = -1;
 	prog->config.player_pos = (t_point){-1, -1};
 	prog->config.player_dir = NO_DIR;
 }

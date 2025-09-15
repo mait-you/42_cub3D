@@ -6,15 +6,13 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/12 09:18:48 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 09:57:27 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-/*
- * distance from the center: (x − centerX)^2 + (y − centerY)^2 ≤ radius^2
- */
+/* distance from the center: (x − centerX)^2 + (y − centerY)^2 ≤ radius^2 */
 int	is_point_in_circle(t_point x_y, t_point center_x_y, int radius)
 {
 	int	dx;
