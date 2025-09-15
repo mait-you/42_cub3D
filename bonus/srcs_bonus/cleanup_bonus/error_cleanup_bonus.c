@@ -6,18 +6,11 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/14 13:26:11 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 13:52:49 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
-
-void	error_cleanup_exit(
-	t_program *prog, char *msg_type, char *the_error, char *msg)
-{
-	error_msg(msg_type, the_error, msg);
-	cleanup_exit(prog, FAILURE);
-}
 
 void	ft_free_args(char **str)
 {

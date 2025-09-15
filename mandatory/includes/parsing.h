@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:33 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/15 11:19:59 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 13:52:52 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,6 @@ char	get_map_char(t_map *map, t_point p);
 /* === ERROR HANDLING FUNCTIONS === */
 int	error_msg(const char *msg_type, const char *the_error, \
 	const char *msg);
-void	error_cleanup_exit(t_program *prog, char *msg_type, \
-	char *the_error, char *msg);
 int	cleanup_exit(t_program *prog, int exit_code);
 
 #endif /* PARSING_H */
