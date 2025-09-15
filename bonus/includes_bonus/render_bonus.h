@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/14 08:51:21 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 10:59:52 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,11 +46,5 @@ void			draw_minimap_circle_border(\
 
 unsigned int	create_argb(t_program *prog, t_color color);
 t_color			create_color(unsigned int rgbt);
-
-void			print_debugging_info(t_program *prog);
-void			texture_debugging_info(t_program *prog);
-void			color_debugging_info(t_program *prog);
-void			player_debugging_info(t_program *prog);
-void			map_debugging_info(t_program *prog);
 
 #endif /* RENDER_BONUS_H */

@@ -27,9 +27,9 @@ int	draw_background(t_config *config, t_image *img)
 		while (x < img->width)
 		{
 			if (y < mid_height)
-				color = config->ceiling_color.rgb;
+				color = config->ceiling_color.rgbt;
 			else
-				color = config->floor_color.rgb;
+				color = config->floor_color.rgbt;
 			put_pixel(img, x, y, color);
 			x++;
 		}

@@ -36,30 +36,37 @@ void	ft_free_args(char **str)
 
 void	destroy_images(t_program *prog, t_config *config)
 {
-	if (config->textures[NORTH].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, config->textures[NORTH].img.img_ptr);
-	if (config->textures[SOUTH].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, config->textures[SOUTH].img.img_ptr);
-	if (config->textures[WEST].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, config->textures[WEST].img.img_ptr);
-	if (config->textures[EAST].img.img_ptr)
-		mlx_destroy_image(prog->mlx_ptr, config->textures[EAST].img.img_ptr);
+	t_texture	*texture;
+
+	texture = config->wall_textures;
+	if (texture[NORTH].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, texture[NORTH].img.img_ptr);
+	if (texture[SOUTH].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, texture[SOUTH].img.img_ptr);
+	if (texture[WEST].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, texture[WEST].img.img_ptr);
+	if (texture[EAST].img.img_ptr)
+		mlx_destroy_image(prog->mlx_ptr, texture[EAST].img.img_ptr);
 	if (prog->mlx_ptr && prog->screen_img.img_ptr)
 		mlx_destroy_image(prog->mlx_ptr, prog->screen_img.img_ptr);
 }
 
-void	cleanup_exit(t_program *prog, int exit_code)
+int	cleanup_exit(t_program *prog, int exit_code)
 {
 	t_config	*config;
 
 	config = &prog->config;
-	if (prog->file_path)
-		prog->file_path = ft_allocate(0, FREE_ONE, prog->file_path);
+	if (prog->config.fd_file_path != -1)
+		close(prog->config.fd_file_path);
+	prog->config.fd_file_path = -1;
 	destroy_images(prog, &prog->config);
 	if (prog->mlx_ptr && prog->win_ptr)
 		mlx_destroy_window(prog->mlx_ptr, prog->win_ptr);
-	if (prog->fd_file_path != -1)
-		close(prog->fd_file_path);
+	if (config->map.grid)
+		ft_free_args(config->map.grid);
+	config->map.grid = NULL;
 	prog = ft_allocate(0, FREE_ALL, NULL);
-	exit(exit_code);
+	if (exit_code != -1)
+		exit(exit_code);
+	return (FAILURE);
 }

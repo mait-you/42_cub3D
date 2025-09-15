@@ -23,22 +23,22 @@ void	print_prompt_once(void)
 	}
 }
 
-static void	print_error_parts(char *msg_type, char *the_error, char *msg)
+static void	print_error_parts(
+	const char *msg_type, const char *the_error, const char *msg)
 {
 	if (msg_type)
 	{
 		ft_putstr_fd("\e[1;33m", STDERR_FILENO);
-		ft_putstr_fd(msg_type, STDERR_FILENO);
+		ft_putstr_fd((char *)msg_type, STDERR_FILENO);
 	}
 	if (the_error)
 	{
-		ft_putstr_fd(": \e[1;36m'", STDERR_FILENO);
-		ft_putstr_fd(the_error, STDERR_FILENO);
-		ft_putstr_fd("'", STDERR_FILENO);
+		ft_putstr_fd(": \e[1;36m", STDERR_FILENO);
+		ft_putstr_fd((char *)the_error, STDERR_FILENO);
 	}
 	if (msg)
 	{
-		ft_putstr_fd(": \e[90m", STDERR_FILENO);
+		ft_putstr_fd(": \e[90m`", STDERR_FILENO);
 		if (!*msg)
 			ft_putstr_fd(strerror(errno), STDERR_FILENO);
 		else if (ft_strlen(msg) > 30)
@@ -47,11 +47,12 @@ static void	print_error_parts(char *msg_type, char *the_error, char *msg)
 			ft_putstr_fd("...", STDERR_FILENO);
 		}
 		else
-			ft_putstr_fd(msg, STDERR_FILENO);
+			ft_putstr_fd((char *)msg, STDERR_FILENO);
+		ft_putstr_fd("`", STDERR_FILENO);
 	}
 }
 
-int	error_msg(char *msg_type, char *the_error, char *msg)
+int	error_msg(const char *msg_type, const char *the_error, const char *msg)
 {
 	print_prompt_once();
 	print_error_parts(msg_type, the_error, msg);

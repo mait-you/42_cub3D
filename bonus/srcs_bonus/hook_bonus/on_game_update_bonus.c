@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   on_game_update_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 10:16:28 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:00:09 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,5 @@ int	on_game_update(t_program *prog)
 	mlx_put_image_to_window(prog->mlx_ptr, prog->win_ptr,
 		prog->screen_img.img_ptr, 0, 0);
 	draw_torch(prog);
-	if (DEBUGGING)
-		print_debugging_info(prog);
 	return (SUCCESS);
 }

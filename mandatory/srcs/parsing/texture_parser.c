@@ -6,64 +6,57 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/01 10:24:18 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/14 14:41:31 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/cub3d.h"
 
-/*
- * Checks if a texture file path is valid
- */
-static int	validate_texture_path(char *path, char *identifier)
+static int	validate_texture_path(char *identifier, char *texture_path)
 {
 	int		fd;
 	char	*ext;
 
-	if (!path)
-		return (error_msg("Parse texture", identifier, "Empty texture path"));
-	ext = path + ft_strlen(path) - 4;
+	if (!texture_path)
+		return (error_msg("Texture Error", "Empty texture path", identifier));
+	if (ft_strlen(texture_path) < 4)
+		return (error_msg
+			("Texture Errorr", "Texture file name too short", identifier));
+	ext = texture_path + ft_strlen(texture_path) - 4;
 	if (ft_strncmp(ext, ".xpm", 5))
 		return (error_msg(\
-			"Parse texture", "Texture must be `.xpm` file", path));
-	fd = open(path, O_RDONLY);
+			"Texture Error", "Texture must be `.xpm` file", identifier));
+	fd = open(texture_path, O_RDONLY);
 	if (fd == -1)
-		return (error_msg("Parse texture", "Cannot open texture file", ""));
+		return (error_msg("Texture Error", "Cannot open texture file", ""));
 	close(fd);
 	return (SUCCESS);
 }
 
-/*
- * Sets texture path for one wall direction
- */
-static int	set_texture_path(t_config *config, char *identifier, char *path)
+static int	set_texture_path(\
+	t_config *config, char *identifier, char *texture_path)
 {
 	char	**target;
 
-	if (config->torch_frame >= TORCH_FRAME)
-		return (error_msg("Parse texture", path, "Reched max frames [7]"));
 	if (!ft_strncmp(identifier, "NO", 3))
-		target = &config->textures[NORTH].path;
+		target = &config->wall_textures[NORTH].texture_path;
 	else if (!ft_strncmp(identifier, "SO", 3))
-		target = &config->textures[SOUTH].path;
+		target = &config->wall_textures[SOUTH].texture_path;
 	else if (!ft_strncmp(identifier, "WE", 3))
-		target = &config->textures[WEST].path;
+		target = &config->wall_textures[WEST].texture_path;
 	else if (!ft_strncmp(identifier, "EA", 3))
-		target = &config->textures[EAST].path;
+		target = &config->wall_textures[EAST].texture_path;
 	else
-		return (error_msg("Parse texture", identifier, "Invalid identifier"));
+		return (error_msg("Texture Error", "Invalid identifier", identifier));
 	if (*target)
 		return (error_msg(\
-			"Parse texture", identifier, "Duplicate texture definition"));
-	if (validate_texture_path(path, identifier) == FAILURE)
+			"Texture Error", "Duplicate texture definition", identifier));
+	if (validate_texture_path(identifier, texture_path) == FAILURE)
 		return (FAILURE);
-	*target = ft_strdup(path);
+	*target = ft_strdup(texture_path);
 	return (SUCCESS);
 }
 
-/*
- * Reads one line from config file and gets texture information
- */
 int	parse_texture_line(t_program *prog, char *line)
 {
 	char	**parts;
@@ -73,7 +66,7 @@ int	parse_texture_line(t_program *prog, char *line)
 	trimmed_line = ft_strtrim(line, " \n");
 	parts = ft_split(trimmed_line, ' ');
 	if (count_args(parts) != 2)
-		result = error_msg("Parse texture", "wrong config", trimmed_line);
+		result = error_msg("Texture Error", "Wrong config", trimmed_line);
 	else
 		result = SUCCESS;
 	trimmed_line = ft_allocate(0, FREE_ONE, trimmed_line);

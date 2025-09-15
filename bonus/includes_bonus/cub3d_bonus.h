@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:06:49 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:15:47 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,15 +48,12 @@ typedef struct s_dir_plane		t_dir_plane;
 typedef struct s_door			t_door;
 typedef struct s_minimap		t_minimap;
 typedef enum e_dir				t_dir;
-typedef enum e_err_code			t_err_code;
 typedef enum e_cell_type		t_cell_type;
 typedef enum e_colors			t_colors;
 typedef unsigned char			t_col;
 
 /* === PROGRAM CONSTANTS === */
 /*  */
-# define DEBUGGING				0
-
 # define CUB3D_PROMPT			"\e[1;36mcub3D\e[1;31m : Error\e[0m\n"
 
 /* Return codes */

@@ -18,7 +18,6 @@ typedef struct s_program		t_program;
 typedef struct s_config			t_config;
 typedef struct s_image			t_image;
 typedef struct s_point			t_point;
-typedef struct s_minimap		t_minimap;
 typedef struct s_color			t_color;
 
 /* === FUNCTION DECLARATIONS === */
@@ -28,7 +27,7 @@ int				on_key_release(int keycode, t_program *prog);
 int				on_game_update(t_program *prog);
 
 int				init_mlx_staff(t_program *prog);
-void			init_program(t_program *prog);
+void			init_program(t_program *prog, char *av);
 
 int				draw_background(t_config *config, t_image *img);
 void			put_pixel(t_image *img, int x, int y, unsigned int color);
