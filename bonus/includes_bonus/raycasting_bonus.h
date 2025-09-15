@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   raycasting_bonus.h                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:39:19 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 22:27:56 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ void	init_ray(t_program *prog, int x);
 void	set_steps_sidedist(t_program *prog, t_ray *ray);
 void	perform_dda(t_program *prog);
 void	calculate_wall_height(t_program *prog);
-void	calculate_wall_distance(t_program *prog);
+void	calculate_wall_hit(t_program *prog);
 
 /* === DDA ALGORITHM FUNCTIONS === */
 void	step_to_next_grid_line(t_ray *ray);
@@ -35,13 +35,13 @@ bool	ray_hits_door(t_program *prog, t_ray *ray);
 t_texture	choose_wall_texture(t_program *prog);
 bool		handle_door_rendering(t_program *prog, t_texture *texture, \
 		int *door_index);
-void		setup_texture_coordinates(t_program *prog, t_texture *texture);
-void		correct_texture(t_program *prog, t_texture *texture, \
+void		init_texture_coords(t_program *prog, t_texture *texture);
+void		correct_door_tex(t_program *prog, t_texture *texture, \
 		int is_door, int door_index);
 
 /* === RENDERING FUNCTIONS === */
 void	draw_texture_column(t_program *prog, t_texture texture, int screen_x);
-void	draw_wall_line(t_program *prog, int screen_x);
+void	render_wall(t_program *prog, int screen_x);
 
 /* === PLAYER MOVEMENT FUNCTIONS === */
 void	camera_rotation(t_program *prog, int keycode);
@@ -50,7 +50,7 @@ int	check_corner_collision(t_program *prog, double nx, double ny);
 
 /* === DOOR FUNCTIONS === */
 void	update_doors(t_program *prog);
-int	find_door_pos(t_program *prog, int x, int y);
+int		find_door_pos(t_program *prog, int x, int y);
 
 /* === UTILITY FUNCTIONS === */
 double	get_curr_time(void);

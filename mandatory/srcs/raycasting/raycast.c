@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 17:34:07 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 22:33:30 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	draw_y(t_program *prog, t_texture tex, int x)
 	t_ray	*ray;
 
 	ray = &prog->raycasting;
-	while (tex.y <= ray->draw_end)
+	while (tex.screen_y <= ray->draw_end)
 	{
 		tex.tex_y = (int)tex.tex_row_pos;
 		if (tex.tex_y < 0)
@@ -53,9 +53,9 @@ void	draw_y(t_program *prog, t_texture tex, int x)
 		if (tex.tex_y >= tex.img.height)
 			tex.tex_y = tex.img.height - 1;
 		tex.color = get_pixel(&tex.img, tex.texture_column, tex.tex_y);
-		put_pixel(&prog->screen_img, x, tex.y, tex.color);
+		put_pixel(&prog->screen_img, x, tex.screen_y, tex.color);
 		tex.tex_row_pos += tex.tex_row_step;
-		tex.y++;
+		tex.screen_y++;
 	}
 }
 
@@ -83,7 +83,7 @@ void	render_wall(t_program *prog, int x)
 	tex.tex_row_step = (double)tex.img.height / ray->wall_height;
 	tex.tex_row_pos = (ray->draw_start - WIN_HEIGHT / 2 + ray->wall_height / 2)
 		* tex.tex_row_step;
-	tex.y = ray->draw_start;
+	tex.screen_y = ray->draw_start;
 	draw_y(prog, tex, x);
 }
 

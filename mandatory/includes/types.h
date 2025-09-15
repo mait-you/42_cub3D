@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:43:32 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 22:32:15 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,13 +101,13 @@ struct s_image
  */
 struct s_texture
 {
-	t_image		img;
-	char		*texture_path;
-	int		tex_x;
-	int		tex_y;
-	double		tex_pos;
-	double		tex_step;
-	int		y;
+	t_image			img;
+	char			*texture_path;
+	int				texture_column;
+	int				tex_y;
+	double			tex_row_pos;
+	double			tex_row_step;
+	int				screen_y;
 	unsigned int	color;
 };
 
@@ -152,13 +152,13 @@ struct s_raycasting
 	double	step_x;
 	double	step_y;
 	bool	hit;
-	int	side;
+	int	hit_side;
 	double	perp_wall_dist;
-	int	line_height;
+	int	wall_height;
 	int	draw_start;
 	int	draw_end;
 	int	wall_dir;
-	double	wall_x;
+	double	wall_hit_pos;
 };
 
 /**
