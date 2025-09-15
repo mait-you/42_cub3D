@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   texture_utils_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:02:11 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/12 09:36:40 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 17:50:00 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,47 +19,51 @@ void	draw_texture_column(t_program *prog, t_texture texture, int screen_x)
 	t_point	point;
 
 	ray = &prog->raycasting;
-	screen_y = texture.y;
+	screen_y = texture.screen_y;
 	while (screen_y <= ray->draw_end)
 	{
-		texture.tex_y = (int)texture.tex_pos;
+		texture.tex_y = (int)texture.tex_row_pos;
 		if (texture.tex_y < 0)
 			texture.tex_y = 0;
 		if (texture.tex_y >= texture.img.height)
 			texture.tex_y = texture.img.height - 1;
-		point = (t_point){texture.tex_x, texture.tex_y};
+		point = (t_point){texture.texture_column, texture.tex_y};
 		texture.color = get_pixel(&texture.img, point);
 		point = (t_point){screen_x, screen_y};
 		put_pixel(&prog->screen_img, point, texture.color);
-		texture.tex_pos += texture.tex_step;
+		texture.tex_row_pos += texture.tex_row_step;
 		screen_y++;
 	}
 }
 
-void	correct_texture(t_program *prog, t_texture *texture, int is_door,
-		int door_index)
+bool	door_need_flip(t_program *prog, t_ray *ray, int door_index)
+{
+	return (((prog->doors[door_index].is_ver_hor == HORIZONTAL)
+			&& (ray->wall_dir == NORTH || ray->wall_dir == SOUTH))
+		|| ((prog->doors[door_index].is_ver_hor == VERTICAL)
+			&& (ray->wall_dir == EAST || ray->wall_dir == WEST)));
+}
+
+void	correct_door_tex(t_program *prog, t_texture *tex, int is_door,
+		int door_i)
 {
 	t_ray	*ray;
+	bool	flip;
 
+	flip = false;
 	ray = &prog->raycasting;
-	if (is_door && door_index >= 0)
+	if (is_door && door_i >= 0)
 	{
-		if (prog->doors[door_index].is_ver_hor == HORIZONTAL)
-		{
-			if (ray->wall_dir == NORTH || ray->wall_dir == SOUTH)
-				texture->tex_x = texture->img.width - texture->tex_x - 1;
-		}
-		else
-		{
-			if (ray->wall_dir == EAST || ray->wall_dir == WEST)
-				texture->tex_x = texture->img.width - texture->tex_x - 1;
-		}
+		if (door_need_flip(prog, ray, door_i))
+			flip = true;
 	}
 	else
 	{
 		if (ray->wall_dir == WEST || ray->wall_dir == SOUTH)
-			texture->tex_x = texture->img.width - texture->tex_x - 1;
+			flip = true;
 	}
+	if (flip)
+		tex->texture_column = tex->img.width - tex->texture_column - 1;
 }
 
 t_texture	choose_wall_texture(t_program *prog)

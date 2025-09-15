@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:15:47 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 17:34:07 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,8 @@ typedef unsigned char			t_col;
 # define DIR_COUNT				4
 # define VERTICAL				0
 # define HORIZONTAL				1
-# define WALK_SPEED				0.04
-# define ROTATION_SPEED			0.05
+# define WALK_SPEED				0.06
+# define ROTATION_SPEED			0.06
 # define PLAYER_RADIUS			0.01
 # define TORCH_FRAME			7
 
@@ -218,11 +218,11 @@ struct s_texture
 {
 	t_image			img;
 	char			*texture_path;
-	int				tex_x;
+	int				texture_column;
 	int				tex_y;
-	double			tex_pos;
-	double			tex_step;
-	int				y;
+	double			tex_row_pos;
+	double			tex_row_step;
+	int				screen_y;
 	unsigned int	color;
 };
 
@@ -267,13 +267,13 @@ struct s_raycasting
 	double	step_y;
 	bool	hit;
 	bool	hit_door;
-	int		side;
+	int		hit_side;
 	double	perp_wall_dist;
-	int		line_height;
+	int		wall_height;
 	int		draw_start;
 	int		draw_end;
 	int		wall_dir;
-	double	wall_x;
+	double	wall_hit_pos;
 };
 
 /**

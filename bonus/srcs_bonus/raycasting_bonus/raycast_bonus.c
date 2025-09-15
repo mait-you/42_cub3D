@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/11 22:07:56 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 16:04:13 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,8 @@ bool	handle_door_rendering(t_program *prog, t_texture *texture,
 	if (*door_index < 0)
 		return (true);
 	door_progress = ease_in_out(prog->doors[*door_index].door_progress);
-	ray->wall_x = ray->wall_x + door_progress;
-	if (ray->wall_x >= 1.0)
+	ray->wall_hit_pos = ray->wall_hit_pos + door_progress;
+	if (ray->wall_hit_pos >= 1.0)
 		return (false);
 	return (true);
 }
@@ -34,9 +34,9 @@ void	cast_ray(t_program *prog, int screen_column)
 {
 	init_ray(prog, screen_column);
 	perform_dda(prog);
-	calculate_wall_distance(prog);
+	calculate_wall_hit(prog);
 	calculate_wall_height(prog);
-	draw_wall_line(prog, screen_column);
+	render_wall(prog, screen_column);
 }
 
 void	render_raycasting(t_program *prog)

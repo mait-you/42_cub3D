@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   cub3d.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 10:38:11 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 17:34:07 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef CUB3D
-# define CUB3D
+#ifndef CUB3D_H
+# define CUB3D_H
 
 /* === SYSTEM INCLUDES === */
 # include <mlx.h>
@@ -70,7 +70,6 @@ typedef unsigned char			t_col;
 # define WALK_SPEED				0.04
 # define ROTATION_SPEED			0.05
 # define PLAYER_RADIUS			0.01
-
 
 /* Player initialization constants */
 # define PLAYER_POS_OFFSET		0.5
@@ -200,10 +199,10 @@ struct s_texture
 {
 	t_image			img;
 	char			*texture_path;
-	int				tex_x;
+	int				texture_column;
 	int				tex_y;
-	double			tex_pos;
-	double			tex_step;
+	double			tex_row_pos;
+	double			tex_row_step;
 	int				y;
 	unsigned int	color;
 };
@@ -248,13 +247,13 @@ struct s_raycasting
 	double	step_x;
 	double	step_y;
 	bool	hit;
-	int		side;
+	int		hit_side;
 	double	perp_wall_dist;
-	int		line_height;
+	int		wall_height;
 	int		draw_start;
 	int		draw_end;
 	int		wall_dir;
-	double	wall_x;
+	double	wall_hit_pos;
 };
 
 /**
@@ -296,7 +295,6 @@ struct s_dir_plane
 	double	plane_x;
 	double	plane_y;
 };
-
 
 /**
  * @brief Game configuration structure

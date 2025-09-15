@@ -30,5 +30,4 @@ void	calculate_wall_height(t_program *prog);
 void	camera_rotation(t_program *prog, int keycode);
 void	handle_player_movement(t_program *prog);
 
-
 #endif /* RAY_CASTING_H */

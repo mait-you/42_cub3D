@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/11 22:42:02 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 17:48:14 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,10 @@ bool		ray_hits_door(t_program *prog, t_ray *ray);
 t_texture	choose_wall_texture(t_program *prog);
 bool		handle_door_rendering(t_program *prog, t_texture *texture,
 				int *door_index);
-void		setup_texture_coordinates(t_program *prog, t_texture *texture);
+void		init_texture_coords(t_program *prog, t_texture *texture);
 void		draw_texture_column(t_program *prog, t_texture texture,
 				int screen_x);
-void		correct_texture(t_program *prog, t_texture *texture,
+void		correct_door_tex(t_program *prog, t_texture *texture,
 				int is_door, int door_index);
 void		camera_rotation(t_program *prog, int keycode);
 void		handle_player_movement(t_program *prog);
@@ -42,8 +42,8 @@ void		update_doors(t_program *prog);
 int			find_door_pos(t_program *prog, int x, int y);
 double		get_curr_time(void);
 double		ease_in_out(double t);
-void		calculate_wall_distance(t_program *prog);
-void		draw_wall_line(t_program *prog, int screen_x);
+void		calculate_wall_hit(t_program *prog);
+void		render_wall(t_program *prog, int screen_x);
 int			check_corner_collision(t_program *prog, double nx, double ny);
 
 #endif /* RAY_CASTING_BONUS_H */

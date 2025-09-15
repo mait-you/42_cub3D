@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/08 11:43:10 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 15:05:27 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ void	perform_dda(t_program *prog)
 		{
 			ray->sidedist_x += ray->delta_x;
 			ray->map_x += ray->step_x;
-			ray->side = VERTICAL;
+			ray->hit_side = VERTICAL;
 		}
 		else
 		{
 			ray->sidedist_y += ray->delta_y;
 			ray->map_y += ray->step_y;
-			ray->side = HORIZONTAL;
+			ray->hit_side = HORIZONTAL;
 		}
 		if (prog->config.map.grid[ray->map_y][ray->map_x] == '1')
 			ray->hit = true;
@@ -91,8 +91,8 @@ void	calculate_wall_height(t_program *prog)
 	t_ray	*ray;
 
 	ray = &prog->raycasting;
-	ray->line_height = (int)(WIN_HEIGHT / ray->perp_wall_dist);
-	half_height = ray->line_height / 2;
+	ray->wall_height = (int)(WIN_HEIGHT / ray->perp_wall_dist);
+	half_height = ray->wall_height / 2;
 	screen_center = WIN_HEIGHT / 2;
 	ray->draw_start = screen_center - half_height;
 	ray->draw_end = screen_center + half_height;

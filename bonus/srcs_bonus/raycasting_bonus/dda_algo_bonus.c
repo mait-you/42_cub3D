@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 10:17:46 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 17:34:29 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,13 @@ void	step_to_next_grid_line(t_ray *ray)
 	{
 		ray->sidedist_x += ray->delta_x;
 		ray->map_x += ray->step_x;
-		ray->side = VERTICAL;
+		ray->hit_side = VERTICAL;
 	}
 	else
 	{
 		ray->sidedist_y += ray->delta_y;
 		ray->map_y += ray->step_y;
-		ray->side = HORIZONTAL;
+		ray->hit_side = HORIZONTAL;
 	}
 }
 
@@ -74,7 +74,7 @@ bool	ray_hits_door(t_program *prog, t_ray *ray)
 	if (door_index < 0)
 		return (false);
 	door_progress = ease_in_out(prog->doors[door_index].door_progress);
-	if (ray->side == VERTICAL)
+	if (ray->hit_side == VERTICAL)
 		door_hit_offset = prog->player.pos_y + (ray->sidedist_x - ray->delta_x)
 			* ray->raydir_y;
 	else
@@ -91,21 +91,27 @@ bool	ray_hits_door(t_program *prog, t_ray *ray)
 		return (true);
 	}
 }
+/**
+ * texture_column   = wall_hit_pos * texture_width
+ * texture_column   = texture_width - texture_column - 1
+ * tex_row_step = texture_height / wall_height
+ * tex_row_pos  = (draw_start - WIN_HEIGHT/2 + wall_height/2) * tex_row_step
+*/
 
-void	setup_texture_coordinates(t_program *prog, t_texture *texture)
+void	init_texture_coords(t_program *prog, t_texture *tex)
 {
 	t_ray	*ray;
 
 	ray = &prog->raycasting;
-	texture->tex_x = (int)(ray->wall_x * (double)texture->img.width);
+	tex->texture_column = (int)(ray->wall_hit_pos * (double)tex->img.width);
 	if (!ray->hit_door && (ray->wall_dir == NORTH || ray->wall_dir == EAST))
-		texture->tex_x = texture->img.width - texture->tex_x - 1;
-	if (texture->tex_x < 0)
-		texture->tex_x = 0;
-	if (texture->tex_x >= texture->img.width)
-		texture->tex_x = texture->img.width - 1;
-	texture->tex_step = (double)texture->img.height / ray->line_height;
-	texture->tex_pos = (ray->draw_start - WIN_HEIGHT / 2 + ray->line_height / 2)
-		* texture->tex_step;
-	texture->y = ray->draw_start;
+		tex->texture_column = tex->img.width - tex->texture_column - 1;
+	if (tex->texture_column < 0)
+		tex->texture_column = 0;
+	if (tex->texture_column >= tex->img.width)
+		tex->texture_column = tex->img.width - 1;
+	tex->tex_row_step = (double)tex->img.height / ray->wall_height;
+	tex->tex_row_pos = (ray->draw_start - WIN_HEIGHT / 2 + ray->wall_height / 2)
+		* tex->tex_row_step;
+	tex->screen_y = ray->draw_start;
 }

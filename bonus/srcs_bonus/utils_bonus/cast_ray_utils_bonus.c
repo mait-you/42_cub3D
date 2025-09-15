@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:11:08 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 10:16:55 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 17:48:14 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,20 +26,25 @@ void	perform_dda(t_program *prog)
 			break ;
 	}
 }
+/**
+ * perpWallDist = (sideDistX - deltaDistX)
+ * wall_hit_pos = (vertical) pos_y + perp_wall_dist * raydir_y
+*/
 
-void	calculate_wall_distance(t_program *prog)
+void	calculate_wall_hit(t_program *prog)
 {
 	t_ray	*ray;
 
 	ray = &prog->raycasting;
-	if (ray->side == VERTICAL)
+	if (ray->hit_side == VERTICAL)
 	{
 		ray->perp_wall_dist = ray->sidedist_x - ray->delta_x;
 		if (ray->raydir_x > 0)
 			ray->wall_dir = WEST;
 		else
 			ray->wall_dir = EAST;
-		ray->wall_x = prog->player.pos_y + ray->perp_wall_dist * ray->raydir_y;
+		ray->wall_hit_pos = prog->player.pos_y + ray->perp_wall_dist
+			* ray->raydir_y;
 	}
 	else
 	{
@@ -48,10 +53,19 @@ void	calculate_wall_distance(t_program *prog)
 			ray->wall_dir = NORTH;
 		else
 			ray->wall_dir = SOUTH;
-		ray->wall_x = prog->player.pos_x + ray->perp_wall_dist * ray->raydir_x;
+		ray->wall_hit_pos = prog->player.pos_x + ray->perp_wall_dist
+			* ray->raydir_x;
 	}
-	ray->wall_x -= (int)ray->wall_x;
+	ray->wall_hit_pos = ray->wall_hit_pos - (int)ray->wall_hit_pos;
 }
+
+/*
+ * wall_height      = WIN_HEIGHT / perp_wall_dist
+ * wall_half_height = wall_height / 2
+ * screen_center    = WIN_HEIGHT / 2
+ * draw_wall_start  = screen_center - wall_half_height
+ * draw_wall_end    = screen_center + wall_half_height
+*/
 
 void	calculate_wall_height(t_program *prog)
 {
@@ -60,8 +74,8 @@ void	calculate_wall_height(t_program *prog)
 	t_ray	*ray;
 
 	ray = &prog->raycasting;
-	ray->line_height = (int)(WIN_HEIGHT / ray->perp_wall_dist);
-	wall_half_height = ray->line_height / 2;
+	ray->wall_height = (int)(WIN_HEIGHT / ray->perp_wall_dist);
+	wall_half_height = ray->wall_height / 2;
 	screen_center = WIN_HEIGHT / 2;
 	ray->draw_start = screen_center - wall_half_height;
 	ray->draw_end = screen_center + wall_half_height;
@@ -71,7 +85,7 @@ void	calculate_wall_height(t_program *prog)
 		ray->draw_end = WIN_HEIGHT - 1;
 }
 
-void	draw_wall_line(t_program *prog, int screen_x)
+void	render_wall(t_program *prog, int screen_x)
 {
 	t_ray		*ray;
 	t_texture	texture;
@@ -88,11 +102,9 @@ void	draw_wall_line(t_program *prog, int screen_x)
 			return ;
 	}
 	else
-	{
 		texture = choose_wall_texture(prog);
-	}
-	setup_texture_coordinates(prog, &texture);
+	init_texture_coords(prog, &texture);
 	if (should_render)
-		correct_texture(prog, &texture, ray->hit_door, door_index);
+		correct_door_tex(prog, &texture, ray->hit_door, door_index);
 	draw_texture_column(prog, texture, screen_x);
 }
