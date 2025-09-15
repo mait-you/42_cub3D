@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/14 14:41:31 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 13:46:11 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,8 @@ static int	validate_texture_path(char *identifier, char *texture_path)
 			"Texture Error", "Texture must be `.xpm` file", identifier));
 	fd = open(texture_path, O_RDONLY);
 	if (fd == -1)
-		return (error_msg("Texture Error", "Cannot open texture file", ""));
+		return (error_msg(\
+			"Texture Error", "Cannot open texture file", identifier));
 	close(fd);
 	return (SUCCESS);
 }

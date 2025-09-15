@@ -14,8 +14,8 @@
 
 static void	*error_cleanup(t_program *prog)
 {
-	ft_putstr_fd_sa(ERR_MALLOC_FAILED, STDERR_FILENO);
-	cleanup_exit(prog, 0);
+	error_msg("Error Allocate", NULL, NULL);
+	cleanup_exit(prog, 1);
 	return (NULL);
 }
 

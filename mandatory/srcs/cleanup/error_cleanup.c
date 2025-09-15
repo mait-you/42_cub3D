@@ -12,13 +12,6 @@
 
 #include "../../includes/cub3d.h"
 
-void	error_cleanup_exit(
-	t_program *prog, char *msg_type, char *the_error, char *msg)
-{
-	error_msg(msg_type, the_error, msg);
-	cleanup_exit(prog, FAILURE);
-}
-
 void	ft_free_args(char **str)
 {
 	int	i;

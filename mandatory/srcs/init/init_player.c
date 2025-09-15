@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 11:37:29 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/12 09:18:16 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 16:19:33 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,6 @@ int	init_player(t_program *prog)
 		init(prog, (t_dir_plane){DIR_WEST_X, DIR_WEST_Y, \
 				PLANE_WEST_X, PLANE_WEST_Y});
 	else
-		return (ft_putendl_fd("Error", 1), FAILURE);
+		return (error_msg("Error", NULL, NULL));
 	return (SUCCESS);
 }

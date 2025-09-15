@@ -18,7 +18,7 @@ void	put_pixel(t_image *img, int x, int y, unsigned int color)
 
 	if (x >= 0 && x < img->width && y >= 0 && y < img->height)
 	{
-		offset = y * img->size_line + x * (img->bits_per_pixel / 8);
+		offset = y * img->size_line + x * PIXEL_SIZE;
 		*(unsigned int *)(img->addr + offset) = color;
 	}
 }
@@ -29,16 +29,14 @@ unsigned int	get_pixel(t_image *img, int x, int y)
 
 	if (x >= 0 && x < img->width && y >= 0 && y < img->height)
 	{
-		offset = y * img->size_line + x * (img->bits_per_pixel / 8);
+		offset = y * img->size_line + x * PIXEL_SIZE;
 		return (*(unsigned int *)(img->addr + offset));
 	}
 	return (0);
 }
 
-unsigned int	create_argb(t_program *prog, t_color color)
+unsigned int	create_argb(t_color color)
 {
 	const unsigned char	colors[4] = {color.b, color.g, color.r, color.a};
-	const int			c = *(int *)colors;
-
-	return (mlx_get_color_value(prog->mlx_ptr, c));
+	return (*(unsigned int *)colors);
 }
