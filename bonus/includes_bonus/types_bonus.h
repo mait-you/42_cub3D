@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:39:40 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:44:28 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@ typedef struct s_door		t_door;
 typedef struct s_minimap	t_minimap;
 typedef enum e_dir		t_dir;
 typedef enum e_cell_type	t_cell_type;
-typedef enum e_colors		t_colors;
 
 /* === ENUMERATIONS === */
 /**
@@ -61,14 +60,6 @@ enum e_cell_type
 	CELL_PLAYER_E = 'E',
 	CELL_PLAYER_W = 'W',
 	CELL_DOOR = 'D',
-};
-
-/**
- * @brief Predefined color enumeration
- */
-enum e_colors
-{
-	NO_COLOR = -1,
 };
 
 /* === BASIC STRUCTURES === */

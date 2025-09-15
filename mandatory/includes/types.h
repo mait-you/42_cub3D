@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:19:51 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:43:32 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,11 +31,10 @@ typedef struct s_collision	t_collision;
 typedef struct s_dir_plane	t_dir_plane;
 typedef enum e_dir		t_dir;
 typedef enum e_cell_type	t_cell_type;
-typedef enum e_colors		t_colors;
 
 /* === ENUMERATIONS === */
 /**
- * @brief Direction enumeration for texture mapping and player orientation
+ *  Direction enumeration for texture mapping and player orientation
  */
 enum e_dir
 {
@@ -47,7 +46,7 @@ enum e_dir
 };
 
 /**
- * @brief Map cell type enumeration
+ *  Map cell type enumeration
  */
 enum e_cell_type
 {
@@ -60,17 +59,9 @@ enum e_cell_type
 	CELL_PLAYER_W = 'W',
 };
 
-/**
- * @brief Predefined color enumeration
- */
-enum e_colors
-{
-	NO_COLOR = -1,
-};
-
 /* === BASIC STRUCTURES === */
 /**
- * @brief Point structure for 2D coordinates
+ *  Point structure for 2D coordinates
  */
 struct s_point
 {
@@ -79,7 +70,7 @@ struct s_point
 };
 
 /**
- * @brief Color structure with RGBT components
+ *  Color structure with RGBT components
  */
 struct s_color
 {
@@ -92,7 +83,7 @@ struct s_color
 };
 
 /**
- * @brief Image structure for MLX image handling
+ *  Image structure for MLX image handling
  */
 struct s_image
 {
@@ -106,7 +97,7 @@ struct s_image
 };
 
 /**
- * @brief Texture structure for wall and sprite textures
+ *  Texture structure for wall and sprite textures
  */
 struct s_texture
 {
@@ -121,7 +112,7 @@ struct s_texture
 };
 
 /**
- * @brief Map structure containing the game grid
+ *  Map structure containing the game grid
  */
 struct s_map
 {
@@ -132,7 +123,7 @@ struct s_map
 
 /* === GAME STATE STRUCTURES === */
 /**
- * @brief Player structure with position and direction vectors
+ *  Player structure with position and direction vectors
  */
 struct s_player
 {
@@ -145,7 +136,7 @@ struct s_player
 };
 
 /**
- * @brief Raycasting structure for DDA algorithm
+ *  Raycasting structure for DDA algorithm
  */
 struct s_raycasting
 {
@@ -171,7 +162,7 @@ struct s_raycasting
 };
 
 /**
- * @brief Key state structure for input handling
+ *  Key state structure for input handling
  */
 struct s_keys
 {
@@ -184,7 +175,7 @@ struct s_keys
 };
 
 /**
- * @brief Collision detection structure
+ *  Collision detection structure
  */
 struct s_collision
 {
@@ -200,7 +191,7 @@ struct s_collision
 };
 
 /**
- * @brief Direction and plane vectors structure
+ *  Direction and plane vectors structure
  */
 struct s_dir_plane
 {
@@ -212,7 +203,7 @@ struct s_dir_plane
 
 /* === MAIN STRUCTURES === */
 /**
- * @brief Game configuration structure
+ *  Game configuration structure
  */
 struct s_config
 {
@@ -228,7 +219,7 @@ struct s_config
 };
 
 /**
- * @brief Main program structure containing all game components
+ *  Main program structure containing all game components
  */
 struct s_program
 {

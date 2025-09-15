@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:38:51 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:44:34 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,5 +98,6 @@
 # define PLAYER_BORDER_COLOR	0x000F0F0F
 # define PLAYER_IND_COLOR	0x00F0F0F0
 # define PLAYER_DIR_COLOR	0x00090909
+# define NO_COLOR	-1
 
 #endif /* CONSTANTS_BONUS_H */
