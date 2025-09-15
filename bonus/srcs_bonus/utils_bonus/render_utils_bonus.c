@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/12 09:56:43 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 14:02:37 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,12 +58,10 @@ void	draw_square(t_image *img, t_point pos, unsigned int color, int size)
 	}
 }
 
-unsigned int	create_argb(t_program *prog, t_color color)
+unsigned int	create_argb(t_color color)
 {
 	const unsigned char	colors[4] = {color.b, color.g, color.r, color.a};
-	const int			c = *(int *)colors;
-
-	return (mlx_get_color_value(prog->mlx_ptr, c));
+	return (*(unsigned int *)colors);
 }
 
 t_color	create_color(unsigned int argb)

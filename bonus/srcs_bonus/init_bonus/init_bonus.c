@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/06 09:33:46 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/14 14:50:30 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 14:02:15 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,10 +75,8 @@ int	init_mlx_staff(t_program *prog)
 		return (FAILURE);
 	if (init_screen_img(prog) == FAILURE)
 		return (FAILURE);
-	prog->config.floor_color.rgbt = create_argb(\
-		prog, prog->config.floor_color);
-	prog->config.ceiling_color.rgbt = create_argb(\
-		prog, prog->config.ceiling_color);
+	prog->config.floor_color.rgbt = create_argb(prog->config.floor_color);
+	prog->config.ceiling_color.rgbt = create_argb(prog->config.ceiling_color);
 	return (SUCCESS);
 }
 

@@ -35,10 +35,8 @@ unsigned int	get_pixel(t_image *img, int x, int y)
 	return (0);
 }
 
-unsigned int	create_argb(t_program *prog, t_color color)
+unsigned int	create_argb(t_color color)
 {
 	const unsigned char	colors[4] = {color.b, color.g, color.r, color.a};
-	const int			c = *(int *)colors;
-
-	return (mlx_get_color_value(prog->mlx_ptr, c));
+	return (*(unsigned int *)colors);
 }

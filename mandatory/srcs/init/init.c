@@ -66,10 +66,8 @@ int	init_mlx_staff(t_program *prog)
 		return (FAILURE);
 	if (init_screen_img(prog) == FAILURE)
 		return (FAILURE);
-	prog->config.floor_color.rgbt = create_argb(\
-		prog, prog->config.floor_color);
-	prog->config.ceiling_color.rgbt = create_argb(\
-		prog, prog->config.ceiling_color);
+	prog->config.floor_color.rgbt = create_argb(prog->config.floor_color);
+	prog->config.ceiling_color.rgbt = create_argb(prog->config.ceiling_color);
 	return (SUCCESS);
 }
 

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   render.h                                           :+:      :+:    :+:   */
+/*   rendering.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 19:02:34 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/15 11:20:25 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 14:03:00 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,6 @@ void		put_pixel(t_image *img, int x, int y, unsigned int color);
 unsigned int	get_pixel(t_image *img, int x, int y);
 
 /* === COLOR FUNCTIONS === */
-unsigned int	create_argb(t_program *prog, t_color color);
+unsigned int	create_argb(t_color color);
 
 #endif /* RENDERING_H */
