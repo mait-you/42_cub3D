@@ -1,34 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ray_casting.h                                :+:      :+:    :+:   */
+/*   ray_casting.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/04 11:57:41 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 11:20:06 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef RAY_CASTING_H
-# define RAY_CASTING_H
+#ifndef RAYCASTING_H
+# define RAYCASTING_H
 
-/* === TYPE DEFINITIONS === */
-typedef struct s_program		t_program;
-typedef struct s_raycasting		t_ray;
-typedef struct s_texture		t_texture;
+# include "types.h"
 
-/* === FUNCTION DECLARATIONS === */
-int		init_player(t_program *prog);
+/* === INITIALIZATION FUNCTIONS === */
+int	init_player(t_program *prog);
 
+/* === RAYCASTING CORE FUNCTIONS === */
 void	render_raycasting(t_program *prog);
 void	init_ray(t_program *prog, int x);
 void	set_steps_sidedist(t_program *prog, t_ray *ray);
 void	perform_dda(t_program *prog);
 void	calculate_wall_height(t_program *prog);
 
+/* === PLAYER MOVEMENT FUNCTIONS === */
 void	camera_rotation(t_program *prog, int keycode);
 void	handle_player_movement(t_program *prog);
 
-
-#endif /* RAY_CASTING_H */
+#endif /* RAYCASTING_H */
