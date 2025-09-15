@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 16:09:03 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 16:57:16 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@
 # include <stdbool.h>
 # include <stdio.h>
 # include <string.h>
-# include <sys/time.h>
 # include <unistd.h>
 
 /* === PROJECT INCLUDES === */
