@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cast_ray_utils.c                                   :+:      :+:    :+:   */
+/*   cast_ray_utils_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@42.fr>                  +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:11:08 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/09 15:59:21 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 10:16:55 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	calculate_wall_distance(t_program *prog)
 			ray->wall_dir = SOUTH;
 		ray->wall_x = prog->player.pos_x + ray->perp_wall_dist * ray->raydir_x;
 	}
-	ray->wall_x -= floor(ray->wall_x);
+	ray->wall_x -= (int)ray->wall_x;
 }
 
 void	calculate_wall_height(t_program *prog)

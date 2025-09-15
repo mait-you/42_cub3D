@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 10:39:27 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 10:44:34 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	calculate_wall_distance(t_program *prog)
 			ray->wall_dir = SOUTH;
 		ray->wall_x = prog->player.pos_x + ray->perp_wall_dist * ray->raydir_x;
 	}
-	ray->wall_x -= floor(ray->wall_x);
+	ray->wall_x -= (int)ray->wall_x;
 }
 
 void	draw_y(t_program *prog, t_texture texture, int x)

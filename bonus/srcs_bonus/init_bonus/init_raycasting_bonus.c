@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   init_raycasting_bonus.c                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 11:37:29 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/14 14:31:14 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 10:07:05 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,17 +64,4 @@ void	init_ray(t_program *prog, int x)
 	else
 		ray->delta_y = 1e30;
 	set_steps_sidedist(prog, ray);
-}
-
-void	initialize_doors(t_program *prog)
-{
-	int	door_index;
-
-	door_index = 0;
-	while (door_index < prog->number_of_doors)
-	{
-		prog->doors[door_index].door_state = false;
-		prog->doors[door_index].door_progress = 0.0;
-		door_index++;
-	}
 }
