@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 22:33:30 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 22:42:56 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ void	calculate_wall_hit(t_program *prog)
 	ray->wall_hit_pos -= (int)ray->wall_hit_pos;
 }
 
-void	draw_y(t_program *prog, t_texture tex, int x)
+void	draw_texture_column(t_program *prog, t_texture tex, int x)
 {
 	t_ray	*ray;
 
@@ -84,7 +84,7 @@ void	render_wall(t_program *prog, int x)
 	tex.tex_row_pos = (ray->draw_start - WIN_HEIGHT / 2 + ray->wall_height / 2)
 		* tex.tex_row_step;
 	tex.screen_y = ray->draw_start;
-	draw_y(prog, tex, x);
+	draw_texture_column(prog, tex, x);
 }
 
 void	cast_ray(t_program *prog, int x)

@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 22:32:15 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 22:51:29 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ typedef struct s_raycasting	t_ray;
 typedef struct s_keys		t_keys;
 typedef struct s_collision	t_collision;
 typedef struct s_dir_plane	t_dir_plane;
-typedef enum e_dir		t_dir;
+typedef enum e_dir			t_dir;
 typedef enum e_cell_type	t_cell_type;
 
 /* === ENUMERATIONS === */
@@ -65,8 +65,8 @@ enum e_cell_type
  */
 struct s_point
 {
-	int	x;
-	int	y;
+	int				x;
+	int				y;
 };
 
 /**
@@ -74,12 +74,12 @@ struct s_point
  */
 struct s_color
 {
-	t_col		r;
-	t_col		g;
-	t_col		b;
-	t_col		a;
+	t_col			r;
+	t_col			g;
+	t_col			b;
+	t_col			a;
 	unsigned int	rgbt;
-	bool		init;
+	bool			init;
 };
 
 /**
@@ -87,13 +87,13 @@ struct s_color
  */
 struct s_image
 {
-	void	*img_ptr;
-	char	*addr;
-	int	width;
-	int	height;
-	int	bits_per_pixel;
-	int	size_line;
-	int	endian;
+	void			*img_ptr;
+	char			*addr;
+	int				width;
+	int				height;
+	int				bits_per_pixel;
+	int				size_line;
+	int				endian;
 };
 
 /**
@@ -116,9 +116,9 @@ struct s_texture
  */
 struct s_map
 {
-	char	**grid;
-	int	width;
-	int	height;
+	char			**grid;
+	int				width;
+	int				height;
 };
 
 /* === GAME STATE STRUCTURES === */
@@ -127,12 +127,12 @@ struct s_map
  */
 struct s_player
 {
-	double	pos_x;
-	double	pos_y;
-	double	dir_x;
-	double	dir_y;
-	double	plane_x;
-	double	plane_y;
+	double			pos_x;
+	double			pos_y;
+	double			dir_x;
+	double			dir_y;
+	double			plane_x;
+	double			plane_y;
 };
 
 /**
@@ -140,25 +140,25 @@ struct s_player
  */
 struct s_raycasting
 {
-	double	camera_x;
-	double	raydir_x;
-	double	raydir_y;
-	int	map_x;
-	int	map_y;
-	double	delta_x;
-	double	delta_y;
-	double	sidedist_x;
-	double	sidedist_y;
-	double	step_x;
-	double	step_y;
-	bool	hit;
-	int	hit_side;
-	double	perp_wall_dist;
-	int	wall_height;
-	int	draw_start;
-	int	draw_end;
-	int	wall_dir;
-	double	wall_hit_pos;
+	double			camera_x;
+	double			raydir_x;
+	double			raydir_y;
+	int				map_x;
+	int				map_y;
+	double			delta_x;
+	double			delta_y;
+	double			sidedist_x;
+	double			sidedist_y;
+	double			step_x;
+	double			step_y;
+	bool			hit;
+	int				hit_side;
+	double			perp_wall_dist;
+	int				wall_height;
+	int				draw_start;
+	int				draw_end;
+	int				wall_dir;
+	double			wall_hit_pos;
 };
 
 /**
@@ -166,12 +166,12 @@ struct s_raycasting
  */
 struct s_keys
 {
-	bool	w;
-	bool	s;
-	bool	a;
-	bool	d;
-	bool	left;
-	bool	right;
+	bool			w;
+	bool			s;
+	bool			a;
+	bool			d;
+	bool			left;
+	bool			right;
 };
 
 /**
@@ -179,15 +179,15 @@ struct s_keys
  */
 struct s_collision
 {
-	int	cell_x;
-	int	cell_y;
-	double	corner_x;
-	double	corner_y;
-	double	diff_x;
-	double	diff_y;
-	double	dx;
-	double	dy;
-	double	dist;
+	int				cell_x;
+	int				cell_y;
+	double			corner_x;
+	double			corner_y;
+	double			diff_x;
+	double			diff_y;
+	double			dx;
+	double			dy;
+	double			dist;
 };
 
 /**
@@ -195,10 +195,10 @@ struct s_collision
  */
 struct s_dir_plane
 {
-	double	dir_x;
-	double	dir_y;
-	double	plane_x;
-	double	plane_y;
+	double			dir_x;
+	double			dir_y;
+	double			plane_x;
+	double			plane_y;
 };
 
 /* === MAIN STRUCTURES === */
@@ -207,15 +207,15 @@ struct s_dir_plane
  */
 struct s_config
 {
-	char		*file_path;
-	int		fd_file_path;
-	int		lines_offset;
-	t_texture	wall_textures[4];
-	t_color		floor_color;
-	t_color		ceiling_color;
-	t_point		player_pos;
-	t_dir		player_dir;
-	t_map		map;
+	char			*file_path;
+	int				fd_file_path;
+	int				lines_offset;
+	t_texture		wall_textures[4];
+	t_color			floor_color;
+	t_color			ceiling_color;
+	t_point			player_pos;
+	t_dir			player_dir;
+	t_map			map;
 };
 
 /**
@@ -223,16 +223,16 @@ struct s_config
  */
 struct s_program
 {
-	void		*mlx_ptr;
-	void		*win_ptr;
-	t_image		screen_img;
-	t_config	config;
-	t_player	player;
-	t_ray		raycasting;
-	t_keys		keys;
-	t_collision	collision;
-	double		delta_time;
-	double		prev_time;
+	void			*mlx_ptr;
+	void			*win_ptr;
+	t_image			screen_img;
+	t_config		config;
+	t_player		player;
+	t_ray			raycasting;
+	t_keys			keys;
+	t_collision		collision;
+	double			delta_time;
+	double			prev_time;
 };
 
 #endif /* TYPES_H */

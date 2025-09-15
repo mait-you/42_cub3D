@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 18:04:02 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 22:53:26 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 # include "types.h"
 
 /* === INITIALIZATION FUNCTIONS === */
-int	init_player(t_program *prog);
+int		init_player(t_program *prog);
 
 /* === RAYCASTING CORE FUNCTIONS === */
 void	render_raycasting(t_program *prog);

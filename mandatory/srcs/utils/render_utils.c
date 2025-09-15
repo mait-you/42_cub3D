@@ -38,5 +38,6 @@ unsigned int	get_pixel(t_image *img, int x, int y)
 unsigned int	create_argb(t_color color)
 {
 	const unsigned char	colors[4] = {color.b, color.g, color.r, color.a};
+
 	return (*(unsigned int *)colors);
 }

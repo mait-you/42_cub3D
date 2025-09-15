@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_bonus.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:33 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/15 13:52:44 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 23:07:47 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,26 +16,25 @@
 # include "types_bonus.h"
 
 /* === MAIN PARSING FUNCTIONS === */
-int	parsing(t_program *prog, int ac);
-int	parse_config_file(t_program *prog);
-int	validate_config(t_program *prog);
+int		parsing(t_program *prog, int ac);
+int		parse_config_file(t_program *prog);
+int		validate_config(t_program *prog);
 
 /* === CONFIG PARSING FUNCTIONS === */
-int	parse_texture_line(t_program *prog, char *line);
-int	parse_color_line(t_program *prog, char *line);
-int	parse_map_line(t_program *prog, char *line);
+int		parse_texture_line(t_program *prog, char *line);
+int		parse_color_line(t_program *prog, char *line);
+int		parse_map_line(t_program *prog, char *line);
 
 /* === UTILITY FUNCTIONS === */
-int	count_args(char **words);
-int	is_empty_line(char *line);
-int	skip_spaces(char **str);
+int		count_args(char **words);
+int		is_empty_line(char *line);
+int		skip_spaces(char **str);
 void	ft_free_args(char **str);
 char	get_map_char(t_map *map, t_point p);
-int	get_map_dimensions(t_program *prog, char **map);
 
 /* === ERROR HANDLING FUNCTIONS === */
-int	error_msg(const char *msg_type, const char *the_error, \
+int		error_msg(const char *msg_type, const char *the_error, \
 	const char *msg);
-int	cleanup_exit(t_program *prog, int exit_code);
+int		cleanup_exit(t_program *prog, int exit_code);
 
 #endif /* PARSING_BONUS_H */

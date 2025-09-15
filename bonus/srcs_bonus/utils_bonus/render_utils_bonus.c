@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_utils_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 14:23:53 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/15 16:48:28 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/15 22:45:59 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,7 @@ void	draw_square(t_image *img, t_point pos, unsigned int color, int size)
 unsigned int	create_argb(t_color color)
 {
 	const unsigned char	colors[4] = {color.b, color.g, color.r, color.a};
+
 	return (*(unsigned int *)colors);
 }
 
