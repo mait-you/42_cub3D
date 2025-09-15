@@ -28,7 +28,8 @@ static int	validate_texture_path(char *identifier, char *texture_path)
 			"Texture Error", "Texture must be `.xpm` file", identifier));
 	fd = open(texture_path, O_RDONLY);
 	if (fd == -1)
-		return (error_msg("Texture Error", "Cannot open texture file", ""));
+		return (error_msg(\
+			"Texture Error", "Cannot open texture file", identifier));
 	close(fd);
 	return (SUCCESS);
 }
