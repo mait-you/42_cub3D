@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/16 10:08:35 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:12:24 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,7 @@ static void	free_resources(t_program *prog, t_config *config)
 	while (++i < prog->torch_frame)
 	{
 		if (config->torch_texture[i].texture_path)
-		ft_allocate(0, FREE_ONE, config->torch_texture[i].texture_path);
+			ft_allocate(0, FREE_ONE, config->torch_texture[i].texture_path);
 		config->torch_texture[i].texture_path = NULL;
 	}
 	ft_allocate(0, FREE_ALL, NULL);
