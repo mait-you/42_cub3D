@@ -12,25 +12,25 @@
 
 #include "../../includes/cub3d.h"
 
-int	draw_background(t_config *config, t_image *img)
+int	draw_background(t_config *config, t_image *draw_background)
 {
 	int				x;
 	int				y;
 	int				mid_height;
 	unsigned int	color;
 
-	mid_height = img->height / 2;
+	mid_height = draw_background->height / 2;
 	y = 0;
-	while (y < img->height)
+	while (y < draw_background->height)
 	{
 		x = 0;
-		while (x < img->width)
+		while (x < draw_background->width)
 		{
 			if (y < mid_height)
 				color = config->ceiling_color.rgbt;
 			else
 				color = config->floor_color.rgbt;
-			put_pixel(img, x, y, color);
+			put_pixel(draw_background, x, y, color);
 			x++;
 		}
 		y++;
