@@ -37,24 +37,24 @@ static int	validate_texture_path(char *identifier, char *texture_path)
 static int	set_texture_path(\
 	t_config *config, char *identifier, char *texture_path)
 {
-	char	**target;
+	char	**target_path;
 
 	if (!ft_strncmp(identifier, "NO", 3))
-		target = &config->wall_textures[NORTH].texture_path;
+		target_path = &config->wall_textures[NORTH].texture_path;
 	else if (!ft_strncmp(identifier, "SO", 3))
-		target = &config->wall_textures[SOUTH].texture_path;
+		target_path = &config->wall_textures[SOUTH].texture_path;
 	else if (!ft_strncmp(identifier, "WE", 3))
-		target = &config->wall_textures[WEST].texture_path;
+		target_path = &config->wall_textures[WEST].texture_path;
 	else if (!ft_strncmp(identifier, "EA", 3))
-		target = &config->wall_textures[EAST].texture_path;
+		target_path = &config->wall_textures[EAST].texture_path;
 	else
 		return (error_msg("Texture Error", "Invalid identifier", identifier));
-	if (*target)
+	if (*target_path)
 		return (error_msg(\
 			"Texture Error", "Duplicate texture definition", identifier));
 	if (validate_texture_path(identifier, texture_path) == FAILURE)
 		return (FAILURE);
-	*target = ft_strdup(texture_path);
+	*target_path = ft_strdup(texture_path);
 	return (SUCCESS);
 }
 
