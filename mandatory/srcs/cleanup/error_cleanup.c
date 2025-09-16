@@ -27,7 +27,7 @@ void	ft_free_args(char **str)
 	str = ft_allocate(0, FREE_ONE, str);
 }
 
-void	destroy_images(t_program *prog, t_config *config)
+static void	destroy_images(t_program *prog, t_config *config)
 {
 	t_texture	*texture;
 
@@ -44,6 +44,25 @@ void	destroy_images(t_program *prog, t_config *config)
 		mlx_destroy_image(prog->mlx_ptr, prog->screen_img.img_ptr);
 }
 
+static void	free_resources(t_config *config)
+{
+	int	i;
+
+	i = -1;
+	while (++i < DIR_COUNT)
+	{
+		if (config->wall_textures[i].texture_path)
+			ft_allocate(0, FREE_ONE, config->wall_textures[i].texture_path);
+		config->wall_textures[i].texture_path = NULL;
+	}
+	if (config->file_path)
+		config->file_path = ft_allocate(0, FREE_ONE, config->file_path);
+	if (config->map.grid)
+		ft_free_args(config->map.grid);
+	config->map.grid = NULL;
+	ft_allocate(0, FREE_ALL, NULL);
+}
+
 int	cleanup_exit(t_program *prog, int exit_code)
 {
 	t_config	*config;
@@ -55,10 +74,7 @@ int	cleanup_exit(t_program *prog, int exit_code)
 	destroy_images(prog, &prog->config);
 	if (prog->mlx_ptr && prog->win_ptr)
 		mlx_destroy_window(prog->mlx_ptr, prog->win_ptr);
-	if (config->map.grid)
-		ft_free_args(config->map.grid);
-	config->map.grid = NULL;
-	prog = ft_allocate(0, FREE_ALL, NULL);
+	free_resources(config);
 	if (exit_code != -1)
 		exit(exit_code);
 	return (FAILURE);

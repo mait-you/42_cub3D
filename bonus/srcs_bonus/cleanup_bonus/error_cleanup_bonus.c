@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error_cleanup_bonus.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/15 22:54:32 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:08:35 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	ft_free_args(char **str)
 	str = ft_allocate(0, FREE_ONE, str);
 }
 
-void	destroy_images(t_program *prog, t_config *config)
+static void	destroy_images(t_program *prog, t_config *config)
 {
 	t_texture	*texture;
 	int			i;
@@ -55,6 +55,35 @@ void	destroy_images(t_program *prog, t_config *config)
 		mlx_destroy_image(prog->mlx_ptr, prog->screen_img.img_ptr);
 }
 
+static void	free_resources(t_program *prog, t_config *config)
+{
+	int	i;
+
+	i = -1;
+	while (++i < DIR_COUNT)
+	{
+		if (config->wall_textures[i].texture_path)
+			ft_allocate(0, FREE_ONE, config->wall_textures[i].texture_path);
+		config->wall_textures[i].texture_path = NULL;
+	}
+	if (config->file_path)
+		config->file_path = ft_allocate(0, FREE_ONE, config->file_path);
+	if (config->map.grid)
+		ft_free_args(config->map.grid);
+	if (prog->doors)
+		prog->doors = ft_allocate(0, FREE_ONE, prog->doors);
+	if (config->door_texture.texture_path)
+		ft_allocate(0, FREE_ONE, config->door_texture.texture_path);
+	i = -1;
+	while (++i < prog->torch_frame)
+	{
+		if (config->torch_texture[i].texture_path)
+		ft_allocate(0, FREE_ONE, config->torch_texture[i].texture_path);
+		config->torch_texture[i].texture_path = NULL;
+	}
+	ft_allocate(0, FREE_ALL, NULL);
+}
+
 int	cleanup_exit(t_program *prog, int exit_code)
 {
 	t_config	*config;
@@ -63,15 +92,10 @@ int	cleanup_exit(t_program *prog, int exit_code)
 	if (prog->config.fd_file_path != -1)
 		close(prog->config.fd_file_path);
 	prog->config.fd_file_path = -1;
-	if (prog->doors)
-		prog->doors = ft_allocate(0, FREE_ONE, prog->doors);
 	destroy_images(prog, &prog->config);
 	if (prog->mlx_ptr && prog->win_ptr)
 		mlx_destroy_window(prog->mlx_ptr, prog->win_ptr);
-	if (config->map.grid)
-		ft_free_args(config->map.grid);
-	config->map.grid = NULL;
-	prog = ft_allocate(0, FREE_ALL, NULL);
+	free_resources(prog, config);
 	if (exit_code != -1)
 		exit(exit_code);
 	return (FAILURE);
