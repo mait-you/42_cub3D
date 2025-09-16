@@ -6,12 +6,22 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 16:02:11 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 17:50:00 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/16 01:56:41 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
+/**
+ * tex_y          = int(tex_row_pos)   // current row in the texture
+ * tex_row_pos    += tex_row_step      // step to next row in texture
+ * texture_column  = fixed horizontal position in texture
+ * color           = get_pixel(texture, texture_column, tex_y)
+ * put_pixel(screen, screen_x, screen_y, color)
+ *
+ * tex_row_step    = texture_height / wall_height
+ * tex_row_pos     = (draw_start - WIN_HEIGHT/2 + wall_height/2) * tex_row_step
+*/
 void	draw_texture_column(t_program *prog, t_texture texture, int screen_x)
 {
 	t_ray	*ray;

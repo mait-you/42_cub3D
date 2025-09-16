@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 17:34:29 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/16 01:52:04 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,31 +58,40 @@ bool	check_wall_collision(t_program *prog, t_ray *ray)
 		ray->hit = true;
 		return (true);
 	}
-	else if (current_cell == HIT_DOOR)
+	if (current_cell == HIT_DOOR)
 		return (ray_hits_door(prog, ray));
 	return (false);
 }
 
+/**
+ * door_index             = find door at (map_x, map_y)
+ * curr_door_open_amount  = accelerate_then_decelerate(door_progress)
+ * wall_hit_position      = player_pos + (sidedist - delta) * raydir
+ * wall_hit_position     -= int(wall_hit_position)
+ * solid_door_position    = wall_hit_position + curr_door_open_amount
+ * hit_door               = (solid_door_position < 1.0)
+ */
+
 bool	ray_hits_door(t_program *prog, t_ray *ray)
 {
 	int		door_index;
-	double	door_progress;
-	double	door_hit_offset;
-	double	door_block_pos;
+	double	curr_door_open;
+	double	wall_hit_position;
+	double	solid_door_position;
 
 	door_index = find_door_pos(prog, ray->map_x, ray->map_y);
 	if (door_index < 0)
 		return (false);
-	door_progress = ease_in_out(prog->doors[door_index].door_progress);
+	curr_door_open = acce_then_dece(prog->doors[door_index].door_progress);
 	if (ray->hit_side == VERTICAL)
-		door_hit_offset = prog->player.pos_y + (ray->sidedist_x - ray->delta_x)
-			* ray->raydir_y;
+		wall_hit_position = prog->player.pos_y
+			+ (ray->sidedist_x - ray->delta_x) * ray->raydir_y;
 	else
-		door_hit_offset = prog->player.pos_x + (ray->sidedist_y - ray->delta_y)
-			* ray->raydir_x;
-	door_hit_offset -= (int)door_hit_offset;
-	door_block_pos = door_hit_offset + door_progress;
-	if (door_block_pos >= 1.0)
+		wall_hit_position = prog->player.pos_x
+			+ (ray->sidedist_y - ray->delta_y) * ray->raydir_x;
+	wall_hit_position -= (int)wall_hit_position;
+	solid_door_position = wall_hit_position + curr_door_open;
+	if (solid_door_position >= 1.0)
 		return (false);
 	else
 	{
@@ -91,6 +100,7 @@ bool	ray_hits_door(t_program *prog, t_ray *ray)
 		return (true);
 	}
 }
+
 /**
  * texture_column   = wall_hit_pos * texture_width
  * texture_column   = texture_width - texture_column - 1

@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 17:53:13 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 16:04:13 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/16 01:42:30 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ bool	handle_door_rendering(t_program *prog, t_texture *texture,
 	*door_index = find_door_pos(prog, ray->map_x, ray->map_y);
 	if (*door_index < 0)
 		return (true);
-	door_progress = ease_in_out(prog->doors[*door_index].door_progress);
+	door_progress = acce_then_dece(prog->doors[*door_index].door_progress);
 	ray->wall_hit_pos = ray->wall_hit_pos + door_progress;
 	if (ray->wall_hit_pos >= 1.0)
 		return (false);

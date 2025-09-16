@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/21 11:37:29 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 10:07:05 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 23:56:25 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,13 @@ int	init_player(t_program *prog)
 	prog->prev_time = get_curr_time();
 	return (SUCCESS);
 }
+/**
+ * camera_x  = 2 * x / WIN_WIDTH - 1 // normalized screen coordinate [-1,1]
+ * 
+ * ray direction  = player.dir + player.plane * camera_x
+ * 
+ * delta_x = |1 / raydir_x|         // distance to cross one grid cell in x or y
+*/
 
 void	init_ray(t_program *prog, int x)
 {

@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 23:05:10 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/16 01:42:30 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,6 @@ int			find_door_pos(t_program *prog, int x, int y);
 
 /* === UTILITY FUNCTIONS === */
 double		get_curr_time(void);
-double		ease_in_out(double t);
+double		acce_then_dece(double t);
 
 #endif /* RAYCASTING_BONUS_H */

@@ -6,11 +6,16 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:27:02 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/11 21:55:05 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/15 23:49:18 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
+
+/**
+ * door_progress += DOOR_ANIMATION_SPEED * delta_time   // opening
+ * door_progress -= DOOR_ANIMATION_SPEED * delta_time   // closing
+*/
 
 static void	update_door_progress(t_program *prog, int i)
 {
@@ -29,6 +34,12 @@ static void	update_door_progress(t_program *prog, int i)
 			prog->doors[i].door_progress = DOOR_PROGRESS_MIN;
 	}
 }
+
+/**
+ * delta_time = curr_time - prev_time
+ * distance   = sqrt((player_x - (door_x + PLAYER_POS_OFFSET))²
+ *                 + (player_y - (door_y + PLAYER_POS_OFFSET))²)
+*/
 
 void	update_doors(t_program *prog)
 {

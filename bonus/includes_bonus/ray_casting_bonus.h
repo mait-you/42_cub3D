@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/20 12:35:06 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 17:48:14 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/16 01:42:30 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ void		handle_player_movement(t_program *prog);
 void		update_doors(t_program *prog);
 int			find_door_pos(t_program *prog, int x, int y);
 double		get_curr_time(void);
-double		ease_in_out(double t);
+double		acce_then_dece(double t);
 void		calculate_wall_hit(t_program *prog);
 void		render_wall(t_program *prog, int screen_x);
 int			check_corner_collision(t_program *prog, double nx, double ny);

@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/31 18:10:44 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:14:02 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/16 01:41:55 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,18 @@ double	get_curr_time(void)
 	return (start.tv_sec + start.tv_usec / 1000000.0);
 }
 
-double	ease_in_out(double t)
+/**
+ * If progress < 0.5:
+ *     output = 2 * progress^2             // accelerating
+ * Else:
+ *     output = 1 - 2 * (1 - progress)^2   // decelerating
+ */
+
+double	acce_then_dece(double progress)
 {
-	if (t < 0.5)
-		return (2 * t * t);
-	return (1 - 2 * (1 - t) * (1 - t));
+	if (progress < 0.5)
+		return (2.0 * progress * progress);
+	return (1.0 - 2.0 * (1.0 - progress) * (1.0 - progress));
 }
 
 void	camera_rotation(t_program *prog, int keycode)
@@ -47,6 +54,11 @@ void	camera_rotation(t_program *prog, int keycode)
 	prog->player.plane_y = old_plane_x * sin(rotate_speed)
 		+ prog->player.plane_y * cos(rotate_speed);
 }
+
+/**
+ * // distance from player position to current grid boundary * delta
+ * sideDistX = (posX - mapX) * deltaDistX
+*/
 
 void	set_steps_sidedist(t_program *prog, t_ray *ray)
 {
