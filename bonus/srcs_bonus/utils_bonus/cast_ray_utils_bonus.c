@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/09 15:11:08 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 17:48:14 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:21:39 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ void	perform_dda(t_program *prog)
 			break ;
 	}
 }
+
 /**
  * perpWallDist = (sideDistX - deltaDistX)
  * wall_hit_pos = (vertical) pos_y + perp_wall_dist * raydir_y
