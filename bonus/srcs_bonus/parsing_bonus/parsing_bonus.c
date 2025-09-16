@@ -6,15 +6,12 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/31 09:15:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/14 14:14:45 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/16 09:28:57 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes_bonus/cub3d_bonus.h"
 
-/*
- * Check if file ends with .cub
- */
 static int	validate_file_extension(t_program *prog)
 {
 	const char	*file_path = prog->config.file_path;

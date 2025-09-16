@@ -12,9 +12,6 @@
 
 #include "../../includes/cub3d.h"
 
-/*
- * Check if file ends with .cub
- */
 static int	validate_file_extension(t_program *prog)
 {
 	const char	*file_path = prog->config.file_path;
