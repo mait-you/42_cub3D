@@ -46,17 +46,6 @@ static void	destroy_images(t_program *prog, t_config *config)
 
 static void	free_resources(t_config *config)
 {
-	int	i;
-
-	i = -1;
-	while (++i < DIR_COUNT)
-	{
-		if (config->wall_textures[i].texture_path)
-			ft_allocate(0, FREE_ONE, config->wall_textures[i].texture_path);
-		config->wall_textures[i].texture_path = NULL;
-	}
-	if (config->file_path)
-		config->file_path = ft_allocate(0, FREE_ONE, config->file_path);
 	if (config->map.grid)
 		ft_free_args(config->map.grid);
 	config->map.grid = NULL;

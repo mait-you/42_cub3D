@@ -32,6 +32,8 @@ static int	load_texture(t_program *prog, t_texture *texture)
 {
 	texture->img.img_ptr = mlx_xpm_file_to_image(prog->mlx_ptr, \
 		texture->texture_path, &texture->img.width, &texture->img.height);
+	if (texture->texture_path)
+		texture->texture_path = ft_allocate(0, FREE_ONE, texture->texture_path);
 	if (!texture->img.img_ptr)
 		return (error_msg(\
 			"MLX Error", "Failed to load texture", texture->texture_path));

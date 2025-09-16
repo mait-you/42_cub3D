@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/05 17:31:59 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/16 10:12:24 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:45:34 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,30 +57,11 @@ static void	destroy_images(t_program *prog, t_config *config)
 
 static void	free_resources(t_program *prog, t_config *config)
 {
-	int	i;
-
-	i = -1;
-	while (++i < DIR_COUNT)
-	{
-		if (config->wall_textures[i].texture_path)
-			ft_allocate(0, FREE_ONE, config->wall_textures[i].texture_path);
-		config->wall_textures[i].texture_path = NULL;
-	}
-	if (config->file_path)
-		config->file_path = ft_allocate(0, FREE_ONE, config->file_path);
 	if (config->map.grid)
 		ft_free_args(config->map.grid);
+	config->map.grid = NULL;
 	if (prog->doors)
 		prog->doors = ft_allocate(0, FREE_ONE, prog->doors);
-	if (config->door_texture.texture_path)
-		ft_allocate(0, FREE_ONE, config->door_texture.texture_path);
-	i = -1;
-	while (++i < prog->torch_frame)
-	{
-		if (config->torch_texture[i].texture_path)
-			ft_allocate(0, FREE_ONE, config->torch_texture[i].texture_path);
-		config->torch_texture[i].texture_path = NULL;
-	}
 	ft_allocate(0, FREE_ALL, NULL);
 }
 
