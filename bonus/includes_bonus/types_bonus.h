@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   types_bonus.h                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/16 08:52:45 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:39:51 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ typedef struct s_collision	t_collision;
 typedef struct s_dir_plane	t_dir_plane;
 typedef struct s_door		t_door;
 typedef struct s_minimap	t_minimap;
-typedef enum e_dir		t_dir;
+typedef enum e_dir			t_dir;
 typedef enum e_cell_type	t_cell_type;
 
 /* === ENUMERATIONS === */

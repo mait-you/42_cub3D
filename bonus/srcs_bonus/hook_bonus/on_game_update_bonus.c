@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   on_game_update_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/26 18:48:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/15 11:00:09 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:41:20 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@ static int	is_wall(t_program *prog, double x, double y)
 	const char	cell = prog->config.map.grid[(int)y][(int)x];
 	int			i;
 
-	if (cell == '0')
+	if (cell == CELL_EMPTY)
 		return (0);
-	if (cell == 'D')
+	if (cell == CELL_DOOR)
 	{
 		i = 0;
 		while (i < prog->number_of_doors)

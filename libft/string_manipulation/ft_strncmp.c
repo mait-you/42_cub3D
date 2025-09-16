@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strncmp.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
+/*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/10/22 14:28:19 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/16 09:43:42 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:40:07 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
 	const char	*ss1;
-	const  char	*ss2;
+	const char	*ss2;
 
 	ss1 = (const char *)s1;
 	ss2 = (const char *)s2;

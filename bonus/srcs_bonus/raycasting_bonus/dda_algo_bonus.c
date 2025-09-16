@@ -6,7 +6,7 @@
 /*   By: muidbell <muidbell@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:04:30 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/16 01:52:04 by muidbell         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:26:43 by muidbell         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,12 +64,8 @@ bool	check_wall_collision(t_program *prog, t_ray *ray)
 }
 
 /**
- * door_index             = find door at (map_x, map_y)
- * curr_door_open_amount  = accelerate_then_decelerate(door_progress)
  * wall_hit_position      = player_pos + (sidedist - delta) * raydir
- * wall_hit_position     -= int(wall_hit_position)
  * solid_door_position    = wall_hit_position + curr_door_open_amount
- * hit_door               = (solid_door_position < 1.0)
  */
 
 bool	ray_hits_door(t_program *prog, t_ray *ray)
