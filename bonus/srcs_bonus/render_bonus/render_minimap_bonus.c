@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/30 16:59:01 by mait-you          #+#    #+#             */
-/*   Updated: 2025/09/13 12:37:51 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/16 09:16:49 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,17 @@
 
 static void	draw_player_indicator(t_program *prog, t_minimap *minimap)
 {
-	t_point	center;
 	t_point	dir_end;
 	int		dir_length;
 	int		size;
 
-	center.x = minimap->radius + MINIMAP_MARGIN;
-	center.y = minimap->radius + MINIMAP_MARGIN;
 	dir_length = PLAYER_SIZE + 1;
-	dir_end.x = center.x + (prog->player.dir_x * dir_length);
-	dir_end.y = center.y + (prog->player.dir_y * dir_length);
+	dir_end.x = minimap->center.x + (prog->player.dir_x * dir_length);
+	dir_end.y = minimap->center.y + (prog->player.dir_y * dir_length);
 	size = PLAYER_SIZE;
-	draw_circle(&prog->screen_img, center, PLAYER_SIZE, PLAYER_IND_COLOR);
+	draw_circle(&prog->screen_img, minimap->center, size, PLAYER_IND_COLOR);
 	size = PLAYER_SIZE - 1;
-	draw_minimap_circle_border(minimap, size, 1, PLAYER_BORDER_COLOR);
+	draw_minimap_circle_border(minimap, size, 2, PLAYER_BORDER_COLOR);
 	size = PLAYER_SIZE / 2;
 	draw_circle(&prog->screen_img, dir_end, size, PLAYER_DIR_COLOR);
 }
@@ -62,6 +59,7 @@ static void	draw_map_cell_circular(\
 	unsigned int	color;
 	t_point			size;
 	t_point			pos;
+	t_point			current_pixel;
 
 	color = VOID_COLOR;
 	if (cell == CELL_WALL)
@@ -70,12 +68,10 @@ static void	draw_map_cell_circular(\
 		color = prog->config.floor_color.rgbt;
 	else if (cell == CELL_DOOR)
 		color = DOOR_COLOR;
-	minimap->offset.x = \
-		(prog->player.pos_x * MINIMAP_SCALE) - minimap->radius;
-	minimap->offset.y = \
-		(prog->player.pos_y * MINIMAP_SCALE) - minimap->radius;
-	pos.x = (current.x * MINIMAP_SCALE) - minimap->offset.x + MINIMAP_MARGIN;
-	pos.y = (current.y * MINIMAP_SCALE) - minimap->offset.y + MINIMAP_MARGIN;
+	current_pixel.x = current.x * MINIMAP_SCALE;
+	current_pixel.y = current.y * MINIMAP_SCALE;
+	pos.x = current_pixel.x - minimap->offset.x + MINIMAP_MARGIN;
+	pos.y = current_pixel.y - minimap->offset.y + MINIMAP_MARGIN;
 	size = (t_point){MINIMAP_SCALE, MINIMAP_SCALE};
 	if (cell == CELL_WALL)
 		size = (t_point){MINIMAP_SCALE - 1, MINIMAP_SCALE - 1};
@@ -118,12 +114,16 @@ int	render_minimap(t_program *prog)
 	t_point		end;
 
 	minimap = &prog->minimap;
+	draw_circle(\
+		&prog->screen_img, minimap->center, minimap->radius, VOID_COLOR);
 	start.x = (int)prog->player.pos_x - (minimap->radius / MINIMAP_SCALE) - 1;
 	start.y = (int)prog->player.pos_y - (minimap->radius / MINIMAP_SCALE) - 1;
 	end.x = (int)prog->player.pos_x + (minimap->radius / MINIMAP_SCALE) + 2;
 	end.y = (int)prog->player.pos_y + (minimap->radius / MINIMAP_SCALE) + 2;
-	draw_circle(\
-		&prog->screen_img, minimap->center, minimap->radius, VOID_COLOR);
+	minimap->player_pixel.x = prog->player.pos_x * MINIMAP_SCALE;
+	minimap->player_pixel.y = prog->player.pos_y * MINIMAP_SCALE;
+	minimap->offset.x = minimap->player_pixel.x - minimap->radius;
+	minimap->offset.y = minimap->player_pixel.y - minimap->radius;
 	draw_minimap_cells(prog, start, end, minimap);
 	draw_player_indicator(prog, minimap);
 	draw_minimap_circle_border(minimap, minimap->radius + 1, 1, BORDER_1_COLOR);

@@ -6,7 +6,7 @@
 /*   By: mait-you <mait-you@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/29 16:02:26 by muidbell          #+#    #+#             */
-/*   Updated: 2025/09/16 07:52:21 by mait-you         ###   ########.fr       */
+/*   Updated: 2025/09/16 08:52:45 by mait-you         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -226,6 +226,7 @@ struct s_minimap
 {
 	t_point				offset;
 	t_point				center;
+	t_point				player_pixel;
 	t_image				*ptr_to_screen_img;
 	int					radius;
 };
